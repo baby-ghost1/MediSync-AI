@@ -1,6 +1,8 @@
 import BaseRepository from "./base.repository.js";
 
 import { Doctor } from "../models/index.js";
+import { Appointment } from "../models/index.js";
+import { Report } from "../models/index.js";
 import { escapeRegex } from "../utils/index.js";
 
 class DoctorRepository extends BaseRepository {
@@ -71,6 +73,48 @@ class DoctorRepository extends BaseRepository {
       populate: "user",
       ...options,
     });
+  }
+
+  /* ==========================================
+      Dashboard Statistics
+  ========================================== */
+
+  async getDashboardStats(doctorId) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [
+      todayAppointments,
+      totalAppointments,
+      aiReports,
+      completedAppointments,
+      pendingAppointments,
+    ] = await Promise.all([
+      Appointment.countDocuments({
+        doctor: doctorId,
+        appointmentDate: { $gte: today, $lt: tomorrow },
+      }),
+      Appointment.countDocuments({ doctor: doctorId }),
+      Report.countDocuments({ doctor: doctorId }),
+      Appointment.countDocuments({
+        doctor: doctorId,
+        status: "completed",
+      }),
+      Appointment.countDocuments({
+        doctor: doctorId,
+        status: "pending",
+      }),
+    ]);
+
+    return {
+      todayPatients: todayAppointments,
+      totalAppointments,
+      aiReports,
+      completedAppointments,
+      pendingAppointments,
+    };
   }
 
   /* ==========================================

@@ -56,6 +56,8 @@ export const ROUTES = {
 
     SETTINGS: "/patient/settings",
 
+    NOTIFICATIONS: "/patient/notifications",
+
     APPOINTMENTS: "/patient/appointments",
 
     BOOK_APPOINTMENT:

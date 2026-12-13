@@ -13,7 +13,6 @@ import {
   ChevronDown,
   ClipboardList,
   Database,
-  FileText,
   Gauge,
   HeartPulse,
   KeyRound,
@@ -132,24 +131,24 @@ const engineering = [
 
 const faqs = [
   {
-    question: "Is MediSync AI a real healthcare provider?",
+    question: "What is MediSync AI?",
     answer:
-      "No. It is a demonstration project that shows how a role-based healthcare workspace can be built. It does not provide clinical services and does not create a doctor-patient relationship.",
+      "A role-based healthcare workspace for patients, doctors, and administrators. Patients book appointments and keep their records together; doctors manage their day and review patient context; administrators handle oversight and approvals.",
   },
   {
-    question: "Can I upload my real medical records?",
+    question: "Does the AI replace a doctor?",
     answer:
-      "Please don't. Use sample data only. This deployment is not a HIPAA-covered service, no business associate agreements are in place, and it is not intended for protected health information.",
+      "No. It explains health information in plain language and summarizes reports. It is designed not to give definitive diagnoses or prescribe medication, and every clinical decision stays with a qualified professional.",
   },
   {
     question: "How does the AI assistant work?",
     answer:
-      "It uses Google Gemini with a medical information prompt that requires a disclaimer, encourages emergency escalation, and forbids definitive diagnoses or prescriptions. Responses are educational and can be wrong; a clinician should make every medical decision.",
+      "It uses Google Gemini with a medical-information prompt that requires a disclaimer, encourages emergency escalation, and forbids definitive diagnoses or prescriptions. Responses can be incomplete or wrong; a clinician should make every medical decision.",
   },
   {
-    question: "What happens to the data I enter?",
+    question: "Where is my data stored?",
     answer:
-      "Account details are stored in MongoDB, uploaded files in Cloudinary, and prompts are sent to Google's Gemini API for processing. You can delete your account from settings. Read the privacy policy for the full picture.",
+      "Account details are stored in MongoDB, uploaded files in Cloudinary, and prompts are processed by Google's Gemini API. Role checks, rate limits, and audit logging limit who can reach what. You can delete your account from settings; the privacy policy has the full detail.",
   },
   {
     question: "Can I inspect the implementation?",
@@ -160,7 +159,7 @@ const faqs = [
 
 const HomePage = () => {
   useEffect(() => {
-    document.title = "MediSync AI — Appointments, records, and care in one workspace";
+    document.title = "MediSync AI - Appointments, records, and care in one workspace";
   }, []);
 
   return (
@@ -234,11 +233,11 @@ const HomePage = () => {
             >
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-[var(--success)]" />
-                Demo environment
+                Role-based access
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <AlertTriangle size={14} className="text-[var(--warning)]" />
-                Sample data only — no real medical records
+                <BrainCircuit size={14} className="text-[var(--primary)]" />
+                AI with medical guardrails
               </span>
               <a
                 href={SITE.repoUrl}
@@ -258,7 +257,7 @@ const HomePage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-xl lg:mx-0"
-            aria-label="Illustrative product preview"
+            aria-label="Patient workspace preview"
           >
             <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-[var(--primary-light)]" />
 
@@ -269,11 +268,8 @@ const HomePage = () => {
                 <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
                 <div className="ml-2 flex-1 truncate rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[10px] text-[var(--muted-foreground)]">
-                  app.medisync.ai/patient
+                  app-medisync.vercel.app/patient
                 </div>
-                <Badge variant="secondary" size="xs">
-                  Sample data
-                </Badge>
               </div>
 
               <div className="space-y-4 bg-[var(--background)] p-5 sm:p-6">
@@ -349,7 +345,7 @@ const HomePage = () => {
                 </div>
 
                 <p className="text-center text-[10px] text-[var(--muted-foreground)]">
-                  Illustrative preview. Sample names and values are not real patient data.
+                  Visits, records, and AI-assisted context in one patient view.
                 </p>
               </div>
             </div>
@@ -574,7 +570,7 @@ const HomePage = () => {
               </div>
             </div>
             <p className="mt-3 text-center text-xs text-[var(--muted-foreground)]">
-              Illustrative conversation. AI output can be incomplete or wrong.
+              Every AI response carries a medical disclaimer. Output can be incomplete or wrong.
             </p>
           </motion.div>
         </div>
@@ -604,9 +600,9 @@ const HomePage = () => {
                 variants={fadeInUp}
                 className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base"
               >
-                No certification badges. No invented customer logos. Just the
-                implementation details that matter, and public source code you
-                can read.
+                Role checks, token rotation, rate limits, and an audit trail -
+                implemented in code, not just claimed on a landing page. The
+                repository is public if you want to verify any of it.
               </motion.p>
             </div>
             <motion.div variants={fadeInUp}>
@@ -655,14 +651,25 @@ const HomePage = () => {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-8 flex flex-col gap-3 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-light)] p-5 sm:flex-row sm:items-center">
-            <AlertTriangle size={18} className="shrink-0 text-[var(--warning)]" />
-            <p className="text-sm leading-relaxed text-[var(--warning)]">
-              <span className="font-semibold">Demo deployment.</span>{" "}
-              This project is not HIPAA-compliant, has no business associate
-              agreements, and must not be used for real patient information.
-              Use sample data only.
-            </p>
+            className="mt-8 flex flex-col gap-3 rounded-2xl border border-[var(--primary-border)] bg-[var(--primary-light)] p-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex items-start gap-3 sm:items-center">
+              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-[var(--primary)] sm:mt-0" />
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                <span className="font-semibold text-[var(--foreground)]">
+                  Security architecture, documented.
+                </span>{" "}
+                Read exactly how authentication, access control, and audit
+                logging are implemented.
+              </p>
+            </div>
+            <Link
+              to="/documentation#security"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[var(--primary)] underline-offset-4 hover:underline"
+            >
+              Read the security notes
+              <ArrowRight size={14} />
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -680,8 +687,8 @@ const HomePage = () => {
               Straight answers.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
-              What this project is, what it isn't, and where the limits are.
-              More detail lives in the documentation and privacy policy.
+              How the product works, how the AI is bounded, and where your data
+              goes. More detail lives in the documentation and privacy policy.
             </p>
             <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
               <Link to="/documentation" className="text-[var(--primary)] underline-offset-4 hover:underline">
@@ -723,13 +730,13 @@ const HomePage = () => {
               See how the whole workflow fits together.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Create a demo account, choose a role, and explore the patient,
+              Create an account, choose a role, and step into the patient,
               doctor, or administrator workspace.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link to="/register">
                 <Button size="lg" variant="primary" rightIcon={<ArrowRight size={16} />}>
-                  Create a demo account
+                  Get started
                 </Button>
               </Link>
               <Link to="/documentation">
@@ -739,7 +746,10 @@ const HomePage = () => {
               </Link>
             </div>
             <p className="mt-5 text-xs text-[var(--text-muted)]">
-              Demo only. Do not upload real medical records.
+              Already have an account?{" "}
+              <Link to="/login" className="font-semibold text-[var(--primary)] underline-offset-4 hover:underline">
+                Sign in
+              </Link>
             </p>
           </div>
         </div>
@@ -748,11 +758,11 @@ const HomePage = () => {
       {/* SEO meta */}
       <meta
         name="description"
-        content="MediSync AI is a role-based healthcare workspace demo for appointments, medical records, prescriptions, and AI-assisted health information."
+        content="MediSync AI brings appointments, medical records, prescriptions, and AI-assisted health information into one role-based healthcare workspace."
       />
       <meta
         name="keywords"
-        content="healthcare workspace, appointment booking, medical records, prescriptions, AI health assistant, open source demo"
+        content="healthcare workspace, appointment booking, medical records, prescriptions, AI health assistant, patient portal, doctor workspace"
       />
     </main>
   );

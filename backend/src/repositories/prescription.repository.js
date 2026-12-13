@@ -3,14 +3,30 @@ import BaseRepository from "./base.repository.js";
 import { Prescription } from "../models/index.js";
 import { escapeRegex } from "../utils/index.js";
 
+const PATIENT_POPULATE = {
+  path: "patient",
+  populate: {
+    path: "user",
+    select: "firstName lastName email avatar",
+  },
+};
+
+const DOCTOR_POPULATE = {
+  path: "doctor",
+  populate: {
+    path: "user",
+    select: "firstName lastName email avatar",
+  },
+};
+
 class PrescriptionRepository extends BaseRepository {
   constructor() {
     super(Prescription);
   }
 
-  async getPrescription(id) {
+  async getPrescription(id, scope = {}) {
     return this.model
-      .findById(id)
+      .findOne({ _id: id, ...scope })
       .populate({
         path: "patient",
         populate: {
@@ -35,8 +51,11 @@ class PrescriptionRepository extends BaseRepository {
     options = {}
   ) {
     return this.find(filter, {
-      populate:
-        "patient doctor appointment",
+      populate: [
+        PATIENT_POPULATE,
+        DOCTOR_POPULATE,
+        "appointment",
+      ],
       ...options,
     });
   }
@@ -50,8 +69,10 @@ class PrescriptionRepository extends BaseRepository {
         patient: patientId,
       },
       {
-        populate:
-          "doctor appointment",
+        populate: [
+          DOCTOR_POPULATE,
+          "appointment",
+        ],
         ...options,
       }
     );
@@ -66,8 +87,10 @@ class PrescriptionRepository extends BaseRepository {
         doctor: doctorId,
       },
       {
-        populate:
-          "patient appointment",
+        populate: [
+          PATIENT_POPULATE,
+          "appointment",
+        ],
         ...options,
       }
     );
@@ -81,9 +104,10 @@ class PrescriptionRepository extends BaseRepository {
         patient: patientId,
         status: "active",
       })
-      .populate(
-        "doctor appointment"
-      );
+      .populate([
+        DOCTOR_POPULATE,
+        "appointment",
+      ]);
   }
 
   async updateStatus(id, status) {
@@ -122,8 +146,10 @@ class PrescriptionRepository extends BaseRepository {
       {
         page,
         limit,
-        populate:
-          "patient doctor",
+        populate: [
+          PATIENT_POPULATE,
+          DOCTOR_POPULATE,
+        ],
       }
     );
   }

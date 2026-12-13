@@ -36,7 +36,11 @@ const Navbar = () => {
   const { user, logout, isAuthenticated } = useAuth();
 
   const [scrolled, setScrolled] = useState(false);
-  const [publicMenuOpen, setPublicMenuOpen] = useState(false);
+  const [publicMenuPath, setPublicMenuPath] = useState(null);
+  const publicMenuOpen =
+    publicMenuPath !== null && publicMenuPath === location.pathname;
+  const setPublicMenuOpen = (open) =>
+    setPublicMenuPath(open ? location.pathname : null);
 
   const { setMobileMenuOpen } = useAppStore();
 
@@ -49,14 +53,9 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    setPublicMenuOpen(false);
-    setMobileMenuOpen(false);
-  }, [location.pathname, setMobileMenuOpen]);
-
-  useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setPublicMenuOpen(false);
+        setPublicMenuPath(null);
         setMobileMenuOpen(false);
       }
     };

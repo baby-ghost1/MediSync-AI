@@ -64,14 +64,14 @@ const Footer = () => {
         >
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
-              Demo workspace
+              Get started
             </p>
             <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-[var(--foreground)] sm:text-2xl">
-              Explore the full patient, doctor, and admin workflow.
+              One workspace for the whole care team.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Create an account with sample data and see how each role fits
-              together.
+              Create an account and see how the patient, doctor, and admin
+              workspaces connect.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -107,13 +107,13 @@ const Footer = () => {
             </Link>
 
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)]">
-              A role-based healthcare workspace demo for appointments, medical
+              A role-based healthcare workspace for appointments, medical
               records, prescriptions, and AI-assisted health information.
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-light)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--warning)]">
+            <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--primary-border)] bg-[var(--primary-light)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--primary)]">
               <ShieldCheck size={12} />
-              Demo only — no real patient data
+              Role-based access · Audit logging
             </div>
 
             <a
@@ -167,8 +167,7 @@ const Footer = () => {
       <div className="border-t border-[var(--border)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-center text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left lg:px-8">
           <p>
-            &copy; {new Date().getFullYear()} MediSync AI. Demonstration
-            project, not a licensed healthcare provider.
+            &copy; {new Date().getFullYear()} MediSync AI. All rights reserved.
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link to="/privacy-policy" className="transition-colors hover:text-[var(--primary)]">

@@ -11,6 +11,47 @@ import {
 
 class AppointmentService {
   /* ==========================================
+      Access scope
+  ========================================== */
+
+  /**
+   * Build a Mongo filter that limits an appointment query to the
+   * records the authenticated account is allowed to see.
+   * Admins see everything; patients and doctors only see their own.
+   */
+  async getAccessFilter(user) {
+    if (!user) {
+      throw new ApiError(401, "Authentication required.");
+    }
+
+    if (user.role === "admin") {
+      return {};
+    }
+
+    if (user.role === "patient") {
+      const patient = await PatientRepository.findByUserId(user._id);
+
+      if (!patient) {
+        throw new ApiError(404, "Patient profile not found.");
+      }
+
+      return { patient: patient._id };
+    }
+
+    if (user.role === "doctor") {
+      const doctor = await DoctorRepository.findByUserId(user._id);
+
+      if (!doctor) {
+        throw new ApiError(404, "Doctor profile not found.");
+      }
+
+      return { doctor: doctor._id };
+    }
+
+    throw new ApiError(403, "Unsupported account role.");
+  }
+
+  /* ==========================================
       Dashboard
   ========================================== */
 
@@ -92,10 +133,13 @@ class AppointmentService {
     return appointment;
   }
 
-  async getAppointment(id) {
+  async getAppointment(id, user) {
+    const scope = await this.getAccessFilter(user);
+
     const appointment =
       await AppointmentRepository.getAppointment(
-        id
+        id,
+        scope
       );
 
     if (!appointment) {
@@ -109,7 +153,8 @@ class AppointmentService {
   }
 
   async getAppointments(
-    query
+    query,
+    user
   ) {
     const {
       page = 1,
@@ -117,7 +162,7 @@ class AppointmentService {
       status,
     } = query;
 
-    const filter = {};
+    const filter = await this.getAccessFilter(user);
 
     if (status === "upcoming") {
       filter.status = { $in: ["pending", "confirmed"] };
@@ -137,8 +182,11 @@ class AppointmentService {
 
   async updateAppointment(
     id,
-    payload
+    payload,
+    user
   ) {
+    await this.getAppointment(id, user);
+
     const appointment =
       await AppointmentRepository.update(
         id,
@@ -184,8 +232,26 @@ class AppointmentService {
   async getPatientAppointments(
     patientId,
     page,
-    limit
+    limit,
+    user
   ) {
+    if (!user) {
+      throw new ApiError(401, "Authentication required.");
+    }
+
+    if (user.role === "patient") {
+      const patient = await PatientRepository.findByUserId(user._id);
+
+      if (!patient || String(patient._id) !== String(patientId)) {
+        throw new ApiError(
+          403,
+          "You can only view your own appointments."
+        );
+      }
+    } else if (user.role !== "doctor" && user.role !== "admin") {
+      throw new ApiError(403, "Not authorized.");
+    }
+
     return AppointmentRepository.getPatientAppointments(
       patientId,
       {
@@ -198,8 +264,26 @@ class AppointmentService {
   async getDoctorAppointments(
     doctorId,
     page,
-    limit
+    limit,
+    user
   ) {
+    if (!user) {
+      throw new ApiError(401, "Authentication required.");
+    }
+
+    if (user.role === "doctor") {
+      const doctor = await DoctorRepository.findByUserId(user._id);
+
+      if (!doctor || String(doctor._id) !== String(doctorId)) {
+        throw new ApiError(
+          403,
+          "You can only view your own appointments."
+        );
+      }
+    } else if (user.role !== "admin") {
+      throw new ApiError(403, "Not authorized.");
+    }
+
     return AppointmentRepository.getDoctorAppointments(
       doctorId,
       {
@@ -212,7 +296,9 @@ class AppointmentService {
       Status
   ========================================== */
 
-  async confirmAppointment(id) {
+  async confirmAppointment(id, user) {
+    await this.getAppointment(id, user);
+
     const appointment =
       await AppointmentRepository.updateStatus(
         id,
@@ -242,7 +328,9 @@ class AppointmentService {
     return appointment;
   }
 
-  async completeAppointment(id) {
+  async completeAppointment(id, user) {
+    await this.getAppointment(id, user);
+
     const appointment =
       await AppointmentRepository.updateStatus(
         id,
@@ -259,7 +347,9 @@ class AppointmentService {
     return appointment;
   }
 
-  async cancelAppointment(id) {
+  async cancelAppointment(id, user) {
+    await this.getAppointment(id, user);
+
     const appointment =
       await AppointmentRepository.updateStatus(
         id,
@@ -279,14 +369,11 @@ class AppointmentService {
   async rescheduleAppointment(
     id,
     appointmentDate,
-    appointmentTime
+    appointmentTime,
+    user
   ) {
     const appointment =
-      await AppointmentRepository.getAppointment(id);
-
-    if (!appointment) {
-      throw new ApiError(404, "Appointment not found.");
-    }
+      await this.getAppointment(id, user);
 
     const slot =
       await AppointmentRepository.checkSlotAvailability(
@@ -312,8 +399,11 @@ class AppointmentService {
 
   async addNotes(
     id,
-    notes
+    notes,
+    user
   ) {
+    await this.getAppointment(id, user);
+
     const appointment =
       await AppointmentRepository.addNotes(
         id,
@@ -334,12 +424,16 @@ class AppointmentService {
       Calendar
   ========================================== */
 
-  async getTodayAppointments() {
-    return AppointmentRepository.getTodayAppointments();
+  async getTodayAppointments(user) {
+    const filter = await this.getAccessFilter(user);
+
+    return AppointmentRepository.getTodayAppointments(filter);
   }
 
-  async getUpcomingAppointments() {
-    return AppointmentRepository.getUpcomingAppointments();
+  async getUpcomingAppointments(user) {
+    const filter = await this.getAccessFilter(user);
+
+    return AppointmentRepository.getUpcomingAppointments(filter);
   }
 
   async getAppointmentsByDate(

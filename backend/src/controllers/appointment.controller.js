@@ -62,7 +62,8 @@ class AppointmentController {
       async (req, res) => {
         const data =
           await AppointmentService.getAppointments(
-            req.query
+            req.query,
+            req.user
           );
 
         res.json({
@@ -77,7 +78,8 @@ class AppointmentController {
       async (req, res) => {
         const data =
           await AppointmentService.getAppointment(
-            req.params.id
+            req.params.id,
+            req.user
           );
 
         res.json({
@@ -93,7 +95,8 @@ class AppointmentController {
         const data =
           await AppointmentService.updateAppointment(
             req.params.id,
-            req.body
+            req.body,
+            req.user
           );
 
         res.json({
@@ -122,7 +125,8 @@ class AppointmentController {
           await AppointmentService.getPatientAppointments(
             req.params.patientId,
             req.query.page,
-            req.query.limit
+            req.query.limit,
+            req.user
           );
 
         res.json({
@@ -139,7 +143,8 @@ class AppointmentController {
           await AppointmentService.getDoctorAppointments(
             req.params.doctorId,
             req.query.page,
-            req.query.limit
+            req.query.limit,
+            req.user
           );
 
         res.json({
@@ -154,7 +159,8 @@ class AppointmentController {
       async (req, res) => {
         const data =
           await AppointmentService.confirmAppointment(
-            req.params.id
+            req.params.id,
+            req.user
           );
 
         res.json({
@@ -169,7 +175,8 @@ class AppointmentController {
       async (req, res) => {
         const data =
           await AppointmentService.completeAppointment(
-            req.params.id
+            req.params.id,
+            req.user
           );
 
         res.json({
@@ -184,7 +191,8 @@ class AppointmentController {
       async (req, res) => {
         const data =
           await AppointmentService.cancelAppointment(
-            req.params.id
+            req.params.id,
+            req.user
           );
 
         res.json({
@@ -201,7 +209,8 @@ class AppointmentController {
           await AppointmentService.rescheduleAppointment(
             req.params.id,
             req.body.appointmentDate,
-            req.body.appointmentTime
+            req.body.appointmentTime,
+            req.user
           );
 
         res.json({
@@ -217,7 +226,8 @@ class AppointmentController {
         const data =
           await AppointmentService.addNotes(
             req.params.id,
-            req.body.notes
+            req.body.notes,
+            req.user
           );
 
         res.json({
@@ -231,7 +241,9 @@ class AppointmentController {
     asyncHandler(
       async (req, res) => {
         const data =
-          await AppointmentService.getTodayAppointments();
+          await AppointmentService.getTodayAppointments(
+            req.user
+          );
 
         res.json({
           success: true,
@@ -244,7 +256,9 @@ class AppointmentController {
     asyncHandler(
       async (req, res) => {
         const data =
-          await AppointmentService.getUpcomingAppointments();
+          await AppointmentService.getUpcomingAppointments(
+            req.user
+          );
 
         res.json({
           success: true,

@@ -35,7 +35,7 @@ const faqs = [
   {
     question: "Is my medical data secure?",
     answer:
-      "The demo implements hashed passwords, in-memory access tokens, httpOnly refresh cookies with rotation, role checks, rate limits, and audit logging. It is not HIPAA-compliant and has no business associate agreements. Do not enter real medical data.",
+      "The app implements hashed passwords, in-memory access tokens, httpOnly refresh cookies with rotation, role checks, rate limits, and audit logging. It has not completed a HIPAA certification or SOC 2 audit, and no business associate agreements are in place. See the privacy policy for the full data-handling picture.",
   },
   {
     question: "How accurate is the AI assistant?",
@@ -45,12 +45,12 @@ const faqs = [
   {
     question: "Can I access my records anytime?",
     answer:
-      "Records you upload are available in your patient workspace while the demo database and API are running. This is a portfolio deployment without an uptime guarantee, so do not treat it as your system of record.",
+      "Records you upload are available in your patient workspace whenever the service is running. There is no uptime guarantee, so keep your own copy of anything important.",
   },
   {
     question: "How do I reset my password?",
     answer:
-      "Use Forgot Password on the sign-in page. If SMTP is configured, a reset link is emailed; otherwise the local/demo environment will not be able to deliver one.",
+      "Use Forgot Password on the sign-in page. If SMTP is configured, a reset link is emailed; otherwise no email will be delivered and an administrator must reset the account.",
   },
   {
     question: "I found a security issue. Where should I report it?",
@@ -146,13 +146,13 @@ const SupportPage = () => {
               Support
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              This is a demo project, so support is best-effort. Start with the
+              Support is community-based and best-effort. Start with the
               documentation; if that doesn't solve it, open a GitHub issue with
               enough detail to reproduce the problem.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
-              <Badge variant="warning" size="sm">Demo project</Badge>
-              <span>No SLA · No emergency support</span>
+              <Badge variant="info" size="sm">Community support</Badge>
+              <span>GitHub issues · Best-effort response</span>
             </div>
           </motion.div>
         </div>
@@ -385,7 +385,7 @@ const SupportPage = () => {
                 Common questions
               </h2>
               <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                Honest answers, including the limits of the demo.
+                Clear answers about the product, security, and AI limits.
               </p>
 
               <div className="mt-6 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">

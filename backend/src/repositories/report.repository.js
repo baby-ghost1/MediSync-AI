@@ -3,6 +3,22 @@ import BaseRepository from "./base.repository.js";
 import { Report } from "../models/index.js";
 import { escapeRegex } from "../utils/index.js";
 
+const PATIENT_POPULATE = {
+  path: "patient",
+  populate: {
+    path: "user",
+    select: "firstName lastName email avatar",
+  },
+};
+
+const DOCTOR_POPULATE = {
+  path: "doctor",
+  populate: {
+    path: "user",
+    select: "firstName lastName email avatar",
+  },
+};
+
 class ReportRepository extends BaseRepository {
   constructor() {
     super(Report);
@@ -12,9 +28,9 @@ class ReportRepository extends BaseRepository {
       Report
   ========================================== */
 
-  async getReport(id) {
+  async getReport(id, scope = {}) {
     return this.model
-      .findById(id)
+      .findOne({ _id: id, ...scope })
       .populate({
         path: "patient",
         populate: {
@@ -39,8 +55,11 @@ class ReportRepository extends BaseRepository {
     options = {}
   ) {
     return this.find(filter, {
-      populate:
-        "patient doctor appointment",
+      populate: [
+        PATIENT_POPULATE,
+        DOCTOR_POPULATE,
+        "appointment",
+      ],
       ...options,
     });
   }
@@ -58,8 +77,10 @@ class ReportRepository extends BaseRepository {
         patient: patientId,
       },
       {
-        populate:
-          "doctor appointment",
+        populate: [
+          DOCTOR_POPULATE,
+          "appointment",
+        ],
         ...options,
       }
     );
@@ -78,8 +99,10 @@ class ReportRepository extends BaseRepository {
         doctor: doctorId,
       },
       {
-        populate:
-          "patient appointment",
+        populate: [
+          PATIENT_POPULATE,
+          "appointment",
+        ],
         ...options,
       }
     );
@@ -97,9 +120,11 @@ class ReportRepository extends BaseRepository {
         appointment:
           appointmentId,
       })
-      .populate(
-        "patient doctor appointment"
-      );
+      .populate([
+        PATIENT_POPULATE,
+        DOCTOR_POPULATE,
+        "appointment",
+      ]);
   }
 
   /* ==========================================
@@ -199,8 +224,10 @@ class ReportRepository extends BaseRepository {
       {
         page,
         limit,
-        populate:
-          "patient doctor",
+        populate: [
+          PATIENT_POPULATE,
+          DOCTOR_POPULATE,
+        ],
       }
     );
   }
@@ -216,9 +243,10 @@ class ReportRepository extends BaseRepository {
       .find({
         category,
       })
-      .populate(
-        "patient doctor"
-      );
+      .populate([
+        PATIENT_POPULATE,
+        DOCTOR_POPULATE,
+      ]);
   }
 
   /* ==========================================

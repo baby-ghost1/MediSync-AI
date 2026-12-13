@@ -50,7 +50,6 @@ const DashboardPage = () => {
   if (isLoading) return <DashboardGridSkeleton />;
 
   const d = dashboard || {};
-  const stats = d.stats || d.statistics || {};
   const appointments = todayAppts?.appointments || todayAppts?.data || d.todayAppointments || [];
   const notifications = notifs?.notifications || notifs?.data || [];
 
@@ -66,24 +65,24 @@ const DashboardPage = () => {
     >
       <motion.div variants={itemVariants} className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div>
-          <Badge variant="gradient" size="md">Doctor Dashboard</Badge>
+          <Badge variant="primary" size="md">Doctor Dashboard</Badge>
           <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-            {greeting} Doctor
+            {greeting}, Doctor
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--muted-foreground)]">
             Manage patients, appointments and AI-assisted diagnosis from one place.
           </p>
         </div>
         <Link to={ROUTES.DOCTOR.APPOINTMENTS}>
-          <Button size="lg" variant="gradient">View Schedule</Button>
+          <Button size="lg" variant="primary">View Schedule</Button>
         </Link>
       </motion.div>
 
       <motion.div variants={itemVariants} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <StatCard title="Today's Patients" value={stats.todayPatients ?? 0} icon={Users} color="from-[var(--primary)] to-[var(--accent)]" />
-        <StatCard title="Appointments" value={stats.totalAppointments ?? 0} icon={CalendarDays} color="from-[var(--success)] to-[var(--success)]" />
-        <StatCard title="AI Reports" value={stats.aiReports ?? 0} icon={BrainCircuit} color="from-[var(--primary)] to-[var(--primary-hover)]" />
-        <StatCard title="Success Rate" value={stats.successRate ?? "98%"} icon={HeartPulse} color="from-[var(--primary)] to-[var(--accent)]" />
+        <StatCard title="Today's Patients" value={d.todayPatients ?? 0} icon={Users} color="from-[var(--primary)] to-[var(--info)]" />
+        <StatCard title="Total Appointments" value={d.totalAppointments ?? 0} icon={CalendarDays} color="from-[var(--success)] to-[#059669]" />
+        <StatCard title="AI Reports" value={d.aiReports ?? 0} icon={BrainCircuit} color="from-[var(--primary)] to-[var(--primary-hover)]" />
+        <StatCard title="Completed" value={d.completedAppointments ?? 0} icon={Activity} color="from-[var(--accent)] to-[var(--primary)]" />
       </motion.div>
 
       <div className="grid gap-6 xl:grid-cols-3">
@@ -103,13 +102,15 @@ const DashboardPage = () => {
               />
               <div className="space-y-3">
                 {appointments.length === 0 ? (
-                  <p className="py-6 text-center text-sm text-[var(--text-secondary)]">
+                  <p className="py-6 text-center text-sm text-[var(--muted-foreground)]">
                     No appointments today
                   </p>
                 ) : (
                   appointments.map((apt, i) => {
                     const patient = apt.patient || {};
-                    const patientName = patient.firstName && patient.lastName ? `${patient.firstName} ${patient.lastName}` : patient.name || "Patient";
+                    const patientUser = patient.user || {};
+                    const patientName =
+                      [patientUser.firstName, patientUser.lastName].filter(Boolean).join(" ") || "Patient";
                     return (
                       <Link key={apt._id} to={`${ROUTES.DOCTOR.APPOINTMENTS}/${apt._id}`}>
                         <motion.div
@@ -117,15 +118,15 @@ const DashboardPage = () => {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                           whileHover={{ scale: 1.005, y: -1 }}
-                          className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-300 hover:shadow-[var(--shadow-md)] sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-4 transition-all duration-300 hover:shadow-[var(--shadow-card-hover)] sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div className="flex items-center gap-3">
-                            <Avatar name={patientName} size="md" />
+                            <Avatar src={patientUser.avatar?.url} name={patientName} size="md" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-[var(--text-primary)]">
+                              <p className="text-sm font-semibold text-[var(--foreground)]">
                                 {patientName}
                               </p>
-                              <p className="text-xs text-[var(--text-secondary)]">
+                              <p className="text-xs text-[var(--muted-foreground)]">
                                 {patient.age ? `Age ${patient.age} · ` : ""}
                                 {apt.reason || apt.type || "Consultation"}
                               </p>
@@ -134,7 +135,7 @@ const DashboardPage = () => {
                           <div className="flex flex-wrap gap-2">
                             <Badge variant="secondary" size="sm">
                               <Clock3 size={12} className="mr-1 inline" />
-                              {apt.time || "N/A"}
+                              {apt.appointmentTime || "N/A"}
                             </Badge>
                             <Badge
                               variant={
@@ -148,7 +149,7 @@ const DashboardPage = () => {
                             >
                               {apt.status || "scheduled"}
                             </Badge>
-                            <Button size="sm" variant="gradient">
+                            <Button size="sm" variant="primary">
                               Open
                             </Button>
                           </div>
@@ -162,10 +163,10 @@ const DashboardPage = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <Card className="overflow-hidden bg-[var(--gradient-accent)] text-[var(--primary-foreground)] border-0">
+            <Card className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)]">
               <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <Badge variant="glass" size="md">AI Clinical Assistant</Badge>
+                  <Badge variant="secondary" size="md">AI Clinical Assistant</Badge>
                   <h2 className="mt-4 text-xl font-bold sm:text-2xl">
                     AI Assisted Diagnosis
                   </h2>
@@ -178,13 +179,13 @@ const DashboardPage = () => {
                       <Button variant="secondary" size="md">Open AI</Button>
                     </Link>
                     <Link to={ROUTES.DOCTOR.REPORTS}>
-                      <Button variant="glass">Upload Report</Button>
+                      <Button variant="outline">Upload Report</Button>
                     </Link>
                   </div>
                 </div>
                 <motion.div
-                  animate={{ rotate: [0, 4, -4, 0] }}
-                  transition={{ repeat: Infinity, duration: 5 }}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ repeat: Infinity, duration: 4 }}
                   className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15"
                 >
                   <BrainCircuit size={56} />
@@ -198,22 +199,22 @@ const DashboardPage = () => {
               <CardHeader title="Today's Analytics" subtitle="Quick performance overview" />
               <div className="grid gap-4 sm:grid-cols-3">
                 {[
-                  { title: "Patients Seen", value: stats.patientsSeen ?? stats.todayPatients ?? "0", icon: Users, color: "text-[var(--primary)]" },
-                  { title: "Pending Reports", value: stats.pendingReports ?? "0", icon: FileText, color: "text-[var(--warning)]" },
-                  { title: "Diagnosis Accuracy", value: stats.diagnosisAccuracy ?? stats.successRate ?? "98%", icon: Activity, color: "text-[var(--success)]" },
+                  { title: "Patients Seen", value: d.completedAppointments ?? 0, icon: Users, color: "text-[var(--primary)]" },
+                  { title: "Pending Reports", value: d.aiReports ?? 0, icon: FileText, color: "text-[var(--warning)]" },
+                  { title: "Pending Appointments", value: d.pendingAppointments ?? 0, icon: Activity, color: "text-[var(--success)]" },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
                     <motion.div
                       key={item.title}
                       whileHover={{ y: -3 }}
-                      className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-off)] p-5 transition-all duration-300 hover:shadow-[var(--shadow-md)]"
+                      className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--secondary)] p-5 transition-all duration-300 hover:shadow-[var(--shadow-card-hover)]"
                     >
                       <Icon size={24} className={item.color} />
-                      <p className="mt-3 text-xs text-[var(--text-secondary)]">
+                      <p className="mt-3 text-xs text-[var(--muted-foreground)]">
                         {item.title}
                       </p>
-                      <h3 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
+                      <h3 className="mt-1 text-xl font-bold text-[var(--foreground)]">
                         {item.value}
                       </h3>
                     </motion.div>
@@ -231,22 +232,24 @@ const DashboardPage = () => {
               <div className="space-y-3">
                 {appointments.slice(0, 4).map((apt, i) => {
                   const patient = apt.patient || {};
-                  const patientName = patient.firstName && patient.lastName ? `${patient.firstName} ${patient.lastName}` : patient.name || "Patient";
+                  const patientUser = patient.user || {};
+                  const patientName =
+                    [patientUser.firstName, patientUser.lastName].filter(Boolean).join(" ") || "Patient";
                   return (
                     <motion.div
-                      key={apt._id || apt.time}
+                      key={apt._id || apt.appointmentTime}
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.06, duration: 0.3 }}
                       whileHover={{ x: 4 }}
-                      className="flex items-center justify-between rounded-[var(--radius-lg)] border border-[var(--border)] p-3 transition-all duration-300 hover:bg-[var(--surface-off)]"
+                      className="flex items-center justify-between rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-3 transition-all duration-300 hover:bg-[var(--secondary)]"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-[var(--text-primary)]">
+                        <p className="text-sm font-medium text-[var(--foreground)]">
                           {patientName}
                         </p>
-                        <p className="text-xs text-[var(--text-secondary)]">
-                          {apt.time || "N/A"}
+                        <p className="text-xs text-[var(--muted-foreground)]">
+                          {apt.appointmentTime || "N/A"}
                         </p>
                       </div>
                       <Badge variant={apt.status === "confirmed" ? "success" : "primary"} size="sm">
@@ -264,7 +267,7 @@ const DashboardPage = () => {
               <CardHeader title="Notifications" subtitle="Recent activity" />
               <div className="space-y-3">
                 {notifications.length === 0 ? (
-                  <p className="py-4 text-center text-xs text-[var(--text-secondary)]">
+                  <p className="py-4 text-center text-xs text-[var(--muted-foreground)]">
                     No new notifications
                   </p>
                 ) : (
@@ -275,12 +278,12 @@ const DashboardPage = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05, duration: 0.3 }}
                       whileHover={{ scale: 1.01 }}
-                      className="flex gap-2.5 rounded-[var(--radius-lg)] bg-[var(--surface-off)] p-3 transition-all duration-300"
+                      className="flex gap-2.5 rounded-[var(--radius-lg)] border border-[var(--border)]/60 bg-[var(--secondary)] p-3"
                     >
-                      <div className="rounded-lg bg-[var(--primary)]/10 p-1.5 text-[var(--primary)]">
+                      <div className="rounded-lg bg-[var(--primary-light)] p-1.5 text-[var(--primary)]">
                         <Bell size={14} />
                       </div>
-                      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
                         {notif.message}
                       </p>
                     </motion.div>
@@ -291,16 +294,16 @@ const DashboardPage = () => {
           </motion.div>
 
           <motion.div variants={itemVariants}>
-            <Card className="overflow-hidden bg-[var(--gradient-success)] text-[var(--primary-foreground)] border-0">
+            <Card className="overflow-hidden border-0 bg-[var(--success)] text-[var(--success-foreground)]">
               <div className="text-center">
                 <HeartPulse size={40} className="mx-auto" />
                 <h2 className="mt-4 text-4xl font-bold">
-                  {stats.satisfactionRate ?? stats.successRate ?? "98%"}
+                  {d.completedAppointments ?? 0} Completed
                 </h2>
-                <p className="mt-1 text-sm text-[var(--primary-foreground)]/80">Patient Satisfaction</p>
-                <div className="mt-5 rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 p-4">
-                  <p className="text-xs leading-relaxed text-[var(--primary-foreground)]/90">
-                    {stats.satisfactionMessage || "Your patient satisfaction score has improved by 6% compared to last month."}
+                <p className="mt-1 text-sm text-[var(--success-foreground)]/80">Appointments Completed</p>
+                <div className="mt-5 rounded-[var(--radius-lg)] bg-[var(--success-foreground)]/15 p-4">
+                  <p className="text-xs leading-relaxed text-[var(--success-foreground)]/90">
+                    Track your completed consultations from the appointments page.
                   </p>
                 </div>
               </div>
@@ -316,7 +319,7 @@ const DashboardPage = () => {
                   { title: "Reports", icon: FileText, path: ROUTES.DOCTOR.REPORTS },
                   { title: "AI", icon: BrainCircuit, path: ROUTES.DOCTOR.AI_ANALYSIS },
                   { title: "Schedule", icon: CalendarDays, path: ROUTES.DOCTOR.APPOINTMENTS },
-                  { title: "Vitals", icon: Activity, path: ROUTES.DOCTOR.PATIENTS },
+                  { title: "Prescriptions", icon: Activity, path: ROUTES.DOCTOR.PRESCRIPTIONS },
                   { title: "Profile", icon: Stethoscope, path: ROUTES.DOCTOR.PROFILE },
                 ].map((item) => {
                   const Icon = item.icon;
@@ -325,10 +328,10 @@ const DashboardPage = () => {
                       <motion.button
                         whileHover={{ y: -3 }}
                         whileTap={{ scale: 0.97 }}
-                        className="w-full rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-off)] p-[18px] transition-all duration-300 hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 hover:shadow-[var(--shadow-sm)]"
+                        className="w-full rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--secondary)] p-[18px] transition-all duration-300 hover:border-[var(--primary)]/50 hover:bg-[var(--primary-light)] hover:shadow-[var(--shadow-sm)]"
                       >
                         <Icon size={22} className="mx-auto text-[var(--primary)]" />
-                        <p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                        <p className="mt-2 text-xs font-semibold text-[var(--foreground)]">
                           {item.title}
                         </p>
                       </motion.button>

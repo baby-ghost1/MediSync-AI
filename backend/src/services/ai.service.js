@@ -1,5 +1,6 @@
 import ai from "../config/googleAI.js";
 import { ReportRepository, ChatRepository } from "../repositories/index.js";
+import ReportService from "./report.service.js";
 import Conversation from "../models/Conversation.js";
 import { ApiError } from "../utils/index.js";
 import {
@@ -97,8 +98,9 @@ class AIService {
       Report Summary
   ========================================== */
 
-  async summarizeReport(reportId) {
-    const report = await ReportRepository.getReport(reportId);
+  async summarizeReport(reportId, user) {
+    const scope = await ReportService.getAccessFilter(user);
+    const report = await ReportRepository.getReport(reportId, scope);
 
     if (!report) {
       throw new ApiError(404, "Report not found.");
@@ -135,8 +137,9 @@ class AIService {
       Health Score
   ========================================== */
 
-  async generateHealthScore(reportId) {
-    const report = await ReportRepository.getReport(reportId);
+  async generateHealthScore(reportId, user) {
+    const scope = await ReportService.getAccessFilter(user);
+    const report = await ReportRepository.getReport(reportId, scope);
 
     if (!report) {
       throw new ApiError(404, "Report not found.");

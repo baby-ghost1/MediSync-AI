@@ -88,7 +88,7 @@ const DoctorsPage = () => {
                         <p className="mt-1 text-sm text-[var(--primary)]">{doctor.specialization}</p>
                         <div className="mt-3 flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
                           <MapPin size={14} />
-                          {doctor.location || doctor.hospital || "City Hospital"}
+                          {doctor.location || doctor.hospital || "Not specified"}
                         </div>
                         <div className="mt-1 flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
                           <Clock size={14} />

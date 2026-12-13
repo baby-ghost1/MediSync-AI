@@ -117,7 +117,7 @@ const AppointmentDetailsPage = () => {
                   { icon: CalendarDays, label: "Date", value: new Date(a.date).toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) },
                   { icon: Clock, label: "Time", value: a.time },
                   { icon: Stethoscope, label: "Type", value: a.type || "In-Person" },
-                  { icon: MapPin, label: "Location", value: a.location || "Main Hospital" },
+                  { icon: MapPin, label: "Location", value: a.location || "Not specified" },
                   { icon: FileText, label: "Reason", value: a.reason || "General consultation" },
                   { icon: MessageSquare, label: "Notes", value: a.notes || "No notes added" },
                 ].map((item) => (

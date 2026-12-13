@@ -18,12 +18,12 @@ class AIController {
   });
 
   summarizeReport = asyncHandler(async (req, res) => {
-    const data = await AIService.summarizeReport(req.params.reportId);
+    const data = await AIService.summarizeReport(req.params.reportId, req.user);
     res.json({ success: true, summary: data?.aiSummary || data?.summary || data?.message });
   });
 
   generateHealthScore = asyncHandler(async (req, res) => {
-    const data = await AIService.generateHealthScore(req.params.reportId);
+    const data = await AIService.generateHealthScore(req.params.reportId, req.user);
     res.json({ success: true, score: data?.healthScore, summary: data?.aiSummary });
   });
 

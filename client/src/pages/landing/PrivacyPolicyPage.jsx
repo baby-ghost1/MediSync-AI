@@ -28,9 +28,9 @@ const fadeInUp = {
 const sections = [
   {
     icon: AlertTriangle,
-    title: "This is a demo, not a health service",
+    title: "Important notice",
     content:
-      "MediSync AI is a demonstration and portfolio project. It is not a covered entity, a healthcare provider, or a HIPAA-compliant system, and no business associate agreements are in place with its providers. Do not enter real medical records, prescriptions, or other protected health information. If you are in an emergency, contact local emergency services.",
+      "MediSync AI is a software project, not a covered entity or a licensed healthcare provider. It has not completed a HIPAA certification or SOC 2 audit, and no business associate agreements are in place. It is not intended for protected health information. If you are in an emergency, contact local emergency services.",
   },
   {
     icon: Database,
@@ -42,7 +42,7 @@ const sections = [
     icon: FileCheck,
     title: "How data is used",
     content:
-      "Data is used to operate the demo: authenticate accounts, show the correct role workspace, manage appointments and records, generate AI responses you request, send in-app notifications, investigate errors, and protect the service from abuse. We do not sell personal information or use it for advertising.",
+      "Data is used to operate the service: authenticate accounts, show the correct role workspace, manage appointments and records, generate AI responses you request, send in-app notifications, investigate errors, and protect the service from abuse. We do not sell personal information or use it for advertising.",
   },
   {
     icon: Cookie,
@@ -66,19 +66,19 @@ const sections = [
     icon: Trash2,
     title: "Retention and deletion",
     content:
-      "Account and profile data remain until you delete your account or the demo operator removes it. Deleting your account revokes sessions and removes the account record; related records and backups may persist for a limited period before being purged. Uploaded files are removed from Cloudinary when their owning records are deleted, where the integration is configured.",
+      "Account and profile data remain until you delete your account or the service operator removes it. Deleting your account revokes sessions and removes the account record; related records and backups may persist for a limited period before being purged. Uploaded files are removed from Cloudinary when their owning records are deleted, where the integration is configured.",
   },
   {
     icon: ShieldCheck,
     title: "Your choices",
     content:
-      "You can update your profile, change your password, and delete your account from settings. You can ask questions or request deletion help through the public issue tracker. Because this is a demo without a legal entity or data protection officer, requests are handled on a best-effort basis.",
+      "You can update your profile, change your password, and delete your account from settings. You can ask questions or request deletion help through the public issue tracker. Because this project does not publish a dedicated data protection officer, requests are handled on a best-effort basis.",
   },
   {
     icon: Users,
     title: "Children",
     content:
-      "The demo is not directed at children under 18, and we do not knowingly collect their personal information. Do not create accounts for minors.",
+      "The service is not directed at children under 18, and we do not knowingly collect their personal information. Do not create accounts for minors.",
   },
   {
     icon: FileCheck,
@@ -107,7 +107,7 @@ const PrivacyPolicyPage = () => {
               Privacy Policy
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              What this demo stores, where it goes, and the limits you should
+              What this service stores, where it goes, and the limits you should
               know before using it.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
@@ -138,8 +138,8 @@ const PrivacyPolicyPage = () => {
             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-[var(--warning)]" />
             <p className="text-sm leading-relaxed text-[var(--warning)]">
               <span className="font-semibold">Do not upload real medical data.</span>{" "}
-              This deployment exists to demonstrate the product and is not
-              built or contracted for protected health information.
+              This deployment is not built or contracted for protected health
+              information.
             </p>
           </div>
 

@@ -12,6 +12,42 @@ import {
 
 class PrescriptionService {
   /* ==========================================
+      Access scope
+  ========================================== */
+
+  async getAccessFilter(user) {
+    if (!user) {
+      throw new ApiError(401, "Authentication required.");
+    }
+
+    if (user.role === "admin") {
+      return {};
+    }
+
+    if (user.role === "patient") {
+      const patient = await PatientRepository.findByUserId(user._id);
+
+      if (!patient) {
+        throw new ApiError(404, "Patient profile not found.");
+      }
+
+      return { patient: patient._id };
+    }
+
+    if (user.role === "doctor") {
+      const doctor = await DoctorRepository.findByUserId(user._id);
+
+      if (!doctor) {
+        throw new ApiError(404, "Doctor profile not found.");
+      }
+
+      return { doctor: doctor._id };
+    }
+
+    throw new ApiError(403, "Unsupported account role.");
+  }
+
+  /* ==========================================
       Create Prescription
   ========================================== */
 
@@ -88,10 +124,13 @@ class PrescriptionService {
       Prescription
   ========================================== */
 
-  async getPrescription(id) {
+  async getPrescription(id, user) {
+    const scope = await this.getAccessFilter(user);
+
     const prescription =
       await PrescriptionRepository.getPrescription(
-        id
+        id,
+        scope
       );
 
     if (!prescription) {
@@ -105,7 +144,8 @@ class PrescriptionService {
   }
 
   async getPrescriptions(
-    query
+    query,
+    user
   ) {
     const {
       page = 1,
@@ -113,7 +153,7 @@ class PrescriptionService {
       status,
     } = query;
 
-    const filter = {};
+    const filter = await this.getAccessFilter(user);
 
     if (status) {
       filter.status = status;

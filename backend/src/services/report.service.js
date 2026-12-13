@@ -12,6 +12,42 @@ import {
 
 class ReportService {
   /* ==========================================
+      Access scope
+  ========================================== */
+
+  async getAccessFilter(user) {
+    if (!user) {
+      throw new ApiError(401, "Authentication required.");
+    }
+
+    if (user.role === "admin") {
+      return {};
+    }
+
+    if (user.role === "patient") {
+      const patient = await PatientRepository.findByUserId(user._id);
+
+      if (!patient) {
+        throw new ApiError(404, "Patient profile not found.");
+      }
+
+      return { patient: patient._id };
+    }
+
+    if (user.role === "doctor") {
+      const doctor = await DoctorRepository.findByUserId(user._id);
+
+      if (!doctor) {
+        throw new ApiError(404, "Doctor profile not found.");
+      }
+
+      return { doctor: doctor._id };
+    }
+
+    throw new ApiError(403, "Unsupported account role.");
+  }
+
+  /* ==========================================
       Create Report
   ========================================== */
 
@@ -86,10 +122,13 @@ class ReportService {
       Reports
   ========================================== */
 
-  async getReport(id) {
+  async getReport(id, user) {
+    const scope = await this.getAccessFilter(user);
+
     const report =
       await ReportRepository.getReport(
-        id
+        id,
+        scope
       );
 
     if (!report) {
@@ -102,14 +141,14 @@ class ReportService {
     return report;
   }
 
-  async getReports(query) {
+  async getReports(query, user) {
     const {
       page = 1,
       limit = 10,
       category,
     } = query;
 
-    const filter = {};
+    const filter = await this.getAccessFilter(user);
 
     if (category) {
       filter.category =

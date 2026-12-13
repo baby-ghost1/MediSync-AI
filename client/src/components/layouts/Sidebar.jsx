@@ -208,6 +208,7 @@ const Sidebar = () => {
                     >
                       <NavLink
                         to={item.path}
+                        onClick={() => setMobileMenuOpen(false)}
                         className={`
                           group
                           relative

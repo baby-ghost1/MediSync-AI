@@ -24,7 +24,8 @@ class PrescriptionController {
     asyncHandler(async (req, res) => {
       const data =
         await PrescriptionService.getPrescriptions(
-          req.query
+          req.query,
+          req.user
         );
 
       res.json({
@@ -37,7 +38,8 @@ class PrescriptionController {
     asyncHandler(async (req, res) => {
       const data =
         await PrescriptionService.getPrescription(
-          req.params.id
+          req.params.id,
+          req.user
         );
 
       res.json({

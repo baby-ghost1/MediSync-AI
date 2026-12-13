@@ -40,7 +40,7 @@ const sections = [
       {
         title: "Create an account",
         content:
-          "Register with a name, email, and password, then choose Patient or Doctor. Email verification is required before sign-in. Use sample details only; this deployment is a demo.",
+          "Register with a name, email, and password, then choose Patient or Doctor. Email verification is required before sign-in.",
       },
       {
         title: "Doctor accounts need approval",
@@ -53,9 +53,9 @@ const sections = [
           "Patients land on /patient/dashboard, doctors on /doctor/dashboard, and administrators on /admin/dashboard. Each area has its own navigation and permissions.",
       },
       {
-        title: "Use sample data",
+        title: "Notifications",
         content:
-          "Do not enter real medical records, prescriptions, or personal health information. This is a portfolio/demo deployment, not a production clinical system.",
+          "Appointment confirmations, cancellations, and other updates appear in the notification menu. The unread count is scoped to your account and refreshes with your session.",
       },
     ],
   },
@@ -113,7 +113,7 @@ const sections = [
       {
         title: "Prescriptions and templates",
         content:
-          "Create a prescription from a visit and save reusable templates for common instructions. This is demo functionality; never issue a real prescription here.",
+          "Create a prescription from a visit and save reusable templates for common instructions. Each prescription stays tied to the visit and is visible in the patient's record.",
       },
       {
         title: "AI report analysis",
@@ -127,7 +127,7 @@ const sections = [
     icon: Users,
     title: "Admin guide",
     summary:
-      "Approve doctors, monitor activity, and keep the demo environment tidy.",
+      "Approve doctors, monitor activity, and keep the platform running smoothly.",
     topics: [
       {
         title: "Doctor approvals",
@@ -147,7 +147,7 @@ const sections = [
       {
         title: "System settings",
         content:
-          "The settings page exposes platform configuration state. Changing critical settings is intentionally limited in this demo.",
+          "The settings page exposes platform configuration state. Changing critical settings is restricted to administrators.",
       },
     ],
   },
@@ -185,7 +185,7 @@ const sections = [
     icon: ShieldCheck,
     title: "Security and privacy",
     summary:
-      "The controls that exist, and the controls this demo does not claim.",
+      "How authentication, authorization, audit logging, and data handling work.",
     topics: [
       {
         title: "Authentication",
@@ -203,9 +203,9 @@ const sections = [
           "Sensitive endpoints have dedicated rate limits, responses use structured error codes, requests carry correlation IDs, and security-relevant actions are audited.",
       },
       {
-        title: "What is not claimed",
+        title: "Certification status",
         content:
-          "This project is not HIPAA-compliant, has not completed a SOC 2 audit, and has no business associate agreements with its providers. Do not use it for protected health information.",
+          "MediSync AI has not completed a HIPAA certification or a SOC 2 audit, and no business associate agreements are in place. The controls above are engineering measures, not compliance certifications.",
       },
     ],
   },

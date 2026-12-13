@@ -11,8 +11,14 @@ class DoctorService {
       Dashboard
   ========================================== */
 
-  async getDashboard() {
-    return DoctorRepository.getStatistics();
+  async getDashboard(userId) {
+    const doctor = await DoctorRepository.findByUserId(userId);
+
+    if (!doctor) {
+      throw new ApiError(404, "Doctor profile not found.");
+    }
+
+    return DoctorRepository.getDashboardStats(doctor._id);
   }
 
   /* ==========================================

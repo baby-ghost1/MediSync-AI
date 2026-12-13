@@ -11,7 +11,9 @@ class DoctorController {
     asyncHandler(
       async (req, res) => {
         const data =
-          await DoctorService.getDashboard();
+          await DoctorService.getDashboard(
+            req.user._id
+          );
 
         res.json({
           success: true,

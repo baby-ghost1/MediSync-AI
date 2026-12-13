@@ -11,7 +11,7 @@ const router = Router();
 router.use(auth);
 
 router.get("/prescription/:id", asyncHandler(async (req, res) => {
-  const prescription = await PrescriptionService.getPrescription(req.params.id);
+  const prescription = await PrescriptionService.getPrescription(req.params.id, req.user);
   const pdf = await PdfService.generatePrescriptionPdf(prescription);
 
   const filename = `prescription_${req.params.id}.pdf`;
@@ -21,7 +21,7 @@ router.get("/prescription/:id", asyncHandler(async (req, res) => {
 }));
 
 router.get("/report/:id", asyncHandler(async (req, res) => {
-  const report = await ReportService.getReport(req.params.id);
+  const report = await ReportService.getReport(req.params.id, req.user);
   const pdf = await PdfService.generateReportPdf(report);
 
   const filename = `report_${req.params.id}.pdf`;

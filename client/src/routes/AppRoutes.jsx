@@ -2,6 +2,7 @@
 import {
   lazy,
   Suspense,
+  useEffect,
 } from "react";
 
 import {
@@ -388,6 +389,37 @@ const RoleRoute = ({
 
 const AppRoutes = () => {
   const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      return undefined;
+    }
+
+    const targetId = decodeURIComponent(location.hash.replace(/^#/, ""));
+    let frame = null;
+    let attempts = 0;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(targetId);
+
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      if (attempts < 60) {
+        attempts += 1;
+        frame = window.requestAnimationFrame(scrollToTarget);
+      }
+    };
+
+    scrollToTarget();
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.pathname, location.hash]);
 
   return (
     <Suspense fallback={<Loader />}>

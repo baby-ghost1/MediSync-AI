@@ -24,7 +24,8 @@ class ReportController {
     asyncHandler(async (req, res) => {
       const data =
         await ReportService.getReports(
-          req.query
+          req.query,
+          req.user
         );
 
       res.json({
@@ -37,7 +38,8 @@ class ReportController {
     asyncHandler(async (req, res) => {
       const data =
         await ReportService.getReport(
-          req.params.id
+          req.params.id,
+          req.user
         );
 
       res.json({
