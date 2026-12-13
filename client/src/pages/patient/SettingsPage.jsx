@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
-  Bell, Shield, Trash2, Download,
-  Eye, EyeOff,
+  Bell, Trash2, Download,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -16,8 +15,6 @@ import authService from "@/services/auth.service";
 
 const SettingsPage = () => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [twoFactor, setTwoFactor] = useState(false);
-  const [showSensitive, setShowSensitive] = useState(false);
 
   const { data: preferences } = useApiQuery({
     queryKey: ["notification-preferences"],
@@ -29,6 +26,32 @@ const SettingsPage = () => {
     onSuccess: () => { setShowDeleteConfirm(false); toast.success("Account deleted successfully"); },
     errorMessage: "Failed to delete account",
   });
+
+  const handleDownloadData = async () => {
+    try {
+      const [me, prefs] = await Promise.all([
+        authService.me(),
+        notificationService.getPreferences().catch(() => null),
+      ]);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        profile: me?.data || me,
+        notificationPreferences: prefs?.preferences || prefs || {},
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "medisync-my-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Your data has been downloaded");
+    } catch {
+      toast.error("Failed to download your data");
+    }
+  };
 
   const { mutate: updatePreferences } = useApiMutation({
     mutationFn: (payload) => notificationService.updatePreferences(payload),
@@ -56,71 +79,13 @@ const SettingsPage = () => {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Personal preferences</p>
             <h2 className="mt-2 text-xl font-semibold">Fine-tune your experience and privacy settings</h2>
-            <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Adjust notifications, appearance and account security in one place.</p>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Adjust your notification preferences and account settings in one place.</p>
           </div>
           <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">Secure and personalized</p>
           </div>
         </div>
       </Card>
-
-      <div className="grid gap-8 xl:grid-cols-2">
-        <Card>
-          <CardHeader
-            title="Security"
-            subtitle="Manage your account security"
-          />
-          <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-[var(--radius-lg)] bg-[var(--secondary)] p-4">
-              <div className="flex items-center gap-4">
-                <div className="rounded-xl bg-[var(--accent-light)] p-3 text-[var(--accent)]">
-                  <Shield size={20} />
-                </div>
-                <div>
-                  <p className="font-semibold text-[var(--foreground)]">Two-Factor Authentication</p>
-                  <p className="text-sm text-[var(--muted-foreground)]">Add an extra layer of security</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setTwoFactor(!twoFactor)}
-                className={`relative h-7 w-12 rounded-full transition-all duration-300 ${
-                  twoFactor ? "bg-[var(--primary)]" : "bg-[var(--border)]"
-                }`}
-              >
-                <div
-                  className={`absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-[var(--card-foreground)] shadow-[var(--shadow-sm)] transition-transform duration-300 ${
-                    twoFactor ? "translate-x-5" : ""
-                  }`}
-                />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between rounded-[var(--radius-lg)] bg-[var(--secondary)] p-4">
-              <div className="flex items-center gap-4">
-                <div className="rounded-xl bg-[var(--warning-light)] p-3 text-[var(--warning)]">
-                  {showSensitive ? <Eye size={20} /> : <EyeOff size={20} />}
-                </div>
-                <div>
-                  <p className="font-semibold text-[var(--foreground)]">Show Sensitive Data</p>
-                  <p className="text-sm text-[var(--muted-foreground)]">Display medical details on dashboard</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowSensitive(!showSensitive)}
-                className={`relative h-7 w-12 rounded-full transition-all duration-300 ${
-                  showSensitive ? "bg-[var(--primary)]" : "bg-[var(--border)]"
-                }`}
-              >
-                <div
-                  className={`absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-[var(--card-foreground)] shadow-[var(--shadow-sm)] transition-transform duration-300 ${
-                    showSensitive ? "translate-x-5" : ""
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-        </Card>
-      </div>
 
       <Card>
         <CardHeader
@@ -168,7 +133,7 @@ const SettingsPage = () => {
           subtitle="Irreversible actions"
         />
         <div className="flex flex-wrap gap-4">
-          <Button variant="outline" leftIcon={<Download size={18} />}>
+          <Button variant="outline" leftIcon={<Download size={18} />} onClick={handleDownloadData}>
             Download My Data
           </Button>
           <Button variant="danger" leftIcon={<Trash2 size={18} />} onClick={() => setShowDeleteConfirm(true)}>
