@@ -51,10 +51,10 @@ const ChatMessage = ({ message, isTyping = false, onRegenerate }) => {
   if (isTyping) {
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-4 px-4 py-2">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--gradient-primary)] shadow-lg">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]">
 <Bot size={18} className="text-[var(--primary-foreground)]" />
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-[var(--secondary)]/80 px-5 py-3.5 backdrop-blur-sm">
+        <div className="flex items-center gap-3 rounded-2xl bg-[var(--secondary)]/80 px-5 py-3.5">
           <span className="flex gap-1.5">
             <span className="h-2 w-2 animate-bounce rounded-full bg-[var(--primary)]" style={{ animationDelay: "0ms" }} />
             <span className="h-2 w-2 animate-bounce rounded-full bg-[var(--primary)]" style={{ animationDelay: "150ms" }} />
@@ -74,20 +74,20 @@ const ChatMessage = ({ message, isTyping = false, onRegenerate }) => {
       className={cn("flex gap-4 px-4 py-2 group", isUser ? "flex-row-reverse" : "")}
     >
       <div className={cn(
-        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-lg",
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border",
         isUser
-          ? "bg-[var(--muted-foreground)] shadow-black/10"
-          : "bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] shadow-[var(--primary)]/20"
+          ? "border-[var(--border-strong)] bg-[var(--secondary)]"
+          : "border-[var(--primary)] bg-[var(--primary)]"
       )}>
-        {isUser ? <User size={18} className="text-[var(--primary-foreground)]" /> : <Bot size={18} className="text-[var(--primary-foreground)]" />}
+        {isUser ? <User size={18} className="text-[var(--primary)]" /> : <Bot size={18} className="text-[var(--primary-foreground)]" />}
       </div>
 
       <div className={cn("max-w-[80%] min-w-0", isUser ? "items-end" : "items-start")}>
         <div className={cn(
-          "px-5 py-3.5 leading-7 shadow-sm",
+          "px-5 py-3.5 leading-7",
           isUser
-            ? "bg-[var(--gradient-primary)] text-[var(--primary-foreground)] rounded-2xl rounded-tr-md shadow-lg"
-            : "bg-[var(--card)] text-[var(--foreground)] rounded-2xl rounded-tl-md border border-[var(--border)]/60 shadow-lg shadow-black/5"
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] rounded-2xl rounded-tr-md border border-[var(--primary)]"
+            : "bg-[var(--card)] text-[var(--foreground)] rounded-2xl rounded-tl-md border border-[var(--border)] shadow-[var(--shadow-xs)]"
         )}>
           {isUser ? (
             <p className="whitespace-pre-wrap text-sm font-medium">{message.content}</p>

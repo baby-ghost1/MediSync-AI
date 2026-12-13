@@ -34,10 +34,10 @@ const HealthScore = () => {
   const score = result?.score ?? null;
   const scoreNum = Number(score);
   const getScoreColor = (s) => {
-    if (s >= 80) return "from-green-400 to-emerald-500";
-    if (s >= 60) return "from-yellow-400 to-amber-500";
-    if (s >= 40) return "from-orange-400 to-red-500";
-    return "from-red-400 to-rose-600";
+    if (s >= 80) return "bg-[var(--success)]";
+    if (s >= 60) return "bg-[var(--warning)]";
+    if (s >= 40) return "bg-[var(--warning)]";
+    return "bg-[var(--danger)]";
   };
 
   const getScoreLabel = (s) => {
@@ -59,7 +59,7 @@ const HealthScore = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-6 shadow-xl shadow-black/10">
+      <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--foreground)]">
           <Activity size={20} className="text-[var(--primary)]" />
           Calculate Health Score
@@ -75,7 +75,7 @@ const HealthScore = () => {
             onChange={(e) => setConditions(e.target.value)}
             placeholder="e.g., Type 2 diabetes, hypertension (optional)"
             rows={2}
-            className="w-full rounded-xl border-2 border-[var(--border)]/80 bg-[var(--card)]/80 px-4 py-3 text-sm outline-none transition-all duration-200 focus:border-[var(--primary)]/50 focus:ring-4 focus:ring-[var(--primary)]/20 text-[var(--foreground)]"
+            className="w-full rounded-xl border border-[var(--input-border)] bg-[var(--card)] px-4 py-3 text-sm outline-none transition-all duration-200 focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/15 text-[var(--foreground)]"
           />
         </div>
         <div className="mt-4">
@@ -88,7 +88,7 @@ const HealthScore = () => {
 
       {loading && (
         <div className="flex items-center justify-center py-12">
-          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg backdrop-blur-xl">
+          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg">
             <Spinner size="lg" />
             <span className="text-sm font-medium text-[var(--muted-foreground)]">Calculating your health score...</span>
           </div>
@@ -99,7 +99,7 @@ const HealthScore = () => {
 
       {result && !loading && !isNaN(scoreNum) && (
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="space-y-4">
-          <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-8 text-center shadow-xl shadow-black/10">
+          <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-8 text-center shadow-[var(--shadow-card)]">
             <div className="relative mx-auto mb-4 flex h-36 w-36 items-center justify-center">
               <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="8" className="text-[var(--border)]" />
@@ -111,10 +111,10 @@ const HealthScore = () => {
                 />
               </svg>
               <div className={cn(
-                "flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br shadow-lg",
+                "flex h-24 w-24 items-center justify-center rounded-full border border-[var(--border)]",
                 getScoreColor(scoreNum)
               )}>
-                <span className="text-3xl font-black text-[var(--primary-foreground)] drop-shadow-sm">{scoreNum}</span>
+                <span className="text-3xl font-black text-white tabular-nums">{scoreNum}</span>
               </div>
             </div>
             <h3 className="text-2xl font-bold text-[var(--foreground)]">{getScoreLabel(scoreNum)}</h3>

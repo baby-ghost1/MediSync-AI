@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:medisync:platform:website",
+      "displayName": "MediSync AI",
+      "type": "application/json",
+      "url": "https://app-medisync.vercel.app/",
+      "description": "Healthcare platform for patients, doctors and admins: appointment booking, medical records, prescriptions and an AI health assistant.",
+      "representativeQueries": [
+        "Book a doctor appointment",
+        "Summarise my medical report in simple language",
+        "What is this medicine used for?"
+      ]
+    }
+  ]
+}

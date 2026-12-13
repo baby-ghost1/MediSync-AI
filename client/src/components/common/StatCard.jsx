@@ -1,6 +1,24 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Card from "@/components/ui/Card";
+import { cn } from "@/utils/cn";
+
+/**
+ * Legacy `color` props carry gradient classes
+ * (e.g. "from-[var(--primary)] to-[var(--accent)]"). Map them onto
+ * solid tinted icon tiles instead of gradients/glows.
+ */
+const resolveIconStyle = (color = "") => {
+  if (color.includes("success"))
+    return "bg-[var(--success-light)] border-[var(--success-border)] text-[var(--success)]";
+  if (color.includes("warning"))
+    return "bg-[var(--warning-light)] border-[var(--warning-border)] text-[var(--warning)]";
+  if (color.includes("danger"))
+    return "bg-[var(--danger-light)] border-[var(--danger-border)] text-[var(--danger)]";
+  if (color.includes("accent") || color.includes("info"))
+    return "bg-[var(--accent-light)] border-[var(--accent-border)] text-[var(--accent)]";
+  return "bg-[var(--primary-light)] border-[var(--primary-border)] text-[var(--primary)]";
+};
 
 const StatCard = ({
   title,
@@ -28,10 +46,6 @@ const StatCard = ({
         paddingSize="md"
         className="group relative overflow-hidden"
       >
-        <div
-          className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br ${color} opacity-[0.06] blur-3xl transition-opacity duration-300 group-hover:opacity-[0.10]`}
-        />
-
         <div className="relative flex items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
@@ -45,15 +59,9 @@ const StatCard = ({
             {(trend !== undefined || trendLabel) && (
               <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                 {trend > 0 ? (
-                  <ArrowUpRight
-                    size={15}
-                    className="text-[var(--success)]"
-                  />
+                  <ArrowUpRight size={15} className="text-[var(--success)]" />
                 ) : trend < 0 ? (
-                  <ArrowDownRight
-                    size={15}
-                    className="text-[var(--danger)]"
-                  />
+                  <ArrowDownRight size={15} className="text-[var(--danger)]" />
                 ) : (
                   <span className="h-[15px] w-[15px]" />
                 )}
@@ -84,7 +92,10 @@ const StatCard = ({
 
           {Icon && (
             <div
-              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${color} text-[var(--primary-foreground)] shadow-[var(--shadow-md)]`}
+              className={cn(
+                "relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border",
+                resolveIconStyle(color)
+              )}
             >
               <Icon size={21} />
             </div>

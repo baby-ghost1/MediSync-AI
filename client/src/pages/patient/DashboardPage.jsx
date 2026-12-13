@@ -57,7 +57,7 @@ const DashboardPage = () => {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col justify-between gap-4 rounded-[28px] border border-[var(--border)]/70 bg-[var(--card)]/80 p-6 shadow-[var(--shadow-card)] backdrop-blur-sm lg:flex-row lg:items-center"
+        className="flex flex-col justify-between gap-4 rounded-[28px] border border-[var(--border)]/70 bg-[var(--card)]/80 p-6 shadow-[var(--shadow-card)] lg:flex-row lg:items-center"
       >
         <div>
           <Badge variant="primary" size="md">Welcome Back</Badge>
@@ -158,7 +158,7 @@ const DashboardPage = () => {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ repeat: Infinity, duration: 4 }}
-                className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15 backdrop-blur-xl"
+                className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15"
               >
                 <BrainCircuit size={56} />
               </motion.div>
@@ -262,7 +262,7 @@ const DashboardPage = () => {
               <HeartPulse size={40} className="mx-auto" />
               <h2 className="mt-4 text-4xl font-bold">{healthScore}%</h2>
               <p className="mt-1 text-sm text-[var(--primary-foreground)]/80">Overall Health Score</p>
-              <div className="mt-5 rounded-xl bg-[var(--primary-foreground)]/15 p-4 backdrop-blur-xl">
+              <div className="mt-5 rounded-xl bg-[var(--primary-foreground)]/15 p-4">
                 <p className="text-xs leading-relaxed text-[var(--primary-foreground)]/90">
                   {data?.healthMessage || "Your health indicators are excellent. Continue following your current routine."}
                 </p>

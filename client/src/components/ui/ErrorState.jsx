@@ -7,7 +7,7 @@ const ErrorState = ({
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--danger)]/20 bg-[var(--danger-light)] py-16 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--danger-border)] bg-[var(--danger-light)] py-16 text-center">
       <div className="rounded-2xl bg-[var(--danger)]/10 p-4">
         <TriangleAlert size={32} className="text-[var(--danger)]" />
       </div>

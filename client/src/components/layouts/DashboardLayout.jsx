@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 
 import Navbar from "@/components/layouts/Navbar";
 import Sidebar from "@/components/layouts/Sidebar";
@@ -8,8 +6,6 @@ import { SocketReconnecting } from "@/components/common/SocketStatus";
 import useAppStore from "@/store/appStore";
 
 const DashboardLayout = () => {
-  const [collapsed, setCollapsed] = useState(false);
-
   const { mobileMenuOpen } = useAppStore();
 
   return (
@@ -22,37 +18,18 @@ const DashboardLayout = () => {
     >
       {/* Desktop sidebar always visible; mobile sidebar shown as overlay */}
       <div className="hidden lg:block">
-        <Sidebar
-          collapsed={collapsed}
-          setCollapsed={setCollapsed}
-        />
+        <Sidebar />
       </div>
-      <AnimatePresence>
+      
         {mobileMenuOpen && (
           <div className="lg:hidden">
-            <Sidebar
-              collapsed={false}
-              setCollapsed={() => {}}
-            />
+            <Sidebar />
           </div>
         )}
-      </AnimatePresence>
+      
 
-      <motion.div
-        layout
-        transition={{
-          duration: 0.32,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className={`
-          transition-all duration-300
-
-          ${
-            collapsed
-              ? "lg:ml-[78px]"
-              : "lg:ml-[280px]"
-          }
-        `}
+      <div
+        className="lg:ml-[220px]"
       >
         <Navbar />
 
@@ -61,7 +38,7 @@ const DashboardLayout = () => {
         <main
           className="
             min-h-[calc(100dvh-4rem)]
-            pt-20
+            pt-6 sm:pt-8
           "
         >
           <div
@@ -71,28 +48,17 @@ const DashboardLayout = () => {
               max-w-7xl
               px-4
               pb-8
-              lg:px-6
+              sm:px-6
+              lg:px-8
             "
           >
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 16,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.4,
-                ease: [0.16, 1, 0.3, 1],
-              }}
+            <div
             >
               <Outlet />
-            </motion.div>
+            </div>
           </div>
         </main>
-      </motion.div>
+      </div>
     </div>
   );
 };

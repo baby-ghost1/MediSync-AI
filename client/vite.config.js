@@ -30,26 +30,24 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: false,
     chunkSizeWarningLimit: 500,
+    // Route-only chunks (forms/markdown) should not be preloaded on
+    // pages that never use them; they load on demand instead.
+    modulePreload: {
+      resolveDependencies(filename, deps) {
+        const list = Array.isArray(deps) ? deps : [...deps];
+        return list.filter(
+          (dep) => !dep.includes("forms-") && !dep.includes("markdown-")
+        );
+      },
+    },
     rollupOptions: {
       output: {
+        // Only pin the framework vendor chunk. Everything else splits
+        // naturally so route-only code (forms, markdown) is downloaded
+        // only on pages that actually use it.
         manualChunks(id) {
           if (id.includes("node_modules/react-dom") || id.includes("node_modules/react-router")) {
             return "vendor";
-          }
-          if (id.includes("node_modules/framer-motion")) {
-            return "motion";
-          }
-          if (id.includes("node_modules/@tanstack/react-query")) {
-            return "query";
-          }
-          if (id.includes("node_modules/lucide-react") || id.includes("node_modules/react-icons")) {
-            return "icons";
-          }
-          if (id.includes("node_modules/react-hook-form") || id.includes("node_modules/zod") || id.includes("node_modules/@hookform")) {
-            return "forms";
-          }
-          if (id.includes("node_modules/react-markdown") || id.includes("node_modules/rehype") || id.includes("node_modules/remark")) {
-            return "markdown";
           }
         },
       },

@@ -24,12 +24,12 @@ const EmptyState = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--secondary)]/50 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--card)] text-center",
         compact ? "py-10" : "py-16",
         className
       )}
     >
-      <div className="rounded-2xl bg-[var(--primary)]/10 p-4 ring-1 ring-[var(--primary)]/10">
+      <div className="rounded-xl border border-[var(--primary-border)] bg-[var(--primary-light)] p-4">
         <Icon size={32} className="text-[var(--primary)]" />
       </div>
       <h3 className="mt-5 text-lg font-semibold text-[var(--foreground)]">{title}</h3>

@@ -91,7 +91,7 @@ const SchedulePage = () => {
                     type="checkbox"
                     checked={slot.isAvailable}
                     onChange={(e) => updateSlot(idx, "isAvailable", e.target.checked)}
-                    className="h-4 w-4 rounded border-[var(--border)] text-[var(--primary)] focus:ring-[var(--primary)]"
+                    className="h-4 w-4 rounded border-[var(--input-border)] text-[var(--primary)] focus:ring-[var(--primary)]"
                   />
                   <label className="text-sm font-semibold text-[var(--foreground)]">{DAY_LABELS[slot.day]}</label>
                 </div>

@@ -26,7 +26,7 @@ const Textarea = forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="mb-1.5 block text-sm font-medium tracking-tight text-[var(--foreground)]"
+            className="mb-1.5 block text-sm font-semibold tracking-[-0.01em] text-[var(--foreground)]"
           >
             {label}
             {required && (
@@ -40,16 +40,15 @@ const Textarea = forwardRef(
           disabled={disabled}
           rows={rows}
           className={cn(
-            "w-full rounded-xl border px-4 py-3 text-sm transition-all duration-150",
-            "bg-[var(--input)] text-[var(--foreground)]",
-            "border-[var(--border)]",
+            "w-full rounded-lg border bg-[var(--input)] px-4 py-3 text-sm font-medium text-[var(--foreground)] transition-colors duration-150",
+            "border-[var(--input-border)]",
             "placeholder:text-[var(--muted-foreground)]",
             "hover:border-[var(--border-hover)]",
-            "focus:border-[var(--primary)] focus:shadow-[0_0_0_3px_var(--ring)] focus:outline-none",
-            "disabled:cursor-not-allowed disabled:opacity-40",
+            "focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15",
+            "disabled:cursor-not-allowed disabled:bg-[var(--secondary)] disabled:text-[var(--muted-foreground)]",
             resize ? "resize-y" : "resize-none",
             error &&
-              "border-[var(--danger)] focus:border-[var(--danger)] focus:shadow-[0_0_0_3px_var(--ring)]",
+              "border-[var(--danger)] focus:border-[var(--danger)] focus:ring-[var(--danger)]/15",
             className
           )}
           {...props}
@@ -60,7 +59,7 @@ const Textarea = forwardRef(
           </p>
         )}
         {error && (
-          <div className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--danger)]">
+          <div className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--danger)]">
             <AlertCircle size={14} className="shrink-0" />
             <span>{error}</span>
           </div>

@@ -85,8 +85,6 @@ const TermsPage = () => {
       {/* Hero */}
       <section className="relative">
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[var(--primary)]/10 blur-[160px]" />
-          <div className="absolute right-[-10%] bottom-[-10%] h-[400px] w-[400px] rounded-full bg-[var(--accent)]/8 blur-[140px]" />
         </div>
         <div className="mx-auto max-w-4xl px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8">
           <motion.div

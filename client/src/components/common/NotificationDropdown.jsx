@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Bell, CheckCheck, CalendarDays, FileText, Pill, Info, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -79,13 +78,9 @@ const NotificationDropdown = () => {
         )}
       </button>
 
-      <AnimatePresence>
+      
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="absolute right-0 top-full mt-2 w-80 origin-top-right overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-lg)]"
           >
             <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
@@ -148,9 +143,9 @@ const NotificationDropdown = () => {
             >
               View all notifications <ExternalLink size={12} />
             </Link>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      
     </div>
   );
 };

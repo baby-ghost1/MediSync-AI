@@ -187,7 +187,7 @@ const DashboardPage = () => {
               <motion.div
                 animate={{ rotate: [0, 5, -5, 0] }}
                 transition={{ repeat: Infinity, duration: 5 }}
-                className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15 backdrop-blur-xl"
+                className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15"
               >
                 <BrainCircuit size={56} />
               </motion.div>
@@ -287,7 +287,7 @@ const DashboardPage = () => {
                 {stats.verifiedUsers ?? "0"}
               </h2>
               <p className="mt-1 text-sm text-[var(--primary-foreground)]/80">Verified Users</p>
-              <div className="mt-5 rounded-[var(--radius-md)] bg-[var(--primary-foreground)]/15 p-4 backdrop-blur-xl">
+              <div className="mt-5 rounded-[var(--radius-md)] bg-[var(--primary-foreground)]/15 p-4">
                 <p className="text-xs leading-relaxed text-[var(--primary-foreground)]/90">
                   {stats.verifiedUsers} out of {stats.totalUsers} users are verified.
                 </p>

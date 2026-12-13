@@ -86,7 +86,7 @@ const Modal = ({
             exit={{ opacity: 0 }}
             onClick={() => closeOnOverlay && onClose?.()}
             aria-hidden="true"
-            className="absolute inset-0 bg-black/60 backdrop-blur-xl"
+            className="absolute inset-0 bg-slate-900/50"
           />
 
           <motion.div
@@ -97,9 +97,9 @@ const Modal = ({
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             tabIndex={-1}
             className={cn(
-              "relative z-10 w-full overflow-hidden rounded-2xl border border-[var(--border)]/50",
+              "relative z-10 w-full overflow-hidden rounded-xl border border-[var(--border)]",
               "bg-[var(--card)]",
-              "shadow-2xl shadow-black/20",
+              "shadow-[var(--shadow-xl)]",
               "focus:outline-none",
               sizes[size],
               className
@@ -107,7 +107,7 @@ const Modal = ({
             onClick={(e) => e.stopPropagation()}
           >
             {(title || showCloseButton) && (
-              <div className="flex items-start justify-between border-b border-[var(--border)]/50 px-6 py-5">
+              <div className="flex items-start justify-between border-b border-[var(--border)] px-6 py-5">
                 <div className="pr-4">
                   {title && (
                     <h2 className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
@@ -124,7 +124,7 @@ const Modal = ({
                   <button
                     onClick={onClose}
                     aria-label="Close modal"
-                    className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] active:scale-95"
+                    className="rounded-lg p-1.5 text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                   >
                     <X size={18} />
                   </button>
@@ -137,7 +137,7 @@ const Modal = ({
             </div>
 
             {footer && (
-              <div className="flex items-center justify-end gap-3 border-t border-[var(--border)]/50 px-6 py-4">
+              <div className="flex items-center justify-end gap-3 border-t border-[var(--border)] px-6 py-4">
                 {footer}
               </div>
             )}

@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, cloneElement } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronRight } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -38,17 +37,13 @@ const Dropdown = ({
         onClick: () => setOpen((prev) => !prev),
       })}
 
-      <AnimatePresence>
+      
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className={cn(
-              "absolute z-50 mt-2 overflow-hidden rounded-xl border border-[var(--border)]/50",
+              "absolute z-50 mt-2 overflow-hidden rounded-xl border border-[var(--border)]",
               "bg-[var(--card)]",
-              "shadow-2xl shadow-black/20",
+              "shadow-[var(--shadow-lg)]",
               width,
               align === "right" ? "right-0" : "left-0",
               className
@@ -59,7 +54,7 @@ const Dropdown = ({
                 return (
                   <div
                     key={index}
-                    className="my-1 border-t border-[var(--border)]/50"
+                    className="my-1 border-t border-[var(--border)]"
                   />
                 );
               }
@@ -75,9 +70,8 @@ const Dropdown = ({
                   className={cn(
                     "flex w-full items-center justify-between",
                     "px-3 py-2.5 text-sm",
-                    "transition-all duration-100",
-                    "hover:bg-[var(--surface-hover)] active:bg-[var(--surface-hover)]/80",
-                    "text-[var(--foreground)]",
+                    "transition-colors duration-150",
+                    "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:bg-[var(--surface-hover)] focus-visible:outline-none",
                     item.disabled && "cursor-not-allowed opacity-50"
                   )}
                 >
@@ -92,16 +86,13 @@ const Dropdown = ({
 
                   <div className="flex items-center gap-2">
                     {item.checked && (
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                      <div
                       >
                         <Check
                           size={16}
                           className="text-[var(--primary)]"
                         />
-                      </motion.div>
+                      </div>
                     )}
                     {item.submenu && (
                       <ChevronRight size={16} className="text-[var(--muted-foreground)]" />
@@ -110,9 +101,9 @@ const Dropdown = ({
                 </button>
               );
             })}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      
     </div>
   );
 };

@@ -41,7 +41,7 @@ const Spinner = ({
 
   if (fullscreen) {
     return (
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--background)]/80 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--background)]/80 supports-[backdrop-filter]:bg-[var(--background)]/60">
         {content}
       </div>
     );
@@ -49,7 +49,7 @@ const Spinner = ({
 
   if (overlay) {
     return (
-      <div className="absolute inset-0 z-50 flex items-center justify-center rounded-[inherit] bg-[var(--background)]/60 backdrop-blur-sm supports-[backdrop-filter]:bg-[var(--background)]/40 transition-all">
+      <div className="absolute inset-0 z-50 flex items-center justify-center rounded-[inherit] bg-[var(--background)]/60 supports-[backdrop-filter]:bg-[var(--background)]/40 transition-all">
         {content}
       </div>
     );

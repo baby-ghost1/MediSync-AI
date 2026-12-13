@@ -1,6 +1,6 @@
 import { cn } from "@/utils/cn";
 
-const shimmer = "animate-pulse bg-[var(--surface-hover)] rounded-lg";
+const shimmer = "animate-pulse bg-[var(--skeleton)] rounded-lg";
 
 export const CardSkeleton = ({ className }) => (
   <div className={cn("rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5", className)}>

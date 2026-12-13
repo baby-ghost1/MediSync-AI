@@ -41,7 +41,7 @@ const HealthTips = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-6 shadow-xl shadow-black/10">
+      <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--foreground)]">
           <Lightbulb size={20} className="text-[var(--warning)]" />
           Personalized Health Tips
@@ -55,7 +55,7 @@ const HealthTips = () => {
             <select
               value={gender}
               onChange={(e) => setGender(e.target.value)}
-              className="rounded-xl border-2 border-[var(--border)]/80 bg-[var(--card)]/80 px-4 py-3 text-sm outline-none transition-all duration-200 focus:border-[var(--primary)]/50 focus:ring-4 focus:ring-[var(--primary)]/20 text-[var(--foreground)]"
+              className="rounded-xl border border-[var(--input-border)] bg-[var(--card)] px-4 py-3 text-sm outline-none transition-all duration-200 focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/15 text-[var(--foreground)]"
             >
               <option value="male">Male</option>
               <option value="female">Female</option>
@@ -70,7 +70,7 @@ const HealthTips = () => {
 
       {loading && (
         <div className="flex items-center justify-center py-12">
-          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg backdrop-blur-xl">
+          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg">
             <Spinner size="lg" />
             <span className="text-sm font-medium text-[var(--muted-foreground)]">Generating personalized tips...</span>
           </div>
@@ -81,7 +81,7 @@ const HealthTips = () => {
 
       {parsed && !loading && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-6 shadow-xl shadow-black/10">
+          <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
             <div className="mb-5 flex items-center gap-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--gradient-primary)] shadow-lg">
                 <Lightbulb size={26} className="text-[var(--primary-foreground)]" />

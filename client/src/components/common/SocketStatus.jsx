@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { WifiOff, RefreshCw } from "lucide-react";
 import { cn } from "@/utils/cn";
 import useSocketStore from "@/store/socketStore";
@@ -7,9 +6,7 @@ const SocketStatus = ({ className }) => {
   const { isConnected } = useSocketStore();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
+    <div
       className={cn(
         "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-300",
         isConnected
@@ -32,7 +29,7 @@ const SocketStatus = ({ className }) => {
           <span>Disconnected</span>
         </>
       )}
-    </motion.div>
+    </div>
   );
 };
 
@@ -42,9 +39,7 @@ const SocketReconnecting = ({ className }) => {
   if (isConnected) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
       className={cn(
         "fixed left-1/2 top-4 z-[9999] -translate-x-1/2",
         "flex items-center gap-2 rounded-full bg-[var(--warning-light)] px-4 py-2 text-xs font-medium text-[var(--warning)] shadow-lg ring-1 ring-[var(--warning)]/20",
@@ -53,7 +48,7 @@ const SocketReconnecting = ({ className }) => {
     >
       <RefreshCw size={14} className="animate-spin" />
       <span>Reconnecting{connectionAttempts > 0 ? ` (attempt ${connectionAttempts})` : ""}...</span>
-    </motion.div>
+    </div>
   );
 };
 

@@ -107,9 +107,9 @@ const LoginPage = () => {
     className="relative w-full max-w-[420px]"
   >
     {/* Ambient Glow Effect */}
-    <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-tr from-[var(--primary)]/20 via-transparent to-[var(--primary)]/10 blur-xl opacity-75" />
+    <div className="absolute -inset-1 rounded-[32px] opacity-0 opacity-75" />
 
-    <div className="relative rounded-[32px] border border-[var(--border)]/50 bg-[var(--card)]/80 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+    <div className="relative rounded-[32px] border border-[var(--border)]/50 bg-[var(--card)] p-8 sm:p-10 shadow-2xl">
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
         <div className="space-y-1.5">
           <motion.h2 variants={itemVariants} className="text-3xl font-extrabold tracking-tight text-[var(--foreground)]">

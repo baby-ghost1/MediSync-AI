@@ -36,12 +36,12 @@ const Checkbox = ({
         disabled={disabled}
         onClick={() => !disabled && onChange?.(!checked)}
         className={cn(
-          "relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-200",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
+          "relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-150",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
           "disabled:cursor-not-allowed disabled:opacity-50",
           checked || indeterminate
-            ? "border-[var(--primary)] bg-[var(--primary)] shadow-[0_0_12px_-2px_var(--primary)]"
-            : "border-[var(--border-hover)] bg-[var(--input)] hover:border-[var(--primary)]",
+            ? "border-[var(--primary)] bg-[var(--primary)]"
+            : "border-[var(--input-border)] bg-[var(--input)] hover:border-[var(--primary)]",
           error && "border-[var(--danger)]"
         )}
         {...props}

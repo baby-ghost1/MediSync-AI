@@ -23,8 +23,6 @@ const NotFoundPage = () => {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] px-6">
       {/* Background glows */}
-      <div className="absolute -left-48 -top-48 h-130 w-130 rounded-full bg-[var(--primary)]/15 blur-[180px]" />
-      <div className="absolute -bottom-48 -right-48 h-130 w-130 rounded-full bg-[var(--accent)]/15 blur-[180px]" />
 
       {/* Floating Icons – decorative only */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -34,7 +32,7 @@ const NotFoundPage = () => {
             animate={{ y: [0, -18, 0], rotate: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 5, delay }}
             style={style}
-            className="absolute flex h-16 w-16 items-center justify-center rounded-3xl border border-[var(--border)]/20 bg-[var(--card)]/50 backdrop-blur-2xl md:h-20 md:w-20"
+            className="absolute flex h-16 w-16 items-center justify-center rounded-3xl border border-[var(--border)]/20 bg-[var(--card)]/50 md:h-20 md:w-20"
           >
             <Icon size={34} className="text-[var(--primary)]" />
           </motion.div>
@@ -46,24 +44,17 @@ const NotFoundPage = () => {
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-3xl rounded-[36px] border border-[var(--border)]/70 bg-[var(--card)] p-[1.5px] shadow-[var(--shadow-2xl)]"
+        className="relative w-full max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-sm)]"
       >
-        <div className="relative overflow-hidden rounded-[34px] bg-[var(--card)] p-8 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(0,0,0,0.04)] sm:p-12">
+        <div className="relative overflow-hidden rounded-xl bg-[var(--card)] p-8 text-center sm:p-12">
           {/* Decorative blobs & accents */}
-          <div className="pointer-events-none absolute -right-28 -top-28 h-56 w-56 rounded-full bg-blue-500/10 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-36 -left-24 h-64 w-64 rounded-full bg-cyan-500/8 blur-[120px]" />
-          <div className="pointer-events-none absolute -bottom-12 right-1/3 h-32 w-32 rounded-full bg-violet-500/8 blur-[80px]" />
-          <div className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-br-[34px] bg-gradient-to-bl from-[var(--primary)]/[0.04] to-transparent" />
-          <div className="pointer-events-none absolute bottom-0 left-0 h-28 w-28 rounded-tl-[34px] bg-gradient-to-tr from-[var(--accent)]/[0.04] to-transparent" />
-          <div className="pointer-events-none absolute right-12 top-12 h-px w-20 bg-gradient-to-r from-transparent via-blue-400/20 to-transparent" />
-          <div className="pointer-events-none absolute bottom-12 left-12 h-px w-20 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent" />
 
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--warning)]/20 bg-[var(--warning-light)] px-4 py-1.5 text-xs font-medium text-[var(--warning)] shadow-sm backdrop-blur-2xl"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--warning)]/20 bg-[var(--warning-light)] px-4 py-1.5 text-xs font-medium text-[var(--warning)] shadow-sm"
           >
             <span className="relative inline-flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--warning)]/60" />
@@ -88,7 +79,7 @@ const NotFoundPage = () => {
               className="relative bg-[var(--gradient-primary)] bg-clip-text text-[100px] font-black leading-none tracking-tighter text-transparent sm:text-[120px] lg:text-[200px]"
               style={{
                 textShadow:
-                  "0 0 80px rgba(37,99,235,0.15), 0 0 40px rgba(99,102,241,0.1)",
+                  "0 1px 2px rgba(15,23,42,0.04)",
               }}
             >
               404
@@ -130,7 +121,6 @@ const NotFoundPage = () => {
               whileTap={{ scale: 0.96 }}
               className="group relative inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-xl bg-[var(--gradient-primary)] px-8 text-base font-semibold text-[var(--primary-foreground)] shadow-lg transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
-              <span className="absolute inset-0 translate-x-[-200%] bg-[linear-gradient(110deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] transition-transform duration-500 group-hover:translate-x-[200%]" />
               <Home size={18} className="relative" />
               <span className="relative">Go Home</span>
             </MotionLink>
@@ -141,7 +131,7 @@ const NotFoundPage = () => {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => navigate(-1)}
-              className="inline-flex h-12 items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-8 text-base font-semibold text-[var(--foreground)] shadow-sm backdrop-blur-xl transition-all duration-200 hover:border-[var(--border-hover)] hover:bg-[var(--card)]/80 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="inline-flex h-12 items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-8 text-base font-semibold text-[var(--foreground)] shadow-sm transition-all duration-200 hover:border-[var(--border-hover)] hover:bg-[var(--card)]/80 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <ArrowLeft size={18} />
               Go Back
@@ -187,7 +177,7 @@ const NotFoundPage = () => {
                   y: -4,
                   boxShadow: "0 16px 40px -8px rgba(0,0,0,0.08)",
                 }}
-                className={`group cursor-default rounded-2xl border ${item.border} bg-gradient-to-br ${item.gradient} p-5 text-left backdrop-blur-sm transition-all duration-300 hover:shadow-lg sm:p-6`}
+                className={`group cursor-default rounded-2xl border ${item.border} bg-[var(--card)] p-5 text-left transition-all duration-300 hover:shadow-lg sm:p-6`}
               >
                 <item.icon className={`mb-3 h-6 w-6 ${item.iconColor}`} />
                 <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">

@@ -1,41 +1,48 @@
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 
+/**
+ * Card surface tiers (borders first, shadows second):
+ * - default:  white + slate-200 border + whisper shadow
+ * - subtle:   slate-100 fill + slate-300 border (nested containers)
+ * - outline:  white + slate-300 border, no shadow
+ * - elevated: white + slate-200 border + soft shadow (modals/overlays)
+ * - gradient/glass are legacy aliases mapped to solid surfaces.
+ */
 const variants = {
   default: [
     "bg-[var(--card)]",
     "border border-[var(--border)]",
-    "shadow-[0_1px_2px_rgba(15,23,42,.04),0_8px_20px_rgba(15,23,42,.05)]",
+    "shadow-[var(--shadow-card)]",
   ].join(" "),
 
   glass: [
-    "bg-[var(--card)]/80",
-    "backdrop-blur-2xl",
-    "border border-[var(--border)]/40",
-    "shadow-[0_8px_24px_rgba(15,23,42,.06)]",
+    "bg-[var(--card)]",
+    "border border-[var(--border)]",
+    "shadow-[var(--shadow-card)]",
   ].join(" "),
 
   gradient: [
-    "bg-[var(--gradient-primary)]",
+    "bg-[var(--primary)]",
     "text-[var(--primary-foreground)]",
-    "border-0",
-    "shadow-[0_14px_34px_rgba(37,99,235,.18)]",
+    "border border-[var(--primary)]",
+    "shadow-[var(--shadow-card)]",
   ].join(" "),
 
   outline: [
-    "bg-transparent",
-    "border border-[var(--border)]",
+    "bg-[var(--card)]",
+    "border border-[var(--border-strong)]",
   ].join(" "),
 
   elevated: [
     "bg-[var(--card)]",
-    "border border-[var(--border)]/70",
-    "shadow-[0_18px_48px_rgba(15,23,42,.08)]",
+    "border border-[var(--border)]",
+    "shadow-[var(--shadow-md)]",
   ].join(" "),
 
   subtle: [
-    "bg-[var(--secondary)]/70",
-    "border border-transparent",
+    "bg-[var(--secondary)]",
+    "border border-[var(--border-strong)]",
   ].join(" "),
 };
 
@@ -48,10 +55,10 @@ const padding = {
 };
 
 const radius = {
-  sm: "rounded-xl",
-  md: "rounded-2xl",
-  lg: "rounded-2xl",
-  xl: "rounded-[28px]",
+  sm: "rounded-lg",
+  md: "rounded-xl",
+  lg: "rounded-xl",
+  xl: "rounded-2xl",
 };
 
 const Card = ({
@@ -72,15 +79,16 @@ const Card = ({
       whileHover={
         hover
           ? {
-              y: -3,
+              y: -2,
               transition: {
-                duration: 0.28,
+                duration: 0.18,
                 ease: [0.16, 1, 0.3, 1],
               },
             }
           : undefined
-      }      transition={{
-        duration: 0.28,
+      }
+      transition={{
+        duration: 0.18,
         ease: [0.16, 1, 0.3, 1],
       }}
       onClick={onClick}
@@ -98,21 +106,15 @@ const Card = ({
       }
       className={cn(
         "relative overflow-hidden",
-        "transition-all duration-300",
+        "transition-colors duration-150",
         "ease-[cubic-bezier(0.16,1,0.3,1)]",
-        "ring-1 ring-[var(--border)]/50",
-        "before:absolute before:inset-0",
-        "before:pointer-events-none",
-        "before:bg-gradient-to-b",
-        "before:from-[var(--primary-foreground)]/[0.04]",
-        "before:to-transparent",
         hover &&
-          "hover:ring-[var(--border-hover)]/50 hover:shadow-[0_18px_40px_rgba(15,23,42,.08)]",
+          "hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-card-hover)]",
         variants[variant],
         padding[paddingSize],
         radius[radiusSize],
         onClick &&
-          "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25",
+          "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
         className
       )}
       {...props}

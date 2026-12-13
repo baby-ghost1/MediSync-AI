@@ -108,7 +108,7 @@ const AnalyticsPage = () => {
                       initial={{ height: 0 }}
                       animate={{ height: `${item.value || item.count || 0}%` }}
                       transition={{ duration: 0.8, delay: i * 0.05 }}
-                      className="w-full rounded-t-lg bg-gradient-to-t from-[var(--primary)] to-[var(--info)] transition-all duration-300 group-hover:opacity-80"
+                      className="w-full rounded-t-lg bg-[var(--primary)] transition-all duration-300 group-hover:opacity-80"
                       style={{ maxHeight: "100%", minHeight: "4%" }}
                     />
                     <span className="mt-2 text-[10px] text-[var(--text-muted)]">{item.label || item.month || ""}</span>

@@ -43,7 +43,7 @@ const ReportSummary = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-6 shadow-xl shadow-black/10">
+      <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--foreground)]">
           <FileText size={20} className="text-[var(--primary)]" />
           AI Report Summary
@@ -53,14 +53,14 @@ const ReportSummary = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search reports by name..."
-            className="w-full rounded-2xl border-2 border-[var(--border)]/80 bg-[var(--card)]/80 px-5 py-3.5 pl-12 text-sm outline-none transition-all duration-200 placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)]/50 focus:ring-4 focus:ring-[var(--primary)]/20 text-[var(--foreground)]"
+            className="w-full rounded-2xl border border-[var(--input-border)] bg-[var(--card)] px-5 py-3.5 pl-12 text-sm outline-none transition-all duration-200 placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/15 text-[var(--foreground)]"
           />
           <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
         </div>
       </Card>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12"><div className="rounded-2xl bg-[var(--card)]/80 p-6 shadow-lg backdrop-blur-xl"><Spinner size="lg" /></div></div>
+        <div className="flex items-center justify-center py-12"><div className="rounded-2xl bg-[var(--card)]/80 p-6 shadow-lg"><Spinner size="lg" /></div></div>
       ) : reports.length === 0 ? (
         <Card className="p-8 text-center border-0 shadow-lg"><p className="text-[var(--muted-foreground)]">No reports found.</p></Card>
       ) : (
@@ -73,7 +73,7 @@ const ReportSummary = () => {
               className={cn(
                 "rounded-2xl border-2 p-5 transition-all duration-200 cursor-pointer",
                 selected?._id === report._id
-                    ? "border-[var(--primary)]/50 bg-gradient-to-br from-[var(--primary-light)] to-[var(--info-light)] shadow-lg shadow-[var(--primary)]/10"
+                    ? "border-[var(--primary)]/50 bg-[var(--primary-light)] shadow-[var(--shadow-sm)]"
                   : "border-[var(--border)]/60 bg-[var(--card)]/80 hover:border-[var(--border-hover)]/80 hover:shadow-xl hover:shadow-black/10"
               )}
               onClick={() => handleSummarize(report)}
@@ -116,7 +116,7 @@ const ReportSummary = () => {
                       <span className="text-sm text-[var(--muted-foreground)]">Generating AI summary...</span>
                     </div>
                   ) : (
-                    <div className="rounded-xl bg-gradient-to-br from-[var(--secondary)] to-[var(--primary-light)]/30 p-4">
+                    <div className="rounded-xl bg-[var(--secondary)] p-4">
                       <div className="prose prose-sm max-w-none leading-7 prose-headings:text-[var(--foreground)] prose-a:text-[var(--primary)] prose-code:text-[var(--primary)] prose-pre:bg-transparent prose-pre:p-0 prose-p:text-[var(--foreground)] prose-li:text-[var(--foreground)] prose-strong:text-[var(--foreground)]">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {summary}

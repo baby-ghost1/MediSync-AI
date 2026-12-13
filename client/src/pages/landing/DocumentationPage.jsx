@@ -1,183 +1,357 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   BookOpen,
-  ChevronRight,
-  ChevronDown,
-  Rocket,
   BrainCircuit,
-  User,
-  Stethoscope,
-  Building2,
+  ChevronRight,
+  Code2,
   HelpCircle,
-  ExternalLink,
+  Rocket,
   Search,
-  Menu,
+  ShieldCheck,
+  Stethoscope,
+  UserRound,
+  Users,
   X,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+
+import Badge from "@/components/ui/Badge";
+import GitHubIcon from "@/components/common/GitHubIcon";
+import { SITE } from "@/config/site";
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.06 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const sections = [
   {
+    id: "getting-started",
     icon: Rocket,
-    title: "Getting Started",
-    color: "primary",
-    items: [
-      "Create your account in under 2 minutes",
-      "Choose your role: Patient, Doctor, or Admin",
-      "Complete your profile and verify your email",
-      "Explore the dashboard and available features",
-      "Configure your preferences and notifications",
+    title: "Getting started",
+    summary:
+      "Create an account, choose a role, and get to the right workspace.",
+    topics: [
+      {
+        title: "Create an account",
+        content:
+          "Register with a name, email, and password, then choose Patient or Doctor. Email verification is required before sign-in. Use sample details only; this deployment is a demo.",
+      },
+      {
+        title: "Doctor accounts need approval",
+        content:
+          "A doctor account is created with an empty clinical profile and is not visible in patient search until an administrator approves it. Complete your specialization, hospital, experience, and availability first.",
+      },
+      {
+        title: "Find your workspace",
+        content:
+          "Patients land on /patient/dashboard, doctors on /doctor/dashboard, and administrators on /admin/dashboard. Each area has its own navigation and permissions.",
+      },
+      {
+        title: "Use sample data",
+        content:
+          "Do not enter real medical records, prescriptions, or personal health information. This is a portfolio/demo deployment, not a production clinical system.",
+      },
     ],
   },
   {
-    icon: BrainCircuit,
-    title: "Features Overview",
-    color: "accent",
-    items: [
-      "AI-powered symptom checker and health analysis",
-      "Smart appointment scheduling with reminders",
-      "Secure medical records and document management",
-      "Real-time chat with healthcare providers",
-      "Health score tracking and personalized insights",
+    id: "patient-guide",
+    icon: UserRound,
+    title: "Patient guide",
+    summary:
+      "Book appointments, keep records together, and understand what the AI can do.",
+    topics: [
+      {
+        title: "Book an appointment",
+        content:
+          "Open Appointments → Book New, choose a doctor, pick a date and time, and describe the reason for the visit. New bookings start as pending until the doctor confirms them.",
+      },
+      {
+        title: "Reports and prescriptions",
+        content:
+          "Upload reports as PDF or images from Medical Records. Doctors can attach prescriptions to a visit; both appear in your patient dashboard and detail pages.",
+      },
+      {
+        title: "AI tools",
+        content:
+          "Symptom Checker, Medicine Info, Health Tips, Health Score, and Report Summary are educational tools. They can explain general information but cannot diagnose you or prescribe treatment.",
+      },
+      {
+        title: "Profile and account",
+        content:
+          "Keep your profile, emergency contact, and medical details current. Account deletion is available in settings and removes your account data according to the privacy policy.",
+      },
     ],
   },
   {
-    icon: User,
-    title: "Patient Guide",
-    color: "success",
-    items: [
-      "Book and manage appointments with specialists",
-      "Access your medical records and prescriptions",
-      "Use AI assistant for health-related questions",
-      "Track your health metrics and progress",
-      "Receive reminders and health notifications",
-    ],
-  },
-  {
+    id: "doctor-guide",
     icon: Stethoscope,
-    title: "Doctor Guide",
-    color: "warning",
-    items: [
-      "Manage patient appointments and schedules",
-      "Review patient medical history and reports",
-      "Leverage AI for report analysis and insights",
-      "Create and manage digital prescriptions",
-      "Communicate with patients securely",
+    title: "Doctor guide",
+    summary:
+      "Run the day: appointments, patient context, prescriptions, and reports.",
+    topics: [
+      {
+        title: "Set up your profile",
+        content:
+          "Add specialization, qualification, experience, consultation fee, hospital, and availability. Patients cannot book you until an admin approves the account.",
+      },
+      {
+        title: "Appointment queue",
+        content:
+          "Today's appointments appear on your dashboard. Open a visit to confirm, complete, cancel, or reschedule it, and add consultation notes where appropriate.",
+      },
+      {
+        title: "Patient context",
+        content:
+          "The patient detail view brings together profile information, appointment history, reports, and prescriptions so you can prepare before the visit.",
+      },
+      {
+        title: "Prescriptions and templates",
+        content:
+          "Create a prescription from a visit and save reusable templates for common instructions. This is demo functionality; never issue a real prescription here.",
+      },
+      {
+        title: "AI report analysis",
+        content:
+          "Request a plain-language summary or a health-score estimate for a report. Treat the output as a draft for discussion, not a clinical finding.",
+      },
     ],
   },
   {
-    icon: Building2,
-    title: "Admin Guide",
-    color: "info",
-    items: [
-      "Manage users, doctors, and patients",
-      "Oversee platform analytics and reports",
-      "Configure system settings and permissions",
-      "Monitor appointments and platform activity",
-      "Handle support tickets and escalations",
+    id: "admin-guide",
+    icon: Users,
+    title: "Admin guide",
+    summary:
+      "Approve doctors, monitor activity, and keep the demo environment tidy.",
+    topics: [
+      {
+        title: "Doctor approvals",
+        content:
+          "Pending doctor accounts appear under Admin → Doctors. Review the profile before approving or rejecting; only approved doctors are listed to patients.",
+      },
+      {
+        title: "Platform monitoring",
+        content:
+          "The admin dashboard and analytics pages show appointment, user, report, and prescription counts. These are real database counts, not placeholder metrics.",
+      },
+      {
+        title: "Audit logs",
+        content:
+          "Security-relevant actions are recorded with actor, action, resource, timestamp, and request ID. Use the audit log page to trace changes.",
+      },
+      {
+        title: "System settings",
+        content:
+          "The settings page exposes platform configuration state. Changing critical settings is intentionally limited in this demo.",
+      },
     ],
   },
   {
-    icon: HelpCircle,
-    title: "AI Features",
-    color: "primary",
-    items: [
-      "Symptom Checker: AI-powered preliminary analysis",
-      "Medicine Info: Comprehensive drug information",
-      "Health Score: Calculate your overall health index",
-      "Health Tips: Personalized wellness recommendations",
-      "Report Summary: AI-generated report summaries",
+    id: "ai-safety",
+    icon: BrainCircuit,
+    title: "AI safety",
+    summary:
+      "What the assistant is allowed to do, and the guardrails around it.",
+    topics: [
+      {
+        title: "How it works",
+        content:
+          "The server sends your prompt to Google Gemini with a central medical-information prompt. Prompts live in one reviewable file rather than being scattered through controllers.",
+      },
+      {
+        title: "Required guardrails",
+        content:
+          "The prompt requires a medical disclaimer, emergency escalation, general rather than definitive answers, and no prescriptions. It is instructed not to replace a licensed clinician.",
+      },
+      {
+        title: "Known limitations",
+        content:
+          "AI output can be incomplete, outdated, or wrong. It cannot examine you, access your full record unless provided, or handle an emergency. Call local emergency services for urgent symptoms.",
+      },
+      {
+        title: "Data handling",
+        content:
+          "Prompts are processed by a third-party AI provider. Do not include names, contact details, record numbers, or other identifiers in a prompt.",
+      },
     ],
   },
-];
-
-const sidebarLinks = [
-  { label: "Getting Started", href: "#getting-started" },
-  { label: "Features Overview", href: "#features-overview" },
-  { label: "Patient Guide", href: "#patient-guide" },
-  { label: "Doctor Guide", href: "#doctor-guide" },
-  { label: "Admin Guide", href: "#admin-guide" },
-  { label: "AI Features", href: "#ai-features" },
-  { label: "FAQ", href: "#faq" },
+  {
+    id: "security",
+    icon: ShieldCheck,
+    title: "Security and privacy",
+    summary:
+      "The controls that exist, and the controls this demo does not claim.",
+    topics: [
+      {
+        title: "Authentication",
+        content:
+          "Passwords are hashed with bcrypt. Access tokens are short-lived and kept in memory; refresh tokens are hashed in MongoDB, sent in httpOnly cookies, rotated on use, and revoked when reuse is detected.",
+      },
+      {
+        title: "Access control",
+        content:
+          "API routes require authentication and role checks, and the client uses protected routes for each workspace. Server-side checks remain the source of truth.",
+      },
+      {
+        title: "Operational controls",
+        content:
+          "Sensitive endpoints have dedicated rate limits, responses use structured error codes, requests carry correlation IDs, and security-relevant actions are audited.",
+      },
+      {
+        title: "What is not claimed",
+        content:
+          "This project is not HIPAA-compliant, has not completed a SOC 2 audit, and has no business associate agreements with its providers. Do not use it for protected health information.",
+      },
+    ],
+  },
+  {
+    id: "local-setup",
+    icon: Code2,
+    title: "Run it locally",
+    summary:
+      "The short version of the setup; the repository has the full instructions.",
+    topics: [
+      {
+        title: "Backend",
+        content:
+          "From the repository root: cd backend, npm install, copy .env.example to .env, set MONGODB_URI and JWT secrets, then npm run dev. The API starts on port 5000 by default.",
+      },
+      {
+        title: "Frontend",
+        content:
+          "In a second terminal: cd client, npm install, npm run dev. The Vite app starts on port 5173 and proxies to VITE_API_URL, which defaults to http://localhost:5000/api.",
+      },
+      {
+        title: "Tests",
+        content:
+          "Run npm test in backend for the Jest/Supertest suite and npm test in client for the Vitest suite. The GitHub Actions workflow runs lint, tests, and the production build.",
+      },
+      {
+        title: "Repository",
+        content:
+          "The README covers environment variables, MongoDB, optional Cloudinary/SMTP/Gemini setup, and known limitations. Open an issue for setup problems.",
+      },
+    ],
+  },
 ];
 
 const DocumentationPage = () => {
-  const [activeSection, setActiveSection] = useState(null);
-  const [mobileSidebar, setMobileSidebar] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [query, setQuery] = useState("");
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const filteredSections = useMemo(() => {
+    if (!normalizedQuery) return sections;
+
+    return sections
+      .map((section) => {
+        const sectionMatches = `${section.title} ${section.summary}`
+          .toLowerCase()
+          .includes(normalizedQuery);
+
+        const matchingTopics = section.topics.filter((topic) =>
+          `${topic.title} ${topic.content}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+        );
+
+        return {
+          ...section,
+          topics: sectionMatches ? section.topics : matchingTopics,
+        };
+      })
+      .filter((section) => section.topics.length > 0);
+  }, [normalizedQuery]);
+
+  const resultCount = filteredSections.reduce(
+    (total, section) => total + section.topics.length,
+    0
+  );
 
   return (
     <main className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[var(--primary)]/10 blur-[160px]" />
-          <div className="absolute right-[-10%] bottom-[-10%] h-[400px] w-[400px] rounded-full bg-[var(--accent)]/8 blur-[140px]" />
-        </div>
-        <div className="mx-auto max-w-6xl px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+      <section className="border-b border-[var(--border)] bg-[var(--card)]">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
-            className="text-center"
+            className="max-w-3xl"
           >
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primary-light)]">
-              <BookOpen size={32} className="text-[var(--primary)]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--primary-border)] bg-[var(--primary-light)] text-[var(--primary)]">
+              <BookOpen size={21} />
             </div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="gradient-text">Documentation</span>
+            <h1 className="mt-5 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+              Documentation
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              Everything you need to know about MediSync AI. From getting
-              started to advanced features, guides, and best practices.
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              How MediSync AI works for each role, what the AI is allowed to
+              do, how security is implemented, and how to run the project
+              locally.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <Badge variant="secondary" size="sm">Updated December 2026</Badge>
+              <a
+                href={SITE.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--primary)] underline-offset-4 hover:underline"
+              >
+                <GitHubIcon size={13} />
+                Source repository
+              </a>
+            </div>
           </motion.div>
 
           {/* Search */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="mx-auto mt-10 max-w-xl"
-          >
+          <div className="mt-8 max-w-xl">
+            <label htmlFor="docs-search" className="sr-only">
+              Search documentation
+            </label>
             <div className="relative">
               <Search
                 size={16}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
               />
               <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search documentation..."
-                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--card)] py-3.5 pl-11 pr-4 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] shadow-[var(--shadow-sm)] transition-all duration-200 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                id="docs-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search setup, AI safety, appointments..."
+                className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--background)] pl-11 pr-11 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 [&::-webkit-search-cancel-button]:hidden"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                >
+                  <X size={14} />
+                </button>
+              )}
             </div>
-          </motion.div>
+            {normalizedQuery && (
+              <p className="mt-2 text-xs text-[var(--muted-foreground)]" aria-live="polite">
+                {resultCount === 0
+                  ? "No matching topics."
+                  : `${resultCount} matching topic${resultCount === 1 ? "" : "s"}.`}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Breadcrumb */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+      <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
           <Link to="/" className="transition-colors hover:text-[var(--primary)]">
             Home
           </Link>
@@ -187,220 +361,140 @@ const DocumentationPage = () => {
       </div>
 
       {/* Content */}
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex gap-10 lg:gap-16">
             {/* Sidebar */}
-            <aside className="hidden w-56 shrink-0 lg:block">
-              <nav className="sticky top-28 space-y-1">
-                <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <aside className="hidden w-52 shrink-0 lg:block">
+              <nav aria-label="Documentation sections" className="sticky top-24 space-y-1">
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
                   On this page
-                </h4>
-                {sidebarLinks.map((link) => (
+                </p>
+                {sections.map((section) => (
                   <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById(
-                        link.href.replace("#", "")
-                      );
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="block rounded-lg px-3 py-2 text-sm text-[var(--muted-foreground)] transition-all duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="block rounded-lg px-3 py-2 text-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
                   >
-                    {link.label}
+                    {section.title}
                   </a>
                 ))}
+                <div className="pt-4">
+                  <Link
+                    to="/support"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--primary)] transition-colors hover:bg-[var(--primary-light)]"
+                  >
+                    <HelpCircle size={14} />
+                    Need help?
+                  </Link>
+                </div>
               </nav>
             </aside>
 
-            {/* Mobile Sidebar Toggle */}
-            <div className="lg:hidden">
-              <button
-                onClick={() => setMobileSidebar(true)}
-                className="mb-6 inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] shadow-[var(--shadow-sm)] transition-all duration-200 hover:bg-[var(--secondary)]"
-              >
-                <Menu size={16} />
-                Sections
-              </button>
-            </div>
-
-            {/* Mobile Sidebar Overlay */}
-            <AnimatePresence>
-              {mobileSidebar && (
-                <>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onClick={() => setMobileSidebar(false)}
-                    className="fixed inset-0 z-50 bg-[var(--foreground)]/40 backdrop-blur-sm lg:hidden"
-                  />
-                  <motion.aside
-                    initial={{ x: -300 }}
-                    animate={{ x: 0 }}
-                    exit={{ x: -300 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className="fixed left-0 top-0 z-[60] flex h-full w-[280px] flex-col border-r border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-xl)] lg:hidden"
-                  >
-                    <div className="mb-6 flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                        Sections
-                      </h3>
-                      <button
-                        onClick={() => setMobileSidebar(false)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                      >
-                        <X size={16} />
-                      </button>
-                    </div>
-                    <nav className="space-y-1">
-                      {sidebarLinks.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setMobileSidebar(false);
-                            const el = document.getElementById(
-                              link.href.replace("#", "")
-                            );
-                            if (el) el.scrollIntoView({ behavior: "smooth" });
-                          }}
-                          className="block rounded-lg px-3 py-2.5 text-sm text-[var(--muted-foreground)] transition-all duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-                        >
-                          {link.label}
-                        </a>
-                      ))}
-                    </nav>
-                  </motion.aside>
-                </>
-              )}
-            </AnimatePresence>
-
-            {/* Main Content */}
+            {/* Main */}
             <div className="min-w-0 flex-1">
-              <motion.div
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-                className="space-y-10"
-              >
-                {sections.map((section, idx) => {
-                  const isOpen = activeSection === idx;
-
-                  return (
-                    <motion.div
-                      key={section.title}
-                      id={section.title.toLowerCase().replace(/\s+/g, "-")}
-                      variants={fadeInUp}
-                    >
-                      <button
-                        onClick={() =>
-                          setActiveSection(isOpen ? null : idx)
+              {filteredSections.length === 0 ? (
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-10 text-center">
+                  <Search size={26} className="mx-auto text-[var(--muted-foreground)]" />
+                  <h2 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
+                    No results for “{query}”
+                  </h2>
+                  <p className="mt-2 text-sm text-[var(--muted-foreground)]">
+                    Try a broader term such as “appointment”, “AI”, “security”,
+                    or “setup”.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    className="mt-5 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
+                  >
+                    Clear search
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-14">
+                  {filteredSections.map((section, sectionIndex) => {
+                    const Icon = section.icon;
+                    return (
+                      <motion.section
+                        key={section.id}
+                        id={section.id}
+                        initial={
+                          sectionIndex === 0
+                            ? { opacity: 0, y: 16 }
+                            : undefined
                         }
-                        className="group flex w-full items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)] sm:p-8"
+                        animate={
+                          sectionIndex === 0
+                            ? { opacity: 1, y: 0 }
+                            : undefined
+                        }
+                        className="scroll-mt-24"
                       >
-                        <div className="flex items-center gap-4">
-                          <div
-                            className={`flex h-12 w-12 items-center justify-center rounded-xl bg-[var(${
-                              section.color === "primary"
-                                ? "--primary-light"
-                                : section.color === "accent"
-                                ? "--accent-light"
-                                : section.color === "success"
-                                ? "--success-light"
-                                : section.color === "warning"
-                                ? "--warning-light"
-                                : "--info-light"
-                            })] transition-transform duration-300 group-hover:scale-110`}
-                          >
-                            <section.icon
-                              size={22}
-                              className={`text-[var(--${section.color})]`}
-                            />
+                        <div className="flex items-start gap-4">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--primary)]">
+                            <Icon size={18} />
                           </div>
-                          <div className="text-left">
-                            <h2 className="text-lg font-semibold text-[var(--foreground)]">
+                          <div>
+                            <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--foreground)]">
                               {section.title}
                             </h2>
-                            <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
-                              {section.items.length} topics
+                            <p className="mt-1 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                              {section.summary}
                             </p>
                           </div>
                         </div>
-                        <ChevronDown
-                          size={18}
-                          className={`shrink-0 text-[var(--muted-foreground)] transition-transform duration-300 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
 
-                      <div
-                        className={`overflow-hidden transition-all duration-300 ${
-                          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                        }`}
-                      >
-                        <div className="mt-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] sm:p-8">
-                          <ul className="space-y-3">
-                            {section.items.map((item, i) => (
-                              <li
-                                key={i}
-                                className="flex items-start gap-3 text-sm text-[var(--muted-foreground)]"
-                              >
-                                <div
-                                  className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--${section.color})]`}
-                                />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
+                        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                          {section.topics.map((topic) => (
+                            <article
+                              key={topic.title}
+                              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5"
+                            >
+                              <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                                {topic.title}
+                              </h3>
+                              <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                                {topic.content}
+                              </p>
+                            </article>
+                          ))}
                         </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
+                      </motion.section>
+                    );
+                  })}
+                </div>
+              )}
 
-              {/* FAQ Section */}
-              <motion.div
-                id="faq"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5 }}
-                className="mt-12 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)] p-8 text-center"
-              >
-                <HelpCircle
-                  size={32}
-                  className="mx-auto text-[var(--primary)]"
-                />
-                <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
-                  Still Have Questions?
-                </h3>
-                <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                  Our support team is ready to help you with any questions or
-                  issues.
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-4">
+              {/* Support note */}
+              <div className="mt-16 flex flex-col gap-4 rounded-2xl border border-[var(--primary-border)] bg-[var(--primary-light)] p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-base font-semibold text-[var(--foreground)]">
+                    Still stuck?
+                  </h2>
+                  <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+                    Open an issue with the setup step that failed, or read the
+                    support page for common answers.
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-3">
+                  <a
+                    href={SITE.issuesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
+                  >
+                    <GitHubIcon size={15} />
+                    Open an issue
+                  </a>
                   <Link
                     to="/support"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] shadow-[0_4px_16px_rgba(79,70,229,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(79,70,229,0.25)] active:translate-y-0"
+                    className="inline-flex h-10 items-center rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
                   >
-                    Visit Support Center
-                    <ExternalLink size={14} />
+                    Support
                   </Link>
-                  <a
-                    href="mailto:support@medisync.ai"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-all duration-300 hover:bg-[var(--secondary)]"
-                  >
-                    Email Support
-                  </a>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>

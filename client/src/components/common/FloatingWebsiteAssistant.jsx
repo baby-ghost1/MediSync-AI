@@ -1,10 +1,11 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, X, Send, Sparkles, LoaderCircle } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import AIService from "@/services/ai.service";
+
+// Markdown renderer is heavy; load it only when a reply is shown.
+const MarkdownContent = lazy(() => import("./MarkdownContent"));
 
 const SUGGESTIONS = [
   "How to book an appointment?",
@@ -161,15 +162,18 @@ const FloatingWebsiteAssistant = () => {
           whileTap={{ scale: 0.92 }}
           onMouseDown={handleMouseDown}
             onClick={handleToggle}
-            className="rgb-bubble relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_8px_32px_rgba(37,99,235,.35)] transition-shadow duration-300 hover:shadow-[0_8px_40px_rgba(37,99,235,.5)]"
+            aria-label={open ? "Close AI assistant" : "Open AI assistant"}
+            aria-expanded={open}
+            className="rgb-bubble relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-md)] transition-shadow duration-300 hover:shadow-[var(--shadow-md)]"
           >
             {open ? <X size={24} /> : <Bot size={24} />}
         </motion.button>
         <button
           onClick={handleDismiss}
-          className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white shadow-md transition-transform hover:scale-110"
+          aria-label="Dismiss assistant"
+          className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border border-white bg-[var(--danger)] text-white shadow-[var(--shadow-sm)] transition-transform hover:scale-110"
         >
-          <X size={12} />
+          <X size={14} />
         </button>
 
         {/* First-visit greeting tooltip */}
@@ -234,7 +238,15 @@ const FloatingWebsiteAssistant = () => {
                   >
                     {msg.role === "assistant" ? (
                       <div className="prose prose-sm max-w-none [&_p]:m-0 [&_ul]:m-0 [&_ol]:m-0 [&_li]:my-0.5">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.text}</ReactMarkdown>
+                        {i === 0 ? (
+                          // Greeting is plain text; deferring the markdown
+                          // chunk until a real AI reply arrives.
+                          msg.text
+                        ) : (
+                          <Suspense fallback={<span>{msg.text}</span>}>
+                            <MarkdownContent>{msg.text}</MarkdownContent>
+                          </Suspense>
+                        )}
                       </div>
                     ) : (
                       msg.text

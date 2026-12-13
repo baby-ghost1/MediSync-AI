@@ -4,7 +4,7 @@ const Skeleton = ({ className }) => {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-xl bg-[var(--surface-hover)]",
+        "animate-pulse rounded-lg bg-[var(--skeleton)]",
         className
       )}
     />

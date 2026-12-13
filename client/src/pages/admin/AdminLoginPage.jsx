@@ -45,8 +45,6 @@ const AdminLoginPage = () => {
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-[var(--background)]">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute left-[-10%] top-[-10%] h-[600px] w-[600px] rounded-full bg-[var(--primary)]/10 blur-[180px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] h-[600px] w-[600px] rounded-full bg-[var(--accent)]/8 blur-[180px]" />
         <div className="absolute inset-0 opacity-[0.02] [background-image:linear-gradient(to_right,var(--foreground)_1px,transparent_1px),linear-gradient(to_bottom,var(--foreground)_1px,transparent_1px)] [background-size:64px_64px]" />
       </div>
 
@@ -104,9 +102,9 @@ const AdminLoginPage = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full max-w-[420px]"
         >
-          <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-tr from-[var(--primary)]/20 via-transparent to-[var(--primary)]/10 blur-xl opacity-75" />
+          <div className="absolute -inset-1 rounded-[32px] opacity-0 opacity-75" />
 
-          <div className="relative rounded-[32px] border border-[var(--border)]/50 bg-[var(--card)]/80 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+          <div className="relative rounded-[32px] border border-[var(--border)]/50 bg-[var(--card)] p-8 sm:p-10 shadow-2xl">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}

@@ -23,7 +23,7 @@ import ROUTES from "@/routes/routeConstants";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, setAuth } = useAuth();
   const [serverError, setServerError] = useState("");
 
   const containerVariants = {
@@ -71,7 +71,11 @@ const RegisterPage = () => {
     delete payload.acceptTerms;
     const result = await registerUser(payload);
     if (result.success) {
-      navigate(ROUTES.LOGIN, { state: { registered: true }, replace: true });
+      const { token, user } = result.data || {};
+      if (token && user) {
+        setAuth({ user, token, isAuthenticated: true });
+      }
+      navigate(ROUTES.DASHBOARD, { replace: true });
     } else {
       setServerError(result.message || "Registration failed. Please try again.");
     }

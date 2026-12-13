@@ -290,7 +290,7 @@ const PatientDetailsPage = () => {
               <div key={field.name}>
                 <label className="mb-1 block text-sm font-medium text-[var(--text-primary)]">{field.label} ({field.unit})</label>
                 <input name={field.name} placeholder={field.placeholder}
-                  className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" />
+                  className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
               </div>
             ))}
           </div>

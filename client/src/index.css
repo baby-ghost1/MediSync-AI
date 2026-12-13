@@ -1,73 +1,112 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
 @import "tailwindcss";
 
 /* ==========================================
    MediSync AI design tokens
-   Single (light) theme - healthcare palette:
-   medical teal for trust, clinical blue for clarity.
+   Warm Clinical Slate & Deep Teal (light mode only).
+
+   Surface hierarchy:
+   - canvas ...... #F8FAFC (slate-50)
+   - card ........ #FFFFFF + 1px #E2E8F0 border
+   - subtle/x100 . #F1F5F9 + #CBD5E1 border (inputs, table heads)
+
+   Legacy token names (--surface, --text-secondary, --radius-lg,
+   --gradient-*, ...) are kept as aliases so every existing page
+   resolves to this system.
 ========================================== */
 
 :root {
   color-scheme: light;
 
-  --background: #f4f8f9;
-  --foreground: #0f1f26;
-
+  /* Canvas & surfaces */
+  --background: #f8fafc;
   --card: #ffffff;
-  --card-foreground: #0f1f26;
+  --card-foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-off: #f1f5f9;
+  --surface-hover: #f1f5f9;
+  --surface-active: #e2e8f0;
+  --surface-subtle: #f8fafc;
+  --sidebar: #ffffff;
+  --navbar: #ffffff;
 
+  /* Typography */
+  --foreground: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  /* Brand */
   --primary: #0f766e;
   --primary-hover: #115e59;
-  --primary-light: #ccfbf1;
+  --primary-light: #f0fdfa;
+  --primary-border: #99f6e4;
   --primary-foreground: #ffffff;
 
-  --secondary: #e3ebee;
-  --secondary-foreground: #1c2f38;
-
-  --muted: #eef4f5;
-  --muted-foreground: #547082;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
 
   --accent: #0369a1;
+  --accent-hover: #075985;
   --accent-light: #e0f2fe;
+  --accent-border: #bae6fd;
   --accent-foreground: #ffffff;
 
-  --success: #15803d;
-  --success-light: #dcfce7;
+  /* Semantic (solid + soft tint/border pairs) */
+  --success: #065f46;
+  --success-hover: #064e3b;
+  --success-light: #ecfdf5;
+  --success-border: #a7f3d0;
   --success-foreground: #ffffff;
 
-  --warning: #b45309;
-  --warning-light: #fef3c7;
+  --warning: #92400e;
+  --warning-hover: #78350f;
+  --warning-light: #fffbeb;
+  --warning-border: #fde68a;
   --warning-foreground: #ffffff;
 
-  --danger: #b91c1c;
-  --danger-light: #fee2e2;
+  --danger: #991b1b;
+  --danger-hover: #7f1d1d;
+  --danger-light: #fef2f2;
+  --danger-border: #fecaca;
   --danger-foreground: #ffffff;
 
   --info: #0369a1;
-  --info-light: #e0f2fe;
+  --info-light: #eff6ff;
+  --info-border: #bfdbfe;
   --info-foreground: #ffffff;
 
-  --border: #cfdde2;
-  --border-hover: #93aeb8;
+  /* Borders & focus */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-hover: #cbd5e1;
   --input: #ffffff;
+  --input-border: #cbd5e1;
   --ring: #0f766e;
 
-  --surface-hover: #e3ebee;
-  --surface-active: #cfdde2;
-  --surface-subtle: #f0f6f7;
+  /* Legacy gradient tokens -> solid brand colors (no gradients) */
+  --gradient-primary: #0f766e;
+  --gradient-success: #065f46;
+  --gradient-accent: #0369a1;
 
-  --radius: 0.5rem;
-  --sidebar: #ffffff;
-  --navbar: rgba(255, 255, 255, 0.85);
+  /* Radius scale */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 
-  --gradient-primary: linear-gradient(135deg, #0f766e, #0891b2, #0369a1);
-  --gradient-success: linear-gradient(135deg, #15803d, #16a34a, #4ade80);
+  /* Elevation: hairline borders first, whisper shadows second */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
 
-  --shadow-xs: 0 1px 2px 0 rgb(15 31 38 / 0.03);
-  --shadow-sm: 0 1px 3px 0 rgb(15 31 38 / 0.04), 0 1px 2px -1px rgb(15 31 38 / 0.03);
-  --shadow-md: 0 4px 6px -1px rgb(15 31 38 / 0.05), 0 2px 4px -2px rgb(15 31 38 / 0.04);
-  --shadow-lg: 0 10px 15px -3px rgb(15 31 38 / 0.06), 0 4px 6px -4px rgb(15 31 38 / 0.04);
-  --shadow-xl: 0 20px 25px -5px rgb(15 31 38 / 0.08), 0 8px 10px -6px rgb(15 31 38 / 0.04);
+  --skeleton: #e2e8f0;
 }
 
 *, *::before, *::after {
@@ -76,19 +115,33 @@
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--background);
-  color: var(--foreground);
+  color: var(--text-secondary);
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/* Numbers, times and table cells align on a consistent digit width */
+td, th, time {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+::selection {
+  background: #99f6e4;
+  color: #0f172a;
+}
+
+/* Headline accent words: solid brand teal (no gradient text) */
 .gradient-text {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--primary);
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -96,23 +149,17 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
 
-@keyframes rgbRotate {
-  0%   { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
-}
-
-@keyframes rgbGlow {
-  0%   { box-shadow: 0 0 8px 2px rgba(255,0,0,.45), 0 8px 32px rgba(37,99,235,.35); }
-  33%  { box-shadow: 0 0 8px 2px rgba(0,255,0,.45), 0 8px 32px rgba(37,99,235,.35); }
-  66%  { box-shadow: 0 0 8px 2px rgba(0,100,255,.45), 0 8px 32px rgba(37,99,235,.35); }
-  100% { box-shadow: 0 0 8px 2px rgba(255,0,0,.45), 0 8px 32px rgba(37,99,235,.35); }
-}
-
 @keyframes speechBounce {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-3px); }
 }
 
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating assistant trigger ring: calm solid teal (no neon conic) */
 .rgb-bubble {
   position: relative;
 }
@@ -122,15 +169,11 @@ body {
   inset: -3px;
   border-radius: 9999px;
   padding: 3px;
-  background: conic-gradient(
-    from 0deg,
-    #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0000ff, #8800ff, #ff00ff, #ff0000
-  );
+  background: var(--primary);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: rgbRotate 3s linear infinite;
   pointer-events: none;
 }
 .rgb-bubble::after {
@@ -138,13 +181,16 @@ body {
   position: absolute;
   inset: -3px;
   border-radius: 9999px;
-  background: conic-gradient(
-    from 0deg,
-    #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0000ff, #8800ff, #ff00ff, #ff0000
-  );
-  filter: blur(10px);
-  opacity: 0.5;
-  animation: rgbRotate 3s linear infinite;
+  background: var(--primary);
+  filter: blur(6px);
+  opacity: 0.12;
   pointer-events: none;
   z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

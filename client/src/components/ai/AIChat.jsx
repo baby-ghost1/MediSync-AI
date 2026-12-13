@@ -62,25 +62,17 @@ const AIChat = ({
 
   const accentStyles = {
     blue: {
-      gradient: "from-[var(--primary)] to-[var(--accent)]",
-      ring: "focus:border-[var(--primary)]/50 focus:ring-[var(--primary)]/20",
-      button: "bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] hover:brightness-110 shadow-lg shadow-[var(--primary)]/25",
+      tile: "border-[var(--primary-border)] bg-[var(--primary-light)] text-[var(--primary)]",
+      ring: "focus:border-[var(--primary)] focus:ring-[var(--primary)]/15",
+      button: "bg-[var(--primary)] hover:bg-[var(--primary-hover)] border border-[var(--primary)]",
       text: "text-[var(--primary)]",
-      glow: "shadow-[var(--primary)]/20",
-    },
-    violet: {
-      gradient: "from-[var(--primary)] to-[var(--accent)]",
-      ring: "focus:border-[var(--primary)]/50 focus:ring-[var(--primary)]/20",
-      button: "bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] hover:brightness-110 shadow-lg shadow-[var(--primary)]/25",
-      text: "text-[var(--primary)]",
-      glow: "shadow-[var(--primary)]/20",
     },
   };
 
   const accent = accentStyles[accentColor] || accentStyles.blue;
 
   return (
-    <div className={cn("flex h-full flex-col rounded-3xl border border-[var(--border)]/60 bg-[var(--card)]/80 backdrop-blur-xl shadow-xl shadow-black/5", className)}>
+    <div className={cn("flex h-full flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-sm)]", className)}>
       <div
         ref={containerRef}
         onScroll={handleScroll}
@@ -88,7 +80,7 @@ const AIChat = ({
       >
         {!hasMessages ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <div className={cn("mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br shadow-xl shadow-primary/10", accent.gradient)}>
+            <div className={cn("mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border", accent.tile)}>
               <Sparkles size={40} className="text-[var(--muted-foreground)]" />
             </div>
             <h2 className="text-2xl font-bold text-[var(--foreground)]">{emptyTitle}</h2>
@@ -103,8 +95,8 @@ const AIChat = ({
                     transition={{ delay: i * 0.05 }}
                     onClick={() => handleQuickAction(action.prompt || action.action)}
                     className={cn(
-                      "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200",
-                      "border-[var(--border)]/60 bg-[var(--card)]/50 text-[var(--muted-foreground)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary-light)] hover:text-[var(--primary)] hover:shadow-lg hover:shadow-[var(--primary)]/10"
+                      "flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150",
+                      "border-[var(--border-strong)] bg-[var(--card)] text-[var(--text-secondary)] hover:border-[var(--primary)] hover:bg-[var(--primary-light)] hover:text-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                     )}
                   >
                     {action.icon && <action.icon size={16} />}
@@ -132,7 +124,7 @@ const AIChat = ({
         )}
       </div>
 
-      <div className="border-t border-[var(--border)]/60 bg-[var(--card)]/50 px-4 pb-4 pt-3 backdrop-blur-xl">
+      <div className="border-t border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3">
         <div className="flex items-end gap-3">
           <div className="relative flex-1">
             <textarea
@@ -144,7 +136,7 @@ const AIChat = ({
               rows={1}
               disabled={isProcessing}
               className={cn(
-                "w-full resize-none rounded-2xl border-2 border-[var(--border)]/80 bg-[var(--card)]/80 px-5 py-3 pr-12 text-sm outline-none transition-all duration-200",
+                "w-full resize-none rounded-2xl border border-[var(--input-border)] bg-[var(--card)] px-5 py-3 pr-12 text-sm outline-none transition-all duration-200",
                 "placeholder:text-[var(--muted-foreground)]",
                 "text-[var(--foreground)]",
                 accent.ring,
@@ -171,7 +163,7 @@ const AIChat = ({
             {onClear && messages.length > 0 && (
               <button
                 onClick={onClear}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/50 text-[var(--muted-foreground)] shadow-sm transition-all duration-200 hover:border-[var(--danger)]/50 hover:bg-[var(--danger-light)] hover:text-[var(--danger)] hover:shadow-md hover:shadow-[var(--danger)]/10"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm transition-all duration-200 hover:border-[var(--danger)]/50 hover:bg-[var(--danger-light)] hover:text-[var(--danger)] hover:shadow-md hover:shadow-[var(--danger)]/10"
                 title="Clear chat"
               >
                 <Trash2 size={18} />

@@ -51,14 +51,14 @@ const SettingsPage = () => {
     <div className="space-y-8">
       <PageHeader title="Settings" description="Manage your account preferences" />
 
-      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--primary),var(--accent))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Personal preferences</p>
             <h2 className="mt-2 text-xl font-semibold">Fine-tune your experience and privacy settings</h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Adjust notifications, appearance and account security in one place.</p>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">Secure and personalized</p>
           </div>
         </div>

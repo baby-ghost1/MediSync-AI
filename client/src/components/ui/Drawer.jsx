@@ -101,7 +101,7 @@ const Drawer = ({
           <div
             onClick={() => closeOnOverlay && onClose?.()}
             aria-hidden="true"
-            className="absolute inset-0 bg-black/60 backdrop-blur-xl"
+            className="absolute inset-0 bg-slate-900/50"
           />
 
           <motion.div
@@ -120,18 +120,18 @@ const Drawer = ({
               "absolute top-0 h-full",
               "flex flex-col",
               "bg-[var(--card)]",
-              "shadow-2xl shadow-black/20",
+              "shadow-[var(--shadow-xl)]",
               "focus:outline-none",
               placement === "right"
-                ? "border-l border-[var(--border)]/50"
-                : "border-r border-[var(--border)]/50",
+                ? "border-l border-[var(--border)]"
+                : "border-r border-[var(--border)]",
               current.position,
               sizes[size],
               className
             )}
           >
             {(title || showCloseButton) && (
-              <div className="flex items-start justify-between border-b border-[var(--border)]/50 px-6 py-5">
+              <div className="flex items-start justify-between border-b border-[var(--border)] px-6 py-5">
                 <div className="pr-4">
                   {title && (
                     <h2 className="text-lg font-semibold tracking-tight text-[var(--foreground)]">
@@ -148,7 +148,7 @@ const Drawer = ({
                   <button
                     onClick={onClose}
                     aria-label="Close drawer"
-                    className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-all duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] active:scale-95"
+                    className="rounded-lg p-1.5 text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                   >
                     <X size={18} aria-hidden="true" />
                   </button>
@@ -159,7 +159,7 @@ const Drawer = ({
             <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 
             {footer && (
-              <div className="border-t border-[var(--border)]/50 px-6 py-4">
+              <div className="border-t border-[var(--border)] px-6 py-4">
                 {footer}
               </div>
             )}

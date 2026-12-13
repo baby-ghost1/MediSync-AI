@@ -89,14 +89,14 @@ const ReportsPage = () => {
         }
       />
 
-      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--primary),var(--accent))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Clinical records</p>
             <h2 className="mt-2 text-xl font-semibold">Keep medical history organized and accessible</h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Upload new reports, review summaries and manage important documents in one secure place.</p>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">{reports.length} report{reports.length === 1 ? "" : "s"} available</p>
           </div>
         </div>
@@ -126,7 +126,7 @@ const ReportsPage = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
                   whileHover={{ scale: 1.01 }}
-                  className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[linear-gradient(135deg,var(--surface),var(--surface-off))] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] md:flex-row md:items-center md:justify-between"
+                  className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] md:flex-row md:items-center md:justify-between"
                 >
                   <div className="flex items-center gap-5">
                     <div className="flex h-14 w-14 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--primary-light)] text-[var(--primary)]">

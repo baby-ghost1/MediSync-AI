@@ -7,18 +7,14 @@ const MotionLink = motion(Link);
 const ServerErrorPage = () => {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] px-6">
-      <div className="absolute -left-48 -top-48 h-130 w-130 rounded-full bg-[var(--warning)]/10 blur-[180px]" />
-      <div className="absolute -bottom-48 -right-48 h-130 w-130 rounded-full bg-[var(--accent)]/10 blur-[180px]" />
 
       <motion.div
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-3xl rounded-[36px] border border-[var(--border)]/70 bg-[var(--card)] p-[1.5px] shadow-[var(--shadow-2xl)]"
+        className="relative w-full max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-sm)]"
       >
-        <div className="relative overflow-hidden rounded-[34px] bg-[var(--card)] p-8 text-center sm:p-12">
-          <div className="pointer-events-none absolute -right-28 -top-28 h-56 w-56 rounded-full bg-amber-500/10 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-36 -left-24 h-64 w-64 rounded-full bg-orange-500/8 blur-[120px]" />
+        <div className="relative overflow-hidden rounded-xl bg-[var(--card)] p-8 text-center sm:p-12">
 
           <motion.div
             initial={{ opacity: 0, y: -8 }}
@@ -77,7 +73,6 @@ const ServerErrorPage = () => {
               whileTap={{ scale: 0.96 }}
               className="group relative inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-xl bg-[var(--warning)] px-8 text-base font-semibold text-[var(--warning-foreground)] shadow-lg transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
-              <span className="absolute inset-0 translate-x-[-200%] bg-[linear-gradient(110deg,transparent_0%,rgba(255,255,255,0.15)_50%,transparent_100%)] transition-transform duration-500 group-hover:translate-x-[200%]" />
               <Home size={18} className="relative" />
               <span className="relative">Go Home</span>
             </MotionLink>
@@ -87,7 +82,7 @@ const ServerErrorPage = () => {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => window.location.reload()}
-              className="inline-flex h-12 items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-8 text-base font-semibold text-[var(--foreground)] shadow-sm backdrop-blur-xl transition-all duration-200 hover:border-[var(--border-hover)] hover:bg-[var(--card)]/80 hover:shadow-md"
+              className="inline-flex h-12 items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]/60 px-8 text-base font-semibold text-[var(--foreground)] shadow-sm transition-all duration-200 hover:border-[var(--border-hover)] hover:bg-[var(--card)]/80 hover:shadow-md"
             >
               <RefreshCw size={18} />
               Try Again
@@ -108,7 +103,7 @@ const ServerErrorPage = () => {
               <motion.div
                 key={item.label}
                 whileHover={{ y: -4 }}
-                className="group cursor-default rounded-2xl border border-[var(--border)]/50 bg-gradient-to-br from-[var(--muted-foreground)]/[0.06] to-[var(--muted-foreground)]/[0.04] p-5 text-left backdrop-blur-sm transition-all duration-300 hover:shadow-lg sm:p-6"
+                className="group cursor-default rounded-2xl border border-[var(--border)]/50 bg-[var(--card)] p-5 text-left transition-all duration-300 hover:shadow-lg sm:p-6"
               >
                 <item.icon className={`mb-3 h-6 w-6 ${item.color}`} />
                 <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{item.value}</h3>

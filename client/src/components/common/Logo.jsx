@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { HeartPulse } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -25,14 +24,7 @@ const Logo = ({
       to="/"
       className="group inline-flex items-center gap-4"
     >
-      <motion.div
-        whileHover={{
-          rotate: 360,
-          scale: 1.05,
-        }}
-        transition={{
-          duration: 0.8,
-        }}
+      <div
         className={`
 relative
 
@@ -45,78 +37,23 @@ justify-center
 
 overflow-hidden
 
-rounded-2xl
+rounded-xl
 
-bg-[var(--gradient-primary)]
+border border-[var(--primary)]
 
-shadow-[var(--shadow-lg)]
+bg-[var(--primary)]
+
+shadow-[var(--shadow-sm)]
 `}
       >
-        {/* Glow */}
-
-        <div
-          className="
-absolute
-
-inset-0
-
-bg-gradient-to-br
-
-from-[var(--primary-foreground)]/30
-
-to-transparent
-"
-        />
-
-        {/* Animated Blur */}
-
-        <motion.div
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 12,
-            ease: "linear",
-          }}
-          className="
-absolute
-
--left-8
-
-top-0
-
-h-20
-
-w-6
-
-rotate-12
-
-bg-[var(--primary-foreground)]/20
-
-blur-lg
-"
-        />
-
         <HeartPulse
           size={iconSize[size]}
-          className="relative z-10 text-[var(--primary-foreground)] drop-shadow-sm"
+          className="relative z-10 text-[var(--primary-foreground)]"
         />
-      </motion.div>
+      </div>
 
       {!collapsed && (
-        <motion.div
-          initial={{
-            opacity: 0,
-            x: -10,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-          }}
-          exit={{
-            opacity: 0,
-          }}
+        <div
         >
           <h2
             className="
@@ -126,11 +63,7 @@ font-bold
 
 tracking-tight
 
-bg-[var(--gradient-primary)]
-
-bg-clip-text
-
-text-transparent
+text-[var(--primary)]
 "
           >
             MediSync
@@ -151,7 +84,7 @@ text-[var(--muted-foreground)]
           >
             AI HEALTHCARE
           </p>
-        </motion.div>
+        </div>
       )}
     </Link>
   );

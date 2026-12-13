@@ -80,7 +80,7 @@ const DoctorsPage = () => {
                 transition={{ delay: i * 0.05 }}
               >
                 <Link to={`${ROUTES.PATIENT.BOOK_APPOINTMENT}?doctor=${doctor._id}`}>
-                  <Card className="h-full overflow-hidden border-[var(--border)]/70 bg-[linear-gradient(135deg,var(--surface),var(--surface-off))]" hover>
+                  <Card className="h-full overflow-hidden border-[var(--border)]/70 bg-[var(--card)]" hover>
                     <div className="flex items-start gap-5">
                       <Avatar name={doctor.name} src={doctor.avatar} size="xl" />
                       <div className="flex-1">

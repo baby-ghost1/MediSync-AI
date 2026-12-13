@@ -1,35 +1,28 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  HeadphonesIcon,
-  ChevronRight,
-  Mail,
-  MessageSquare,
-  Clock,
-  HelpCircle,
-  ChevronDown,
-  Send,
-  CheckCircle2,
   BookOpen,
-  FileText,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   ExternalLink,
+  HelpCircle,
+  LifeBuoy,
+  MessageSquare,
+  Send,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+
+import Badge from "@/components/ui/Badge";
+import GitHubIcon from "@/components/common/GitHubIcon";
+import { SITE } from "@/config/site";
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -37,86 +30,137 @@ const faqs = [
   {
     question: "How do I book an appointment?",
     answer:
-      "Login to your patient account, navigate to the Appointments section, select your preferred doctor, choose an available time slot, and confirm your booking. You will receive an email confirmation immediately.",
+      "Sign in as a patient, open Appointments → Book New, choose a doctor, date, and available time, then add a reason for the visit. New bookings start as pending until the doctor confirms them.",
   },
   {
     question: "Is my medical data secure?",
     answer:
-      "Yes. We use AES-256 encryption at rest and TLS 1.3 in transit. Our platform is HIPAA-ready with strict access controls, regular security audits, and SOC 2 compliant infrastructure.",
+      "The demo implements hashed passwords, in-memory access tokens, httpOnly refresh cookies with rotation, role checks, rate limits, and audit logging. It is not HIPAA-compliant and has no business associate agreements. Do not enter real medical data.",
   },
   {
-    question: "How accurate is the AI health assistant?",
+    question: "How accurate is the AI assistant?",
     answer:
-      "Our AI models are trained on extensive medical datasets and achieve high accuracy, but they are designed to assist, not replace, professional medical advice. Always consult a healthcare provider for medical decisions.",
+      "It is not a validated medical product. It uses Google Gemini with a prompt that requires disclaimers and emergency escalation, but the output can still be incomplete or wrong. Use it for general education only, and let a clinician make medical decisions.",
   },
   {
-    question: "Can I access my medical records anytime?",
+    question: "Can I access my records anytime?",
     answer:
-      "Yes. Your medical records, reports, and prescriptions are available 24/7 through your patient dashboard. You can download, print, or share them with your healthcare providers.",
+      "Records you upload are available in your patient workspace while the demo database and API are running. This is a portfolio deployment without an uptime guarantee, so do not treat it as your system of record.",
   },
   {
     question: "How do I reset my password?",
     answer:
-      "Click on 'Forgot Password' on the login page, enter your registered email, and follow the instructions sent to your inbox. The password reset link expires in 1 hour for security.",
+      "Use Forgot Password on the sign-in page. If SMTP is configured, a reset link is emailed; otherwise the local/demo environment will not be able to deliver one.",
+  },
+  {
+    question: "I found a security issue. Where should I report it?",
+    answer:
+      "Please do not post exploitable details publicly. Open a minimal GitHub issue asking for a private contact channel, or use GitHub's private vulnerability reporting if it is enabled on the repository.",
   },
   {
     question: "What should I do in a medical emergency?",
     answer:
-      "MediSync AI is not for emergencies. If you are experiencing a medical emergency, please call your local emergency services immediately (911 in the US) or go to the nearest emergency room.",
+      "Do not use MediSync AI. Call your local emergency number or go to the nearest emergency department immediately.",
   },
 ];
 
 const SupportPage = () => {
   const [openFaq, setOpenFaq] = useState(null);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
+  const [form, setForm] = useState({
+    title: "",
+    details: "",
+    expected: "",
+    environment: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [issueUrl, setIssueUrl] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const issueBody = useMemo(
+    () =>
+      [
+        "## What happened",
+        form.details || "_Not provided_",
+        "",
+        "## What I expected",
+        form.expected || "_Not provided_",
+        "",
+        "## Environment",
+        form.environment || "_Not provided_",
+        "",
+        "---",
+        "Submitted from the MediSync AI support page. I have not included personal or medical information.",
+      ].join("\n"),
+    [form]
+  );
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((previous) => ({ ...previous, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const params = new URLSearchParams({
+      title: `[Support] ${form.title}`,
+      body: issueBody,
+      labels: "support",
+    });
+
+    const url = `${SITE.issuesUrl}/new?${params.toString()}`;
+    setIssueUrl(url);
+    setCopied(false);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(issueBody);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const resetForm = () => {
+    setForm({ title: "", details: "", expected: "", environment: "" });
+    setIssueUrl("");
+    setCopied(false);
   };
 
   return (
     <main className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[var(--primary)]/10 blur-[160px]" />
-          <div className="absolute right-[-10%] bottom-[-10%] h-[400px] w-[400px] rounded-full bg-[var(--accent)]/8 blur-[140px]" />
-        </div>
-        <div className="mx-auto max-w-6xl px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+      <section className="border-b border-[var(--border)] bg-[var(--card)]">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
-            className="text-center"
+            className="max-w-3xl"
           >
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primary-light)]">
-              <HeadphonesIcon size={32} className="text-[var(--primary)]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--primary-border)] bg-[var(--primary-light)] text-[var(--primary)]">
+              <LifeBuoy size={21} />
             </div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="gradient-text">Support</span> Center
+            <h1 className="mt-5 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+              Support
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              We are here to help. Reach out through any of our support channels
-              and our team will get back to you promptly.
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              This is a demo project, so support is best-effort. Start with the
+              documentation; if that doesn't solve it, open a GitHub issue with
+              enough detail to reproduce the problem.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <Badge variant="warning" size="sm">Demo project</Badge>
+              <span>No SLA · No emergency support</span>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Breadcrumb */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+      <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
           <Link to="/" className="transition-colors hover:text-[var(--primary)]">
             Home
           </Link>
@@ -125,194 +169,205 @@ const SupportPage = () => {
         </nav>
       </div>
 
-      {/* Contact Info Cards */}
-      <section className="py-12 sm:py-16">
+      {/* Help options */}
+      <section className="py-10 sm:py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <motion.div
-            variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid gap-6 md:grid-cols-3"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={fadeInUp}
+            className="grid gap-4 md:grid-cols-3"
           >
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
+            <Link
+              to="/documentation"
+              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-colors hover:border-[var(--primary)]"
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--primary-light)] transition-transform duration-300 group-hover:scale-110">
-                <Mail size={22} className="text-[var(--primary)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Email Support
-              </h3>
-              <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-                Get a response within 24 hours
+              <BookOpen size={19} className="text-[var(--primary)]" />
+              <h2 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
+                Read the documentation
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                Role guides, AI limits, security notes, and local setup.
               </p>
-              <a
-                href="mailto:support@medisync.ai"
-                className="mt-3 inline-block text-sm font-medium text-[var(--primary)] underline underline-offset-2 transition-colors hover:text-[var(--primary-hover)]"
-              >
-                support@medisync.ai
-              </a>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
-            >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--primary-light)] transition-transform duration-300 group-hover:scale-110">
-                <Clock size={22} className="text-[var(--primary)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Business Hours
-              </h3>
-              <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-                Mon - Fri: 9 AM - 6 PM PST
-              </p>
-              <p className="text-xs text-[var(--muted-foreground)]">
-                Weekends: 10 AM - 2 PM PST
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
-            >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--primary-light)] transition-transform duration-300 group-hover:scale-110">
-                <MessageSquare size={22} className="text-[var(--primary)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Live Chat
-              </h3>
-              <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-                Coming soon
-              </p>
-              <span className="mt-3 inline-block rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--muted-foreground)]">
-                Under Development
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)]">
+                Open docs
+                <ChevronRight size={12} className="transition-transform group-hover:translate-x-0.5" />
               </span>
-            </motion.div>
+            </Link>
+
+            <a
+              href={SITE.issuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-colors hover:border-[var(--primary)]"
+            >
+              <MessageSquare size={19} className="text-[var(--primary)]" />
+              <h2 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
+                Browse GitHub issues
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                See known problems and fixes before opening a new report.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)]">
+                View issues
+                <ExternalLink size={12} />
+              </span>
+            </a>
+
+            <a
+              href={SITE.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-colors hover:border-[var(--primary)]"
+            >
+              <GitHubIcon size={19} className="text-[var(--primary)]" />
+              <h2 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
+                Inspect the source
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                Read the implementation and the known limitations.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)]">
+                Repository
+                <ExternalLink size={12} />
+              </span>
+            </a>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Form + FAQ */}
+      {/* Form + FAQ */}
       <section className="pb-16 sm:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2">
-            {/* Contact Form */}
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+            {/* Contact / issue form */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeInUp}
             >
               <h2 className="text-xl font-bold text-[var(--foreground)]">
-                Send Us a Message
+                Report a problem
               </h2>
-              <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                Fill out the form below and our team will get back to you
-                shortly.
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                This form prepares a public GitHub issue. It needs a GitHub
+                account to submit. Do not include names, contact details, or
+                medical information.
               </p>
 
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="mt-8 rounded-2xl border border-[var(--success)]/20 bg-[var(--success-light)] p-8 text-center"
-                >
-                  <CheckCircle2
-                    size={40}
-                    className="mx-auto text-[var(--success)]"
-                  />
-                  <h3 className="mt-4 text-lg font-semibold text-[var(--foreground)]">
-                    Message Sent!
+              {issueUrl ? (
+                <div className="mt-6 rounded-2xl border border-[var(--success-border)] bg-[var(--success-light)] p-6">
+                  <CheckCircle2 size={26} className="text-[var(--success)]" />
+                  <h3 className="mt-3 text-base font-semibold text-[var(--foreground)]">
+                    Your issue is ready
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                    Thank you for reaching out. Our support team will respond
-                    within 24 hours. This is a demo placeholder and does not
-                    submit real data.
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-foreground)]">
+                    A GitHub tab should have opened. If your browser blocked it,
+                    use the button below.
                   </p>
-                  <button
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: "", email: "", subject: "", message: "" });
-                    }}
-                    className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--card)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all duration-200 hover:bg-[var(--secondary)]"
-                  >
-                    Send Another Message
-                  </button>
-                </motion.div>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <a
+                      href={issueUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
+                    >
+                      <GitHubIcon size={15} />
+                      Open GitHub issue
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex h-10 items-center rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                    >
+                      {copied ? "Copied" : "Copy description"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-semibold text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                    >
+                      Start over
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="mt-8 space-y-5"
-                >
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-[var(--foreground)]">
-                      Full Name
+                    <label htmlFor="support-title" className="block text-sm font-medium text-[var(--foreground)]">
+                      Short title
                     </label>
                     <input
+                      id="support-title"
+                      name="title"
                       type="text"
-                      name="name"
                       required
-                      value={formData.name}
+                      maxLength={90}
+                      value={form.title}
                       onChange={handleChange}
-                      placeholder="John Doe"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--input)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-200 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                      placeholder="Appointment page stays on loading"
+                      className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                     />
                   </div>
+
                   <div>
-                    <label className="block text-sm font-medium text-[var(--foreground)]">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--input)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-200 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--foreground)]">
-                      Subject
-                    </label>
-                    <input
-                      type="text"
-                      name="subject"
-                      required
-                      value={formData.subject}
-                      onChange={handleChange}
-                      placeholder="How can we help?"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--input)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-200 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--foreground)]">
-                      Message
+                    <label htmlFor="support-details" className="block text-sm font-medium text-[var(--foreground)]">
+                      What happened?
                     </label>
                     <textarea
-                      name="message"
+                      id="support-details"
+                      name="details"
                       required
-                      rows={4}
-                      value={formData.message}
+                      rows={3}
+                      value={form.details}
                       onChange={handleChange}
-                      placeholder="Describe your issue or question..."
-                      className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--input)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-200 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                      placeholder="What did you do, and what did you see?"
+                      className="mt-1.5 w-full resize-y rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                     />
                   </div>
+
+                  <div>
+                    <label htmlFor="support-expected" className="block text-sm font-medium text-[var(--foreground)]">
+                      What did you expect?
+                    </label>
+                    <textarea
+                      id="support-expected"
+                      name="expected"
+                      rows={2}
+                      value={form.expected}
+                      onChange={handleChange}
+                      placeholder="The expected behaviour, if you know it"
+                      className="mt-1.5 w-full resize-y rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="support-environment" className="block text-sm font-medium text-[var(--foreground)]">
+                      Browser or environment
+                    </label>
+                    <input
+                      id="support-environment"
+                      name="environment"
+                      type="text"
+                      value={form.environment}
+                      onChange={handleChange}
+                      placeholder="Chrome on Windows, local dev, etc."
+                      className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+                    />
+                  </div>
+
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--primary-foreground)] shadow-[0_4px_16px_rgba(79,70,229,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(79,70,229,0.25)] active:translate-y-0"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
                   >
                     <Send size={15} />
-                    Send Message
+                    Continue to GitHub
                   </button>
-                  <p className="mt-3 text-xs text-[var(--muted-foreground)]">
-                    This form is a demo placeholder. Backend integration is
-                    coming soon.
+                  <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                    GitHub issues are public. For anything sensitive, ask for a
+                    private channel in a minimal issue first.
                   </p>
                 </form>
               )}
@@ -320,153 +375,49 @@ const SupportPage = () => {
 
             {/* FAQ */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeInUp}
             >
               <h2 className="flex items-center gap-2 text-xl font-bold text-[var(--foreground)]">
-                <HelpCircle size={20} className="text-[var(--primary)]" />
-                Frequently Asked Questions
+                <HelpCircle size={19} className="text-[var(--primary)]" />
+                Common questions
               </h2>
               <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                Quick answers to common questions.
+                Honest answers, including the limits of the demo.
               </p>
 
-              <div className="mt-8 space-y-3">
-                {faqs.map((faq) => (
-                  <div
-                    key={faq.question}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--card)] transition-all duration-200"
-                  >
-                    <button
-                      onClick={() =>
-                        setOpenFaq(openFaq === faq.question ? null : faq.question)
-                      }
-                      className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-[var(--foreground)] transition-colors duration-200 hover:text-[var(--primary)]"
-                    >
-                      <span>{faq.question}</span>
-                      <ChevronDown
-                        size={16}
-                        className={`shrink-0 text-[var(--muted-foreground)] transition-transform duration-300 ${
-                          openFaq === faq.question ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ${
-                        openFaq === faq.question
-                          ? "max-h-48 opacity-100"
-                          : "max-h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="border-t border-[var(--border)] px-5 py-4">
-                        <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+              <div className="mt-6 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">
+                {faqs.map((faq) => {
+                  const isOpen = openFaq === faq.question;
+                  return (
+                    <div key={faq.question} className="py-1">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : faq.question)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
+                      >
+                        {faq.question}
+                        <ChevronDown
+                          size={15}
+                          className={`shrink-0 text-[var(--muted-foreground)] transition-transform duration-200 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="pb-4 pr-6 text-sm leading-relaxed text-[var(--muted-foreground)]">
                           {faq.answer}
                         </p>
-                      </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Help Resources */}
-      <section className="border-t border-[var(--border)]/60 py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp}
-            className="text-center"
-          >
-            <h2 className="text-2xl font-bold text-[var(--foreground)]">
-              Additional Resources
-            </h2>
-            <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-              Explore our documentation and guides for detailed information.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-light)] transition-transform duration-300 group-hover:scale-110">
-                <BookOpen size={18} className="text-[var(--primary)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Documentation
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Comprehensive guides for getting started, features, and best
-                practices.
-              </p>
-              <Link
-                to="/documentation"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] transition-colors hover:text-[var(--primary-hover)]"
-              >
-                View Documentation
-                <ExternalLink size={12} />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--success-light)] transition-transform duration-300 group-hover:scale-110">
-                <FileText size={18} className="text-[var(--success)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Privacy Policy
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Learn how we handle and protect your personal health
-                information.
-              </p>
-              <Link
-                to="/privacy-policy"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--success)] transition-colors hover:text-[var(--success-light)]"
-              >
-                View Policy
-                <ExternalLink size={12} />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--warning-light)] transition-transform duration-300 group-hover:scale-110">
-                <HelpCircle size={18} className="text-[var(--warning)]" />
-              </div>
-              <h3 className="mt-4 text-sm font-semibold text-[var(--foreground)]">
-                Terms of Service
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Read the terms governing your use of the MediSync AI platform.
-              </p>
-              <Link
-                to="/terms"
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--warning)] transition-colors hover:text-[var(--warning-light)]"
-              >
-                View Terms
-                <ExternalLink size={12} />
-              </Link>
-            </motion.div>
-          </motion.div>
         </div>
       </section>
     </main>

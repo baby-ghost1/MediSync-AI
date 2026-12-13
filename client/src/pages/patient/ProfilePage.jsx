@@ -87,14 +87,14 @@ const ProfilePage = () => {
     <div className="space-y-8">
       <PageHeader title="Profile" description="Manage your personal information" />
 
-      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--primary),var(--accent))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Account overview</p>
             <h2 className="mt-2 text-xl font-semibold">Keep your profile current and secure</h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Update personal details, change your password and manage your medical profile with confidence.</p>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">{user?.role || "Patient"}</p>
           </div>
         </div>
@@ -133,7 +133,7 @@ const ProfilePage = () => {
         </div>
 
         <div className="space-y-8">
-          <Card className="overflow-hidden border-[var(--border)]/70 bg-[linear-gradient(135deg,var(--surface),var(--surface-off))]">
+          <Card className="overflow-hidden border-[var(--border)]/70 bg-[var(--card)]">
             <div className="text-center">
               <div className="relative mx-auto inline-block">
                 <Avatar src={user?.avatar?.url || user?.avatar} name={`${user?.firstName || ""} ${user?.lastName || ""}`} size="xl" />

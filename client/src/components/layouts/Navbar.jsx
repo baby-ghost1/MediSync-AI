@@ -1,133 +1,103 @@
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 
 import {
-  Menu,
-  Search,
-  X,
-  Command,
-  MessageSquareMore,
   ChevronDown,
-  Home,
-  Users,
-  CalendarDays,
-  FileHeart,
-  BrainCircuit,
+  Menu,
+  Settings,
   Stethoscope,
   User,
-  Settings,
+  X,
 } from "lucide-react";
 
 import Avatar from "@/components/ui/Avatar";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
 import Dropdown from "@/components/ui/Dropdown";
+import GitHubIcon from "@/components/common/GitHubIcon";
 
 import { useAuth } from "@/hooks/useAuth";
-import SocketStatus from "@/components/common/SocketStatus";
 import NotificationDropdown from "@/components/common/NotificationDropdown";
 import useAppStore from "@/store/appStore";
 import authService from "@/services/auth.service";
 import ROUTES from "@/routes/routeConstants";
+import { SITE } from "@/config/site";
+
+const publicLinks = [
+  { label: "Product", href: "/#product" },
+  { label: "AI safety", href: "/#ai-safety" },
+  { label: "Engineering", href: "/#engineering" },
+  { label: "Documentation", to: "/documentation" },
+  { label: "Support", to: "/support" },
+];
 
 const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
-
   const { user, logout, isAuthenticated } = useAuth();
 
-  const [search, setSearch] = useState("");
-
-  const [showSearch, setShowSearch] = useState(false);
-
   const [scrolled, setScrolled] = useState(false);
+  const [publicMenuOpen, setPublicMenuOpen] = useState(false);
 
-  const { mobileMenuOpen, setMobileMenuOpen } =
-    useAppStore();
+  const { setMobileMenuOpen } = useAppStore();
 
   useEffect(() => {
-    const handleScroll = () =>
-      setScrolled(window.scrollY > 8);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (
-        (e.ctrlKey || e.metaKey) &&
-        e.key.toLowerCase() === "k"
-      ) {
-        e.preventDefault();
-        setShowSearch(true);
-      }
+    setPublicMenuOpen(false);
+    setMobileMenuOpen(false);
+  }, [location.pathname, setMobileMenuOpen]);
 
-      if (e.key === "Escape") {
-        setShowSearch(false);
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setPublicMenuOpen(false);
         setMobileMenuOpen(false);
       }
     };
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
-
-    return () =>
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [setMobileMenuOpen]);
 
-  // Navigation items for mobile drawer (role-aware)
-  const navigation = useMemo(() => {
-    const role = user?.role || "patient";
-    const prefix = role === "doctor" ? "/doctor" : role === "admin" ? "/admin" : "/patient";
+  useEffect(() => {
+    if (!publicMenuOpen) return undefined;
 
-    const items = [
-      {
-        title: "Dashboard",
-        path: `${prefix}/dashboard`,
-        icon: Home,
-      },
-    ];
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    if (role === "admin") {
-      items.push(
-        { title: "Users", path: "/admin/users", icon: Users },
-        { title: "Doctors", path: "/admin/doctors", icon: Stethoscope },
-        { title: "Patients", path: "/admin/patients", icon: Users },
-        { title: "Appointments", path: "/admin/appointments", icon: CalendarDays },
-        { title: "Reports", path: "/admin/reports", icon: FileHeart },
-        { title: "Analytics", path: "/admin/analytics", icon: BrainCircuit }
-      );
-    } else {
-      items.push(
-        { title: "Appointments", path: `${prefix}/appointments`, icon: CalendarDays },
-        { title: role === "doctor" ? "Patients" : "Doctors", path: role === "doctor" ? `${prefix}/patients` : `${prefix}/doctors`, icon: Users },
-        { title: role === "doctor" ? "Reports" : "Medical Records", path: `${prefix}/reports`, icon: FileHeart },
-        { title: role === "doctor" ? "AI Analysis" : "AI Assistant", path: role === "doctor" ? `${prefix}/ai-analysis` : `${prefix}/ai-assistant`, icon: BrainCircuit }
-      );
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [publicMenuOpen]);
+
+  const handleLogout = async () => {
+    try {
+      await authService.logout();
+    } catch {
+      // Proceed with client-side logout even if the API call fails.
     }
+    logout(true);
+  };
 
-    return items;
-  }, [user?.role]);
+  const userFullName =
+    user?.firstName && user?.lastName
+      ? `${user.firstName} ${user.lastName}`
+      : user?.name || "Guest";
 
-  // Get profile and settings routes based on user role
+  const userRole = user?.role
+    ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+    : "Patient";
+
   const getProfileRoute = () => {
     if (!user?.role) return ROUTES.LOGIN;
     const roleKey = user.role.toUpperCase();
-    const profileRoute = ROUTES[roleKey]?.PROFILE;
-    // If profile doesn't exist (e.g., for admin), use settings instead
-    return profileRoute || ROUTES[roleKey]?.SETTINGS || ROUTES.LOGIN;
+    return ROUTES[roleKey]?.PROFILE || ROUTES[roleKey]?.SETTINGS || ROUTES.LOGIN;
   };
 
   const getSettingsRoute = () => {
@@ -135,22 +105,6 @@ const Navbar = () => {
     const roleKey = user.role.toUpperCase();
     return ROUTES[roleKey]?.SETTINGS || ROUTES.LOGIN;
   };
-
-  const handleLogout = async () => {
-    try {
-      await authService.logout();
-    } catch {
-      // proceed with client-side logout even if API fails
-    }
-    logout(true);
-  };
-
-  // Compute user full name from firstName and lastName
-  const userFullName = user?.firstName && user?.lastName 
-    ? `${user.firstName} ${user.lastName}` 
-    : user?.name || "Guest";
-
-  const userRole = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : "Patient";
 
   const profileItems = [
     {
@@ -169,170 +123,150 @@ const Navbar = () => {
         setMobileMenuOpen(false);
       },
     },
-    {
-      divider: true,
-    },
+    { divider: true },
     {
       label: "Logout",
       onClick: handleLogout,
     },
   ];
 
+  const breadcrumb = location.pathname
+    .split("/")
+    .filter(Boolean)
+    .map((segment) =>
+      segment
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (letter) => letter.toUpperCase())
+    );
+
+  const logo = (
+    <Link
+      to={isAuthenticated ? "/dashboard" : "/"}
+      aria-label="MediSync AI home"
+      className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+    >
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">
+        <Stethoscope size={17} />
+      </span>
+      <span className="flex flex-col">
+        <span className="text-sm font-semibold tracking-tight text-[var(--foreground)]">
+          MediSync AI
+        </span>
+        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+          Healthcare workspace
+        </span>
+      </span>
+    </Link>
+  );
+
   return (
     <>
-      <motion.header
-        initial={{ y: -70 }}
-        animate={{ y: 0 }}
-        transition={{
-          duration: 0.28,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className={`fixed inset-x-0 top-1 z-50 border-b transition-all duration-300 ${
+      <header
+        className={`sticky top-0 z-50 w-full border-b bg-[var(--navbar)] transition-shadow duration-150 ${
           scrolled
-            ? "border-[var(--border)] bg-[var(--navbar)]/90 backdrop-blur-2xl shadow-[0_8px_30px_rgba(15,23,42,.06)]"
-            : "border-transparent bg-[var(--navbar)]/75 backdrop-blur-xl"
+            ? "border-[var(--border)] shadow-[var(--shadow-sm)]"
+            : "border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 items-center justify-between px-4 lg:px-6">
-          {/* Left */}
-
-          <div className="flex items-center gap-3">
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-9 w-9"
-              onClick={() =>
-                setMobileMenuOpen(true)
-              }
-            >
-              <Menu size={25} />
-            </Button>
-
-           
-
-            <Link
-              to="/"
-              className="flex items-center gap-3"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_10px_24px_rgba(37,99,235,.18)]">
-                <Stethoscope size={17} />
-              </div>
-
-              <div className="hidden md:block">
-                <h2 className="text-sm font-semibold tracking-tight text-[var(--foreground)]">
-                  MediSync AI
-                </h2>
-
-                <p className="text-[11px] text-[var(--muted-foreground)]">
-                  Healthcare Platform
-                </p>
-              </div>
-            </Link>
-          </div>
-
-
-           {/* 
-           <Button
-              size="icon"
-              variant="ghost"
-              className="h-9 w-9"
-              onClick={() => navigate(`/`)}
-            >
-              <Home size={20} />
-            </Button>
-            */}
-
-            
-             {/* Search */}
-          <div className="hidden w-full max-w-2xl px-8 lg:block">
-            <div className="relative">
-              <Input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search doctors, patients, appointments, reports..."
-                leftIcon={<Search size={16} />}
-                className="bg-[var(--card)]"
-              />
-
-              <div
-                className="
-                  pointer-events-none
-                  absolute right-3 top-1/2
-                  flex -translate-y-1/2 items-center gap-1
-                  rounded-lg
-                  border border-[var(--border)]
-                  bg-[var(--secondary)]
-                  px-2 py-1
-                  text-[10px]
-                  font-medium
-                  text-[var(--muted-foreground)]
-                "
-              >
-                <Command size={11} />
-                K
-              </div>
-            </div>
-          </div>
-
-          {/* Right */}
-
-          <div className="flex items-center gap-1">
-
+        <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 lg:hidden"
-                  onClick={() => setShowSearch(true)}
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(true)}
+                  aria-label="Open workspace navigation"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] lg:hidden"
                 >
-                  <Search size={18} />
-                </Button>
+                  <Menu size={18} />
+                </button>
 
-                <SocketStatus />
+                <div className="lg:hidden">{logo}</div>
 
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9"
+                <nav
+                  aria-label="Breadcrumb"
+                  className="hidden min-w-0 items-center gap-2 text-xs text-[var(--muted-foreground)] lg:flex"
                 >
-                  <MessageSquareMore size={18} />
-                </Button>
+                  {breadcrumb.map((item, index) => (
+                    <span key={`${item}-${index}`} className="flex items-center gap-2">
+                      {index > 0 && <span aria-hidden="true">/</span>}
+                      <span
+                        className={
+                          index === breadcrumb.length - 1
+                            ? "font-semibold text-[var(--foreground)]"
+                            : ""
+                        }
+                      >
+                        {item}
+                      </span>
+                    </span>
+                  ))}
+                </nav>
+              </>
+            ) : (
+              <>
+                {logo}
 
+                <nav
+                  aria-label="Main navigation"
+                  className="ml-8 hidden items-center gap-1 lg:flex"
+                >
+                  {publicLinks.map((link) =>
+                    link.href ? (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <NavLink
+                        key={link.label}
+                        to={link.to}
+                        className={({ isActive }) =>
+                          `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                            isActive
+                              ? "bg-[var(--primary-light)] text-[var(--primary)]"
+                              : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                          }`
+                        }
+                      >
+                        {link.label}
+                      </NavLink>
+                    )
+                  )}
+                </nav>
+              </>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            {isAuthenticated ? (
+              <>
                 <NotificationDropdown />
 
                 <Dropdown
                   trigger={
                     <button
-                      className="
-                        ml-2
-                        flex items-center gap-2
-                        rounded-2xl
-                        border border-transparent
-                        px-2 py-1.5
-                        transition-all duration-200
-                        hover:border-[var(--border)]
-                        hover:bg-[var(--secondary)]
-                      "
+                      type="button"
+                      className="ml-1 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                     >
                       <Avatar
                         src={user?.avatar?.url}
                         name={userFullName}
                         size="xs"
                       />
-
-                      <div className="hidden text-left lg:block">
-                        <p className="text-xs font-semibold text-[var(--foreground)]">
+                      <span className="hidden text-left lg:block">
+                        <span className="block text-xs font-semibold text-[var(--foreground)]">
                           {userFullName}
-                        </p>
-
-                        <p className="text-[10px] capitalize text-[var(--muted-foreground)]">
+                        </span>
+                        <span className="block text-[10px] capitalize text-[var(--muted-foreground)]">
                           {userRole}
-                        </p>
-                      </div>
-
+                        </span>
+                      </span>
                       <ChevronDown
-                        size={15}
+                        size={14}
                         className="hidden text-[var(--muted-foreground)] lg:block"
                       />
                     </button>
@@ -342,186 +276,117 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">Login</Button>
+                <a
+                  href={SITE.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="MediSync AI on GitHub"
+                  className="hidden h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] sm:flex"
+                >
+                  <GitHubIcon size={17} />
+                </a>
+
+                <Link to="/login" className="hidden sm:block">
+                  <Button variant="ghost" size="sm">
+                    Sign in
+                  </Button>
                 </Link>
-                <Link to="/register">
-                  <Button variant="gradient" size="sm">Sign Up</Button>
+                <Link to="/register" className="hidden sm:block">
+                  <Button variant="primary" size="sm">
+                    Get started
+                  </Button>
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setPublicMenuOpen(true)}
+                  aria-label="Open menu"
+                  aria-expanded={publicMenuOpen}
+                  aria-controls="public-mobile-menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] lg:hidden"
+                >
+                  <Menu size={18} />
+                </button>
               </>
             )}
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile Search */}
-
-      <AnimatePresence>
-        {showSearch && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="
-              fixed inset-0 z-[70]
-              bg-[var(--foreground)]/40
-              backdrop-blur-sm
-              p-4
-              lg:hidden
-            "
+      {/* Public mobile menu */}
+      {!isAuthenticated && publicMenuOpen && (
+        <div className="lg:hidden">
+          <div
+            className="fixed inset-0 z-[60] bg-slate-950/40"
+            onClick={() => setPublicMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <aside
+            id="public-mobile-menu"
+            className="fixed inset-y-0 right-0 z-[61] flex w-[min(320px,88vw)] flex-col border-l border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-xl)]"
           >
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{
-                duration: 0.25,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="
-                rounded-3xl
-                border border-[var(--border)]
-                bg-[var(--card)]
-                p-5
-                shadow-[0_20px_60px_rgba(15,23,42,.12)]
-              "
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-base font-semibold text-[var(--foreground)]">
-                  Search
-                </h3>
+            <div className="flex h-16 items-center justify-between border-b border-[var(--border)] px-5">
+              <span className="text-sm font-semibold text-[var(--foreground)]">Menu</span>
+              <button
+                type="button"
+                onClick={() => setPublicMenuOpen(false)}
+                aria-label="Close menu"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+              >
+                <X size={18} />
+              </button>
+            </div>
 
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  className="h-8 w-8"
-                  onClick={() => setShowSearch(false)}
-                >
-                  <X size={18} />
+            <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+              {publicLinks.map((link) =>
+                link.href ? (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setPublicMenuOpen(false)}
+                    className="block rounded-xl px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setPublicMenuOpen(false)}
+                    className="block rounded-xl px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                  >
+                    {link.label}
+                  </NavLink>
+                )
+              )}
+
+              <a
+                href={SITE.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+              >
+                <GitHubIcon size={16} />
+                Source on GitHub
+              </a>
+            </nav>
+
+            <div className="space-y-2 border-t border-[var(--border)] p-4">
+              <Link to="/login" onClick={() => setPublicMenuOpen(false)} className="block">
+                <Button variant="secondary" size="md" fullWidth>
+                  Sign in
                 </Button>
-              </div>
-
-              <Input
-                autoFocus
-                value={search}
-                onChange={(e) =>
-                  setSearch(e.target.value)
-                }
-                leftIcon={<Search size={16} />}
-                placeholder="Search..."
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-            {/* Mobile Drawer */}
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[60] bg-[var(--foreground)]/40 backdrop-blur-sm"
-            />
-
-            <motion.aside
-              initial={{ x: -320 }}
-              animate={{ x: 0 }}
-              exit={{ x: -320 }}
-              transition={{
-                type: "spring",
-                stiffness: 320,
-                damping: 30,
-              }}
-              className="
-                fixed left-0 top-0 z-[61]
-                flex h-screen w-[290px] flex-col
-                border-r border-[var(--border)]
-                bg-[var(--card)]
-                shadow-[0_20px_60px_rgba(15,23,42,.14)]
-              "
-            >
-              <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_10px_24px_rgba(37,99,235,.18)]">
-                    <Stethoscope size={17} />
-                  </div>
-
-                  <div>
-                    <h2 className="text-sm font-semibold text-[var(--foreground)]">
-                      MediSync AI
-                    </h2>
-
-                    <p className="text-[11px] text-[var(--muted-foreground)]">
-                      Healthcare Platform
-                    </p>
-                  </div>
-                </div>
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <X size={18} />
+              </Link>
+              <Link to="/register" onClick={() => setPublicMenuOpen(false)} className="block">
+                <Button variant="primary" size="md" fullWidth>
+                  Create an account
                 </Button>
-              </div>
+              </Link>
+            </div>
+          </aside>
+        </div>
+      )}
 
-              <nav className="flex-1 space-y-1 overflow-y-auto p-4">
-                {navigation.map((item) => {
-                  const Icon = item.icon;
-
-                  const active =
-                    location.pathname === item.path;
-
-                  return (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={() =>
-                        setMobileMenuOpen(false)
-                      }
-                      className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
-                        active
-                          ? "bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/10"
-                          : "text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
-                      }`}
-                    >
-                      <Icon size={18} />
-                      {item.title}
-                    </NavLink>
-                  );
-                })}
-              </nav>
-
-              <div className="border-t border-[var(--border)] p-4">
-                <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-                  <Avatar
-                    src={user?.avatar?.url || user?.avatar}
-                    name={userFullName}
-                    size="sm"
-                  />
-
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[var(--foreground)]">
-                      {userFullName}
-                    </p>
-
-                    <p className="text-xs capitalize text-[var(--muted-foreground)]">
-                      {userRole}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
     </>
   );
 };

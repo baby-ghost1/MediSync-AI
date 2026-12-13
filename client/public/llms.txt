@@ -1,0 +1,21 @@
+# MediSync AI
+
+> MediSync AI lets patients book appointments, store medical records and prescriptions, and ask an AI assistant health questions. Doctors manage patients, appointments and prescriptions. Admins manage the platform.
+
+## Main pages
+
+- [Home](/): Overview of MediSync AI for patients, doctors and admins.
+- [Login](/login): Sign in to your account.
+- [Register](/register): Create a patient or doctor account.
+- [Privacy Policy](/privacy-policy): How personal and health data is handled.
+- [Terms](/terms): Terms of use.
+- [Support](/support): Help and contact information.
+- [Documentation](/documentation): Product documentation.
+
+## Key features
+
+- Appointment booking with doctor availability
+- Medical records and lab report uploads with AI summaries
+- Digital prescriptions
+- AI assistant for symptom, medicine and health-score information (educational only, not medical advice)
+- Real-time notifications

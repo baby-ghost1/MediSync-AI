@@ -72,14 +72,14 @@ const PrescriptionsPage = () => {
         description="View and manage your medication prescriptions"
       />
 
-      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--success),var(--primary))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Medication plan</p>
             <h2 className="mt-2 text-xl font-semibold">Review your active prescriptions with clarity</h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Stay informed about dosage, timing and medication status in one streamlined view.</p>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">{prescriptions.length} prescription{prescriptions.length === 1 ? "" : "s"}</p>
           </div>
         </div>
@@ -125,7 +125,7 @@ const PrescriptionsPage = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className={`rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[linear-gradient(135deg,var(--surface),var(--surface-off))] shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] ${getStatusColor(prescription.status)}`}
+                  className={`rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[var(--card)] shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] ${getStatusColor(prescription.status)}`}
                 >
                   <div className="flex flex-col gap-4 p-6 md:flex-row md:items-start md:justify-between">
                     <div className="flex flex-1 items-start gap-5">

@@ -55,8 +55,6 @@ const ForgotPasswordPage = () => {
 
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-background">
-      <div className="absolute -left-[180px] -top-[120px] h-[450px] w-[450px] rounded-full bg-[var(--primary)]/10 blur-[180px]" />
-      <div className="absolute -right-[180px] -bottom-[150px] h-[450px] w-[450px] rounded-full bg-[var(--accent)]/10 blur-[180px]" />
 
       <div className="hidden flex-1 items-center justify-center px-10 lg:flex">
         <motion.div

@@ -193,15 +193,15 @@ const PrescriptionsPage = () => {
           <div className="grid gap-4 md:grid-cols-3">
             <div>
               <label className="mb-1 block text-sm font-medium text-[var(--text-primary)]">Patient ID</label>
-              <input value={formData.patientId} onChange={(e) => handleFormChange("patientId", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="Patient ID" required />
+              <input value={formData.patientId} onChange={(e) => handleFormChange("patientId", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="Patient ID" required />
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium text-[var(--text-primary)]">Title</label>
-              <input value={formData.title} onChange={(e) => handleFormChange("title", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="e.g. Post-Op Medication" />
+              <input value={formData.title} onChange={(e) => handleFormChange("title", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="e.g. Post-Op Medication" />
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium text-[var(--text-primary)]">Diagnosis</label>
-              <input value={formData.diagnosis} onChange={(e) => handleFormChange("diagnosis", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="Diagnosis" />
+              <input value={formData.diagnosis} onChange={(e) => handleFormChange("diagnosis", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="Diagnosis" />
             </div>
           </div>
 
@@ -215,19 +215,19 @@ const PrescriptionsPage = () => {
                 <div key={i} className="flex flex-wrap items-end gap-3 rounded-[var(--radius-lg)] bg-[var(--surface-off)] p-4">
                   <div className="flex-1 min-w-[120px]">
                     <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Medication</label>
-                    <input value={med.name} onChange={(e) => handleMedicationChange(i, "name", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="Name" />
+                    <input value={med.name} onChange={(e) => handleMedicationChange(i, "name", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="Name" />
                   </div>
                   <div className="w-20">
                     <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Dosage</label>
-                    <input value={med.dosage} onChange={(e) => handleMedicationChange(i, "dosage", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="e.g. 500mg" />
+                    <input value={med.dosage} onChange={(e) => handleMedicationChange(i, "dosage", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="e.g. 500mg" />
                   </div>
                   <div className="flex-1 min-w-[100px]">
                     <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Frequency</label>
-                    <input value={med.frequency} onChange={(e) => handleMedicationChange(i, "frequency", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="e.g. Twice daily" />
+                    <input value={med.frequency} onChange={(e) => handleMedicationChange(i, "frequency", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="e.g. Twice daily" />
                   </div>
                   <div className="w-24">
                     <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Duration</label>
-                    <input value={med.duration} onChange={(e) => handleMedicationChange(i, "duration", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="e.g. 7 days" />
+                    <input value={med.duration} onChange={(e) => handleMedicationChange(i, "duration", e.target.value)} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="e.g. 7 days" />
                   </div>
                   {formData.medications.length > 1 && (
                     <Button type="button" variant="ghost" size="icon" onClick={() => removeMedication(i)} className="transition-all duration-300 hover:bg-[var(--danger)]/10"><ChevronRight size={16} className="rotate-45 text-[var(--danger)]" /></Button>
@@ -239,7 +239,7 @@ const PrescriptionsPage = () => {
 
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--text-primary)]">Notes</label>
-            <textarea value={formData.notes} onChange={(e) => handleFormChange("notes", e.target.value)} rows={2} className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20" placeholder="Additional instructions..." />
+            <textarea value={formData.notes} onChange={(e) => handleFormChange("notes", e.target.value)} rows={2} className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" placeholder="Additional instructions..." />
           </div>
 
           <div className="flex justify-end gap-3">

@@ -65,14 +65,14 @@ const Select = ({
         disabled={disabled}
         onClick={() => !disabled && setOpen(!open)}
         className={cn(
-          "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm transition-all duration-150",
+          "flex w-full items-center justify-between rounded-lg border px-4 py-3 text-sm transition-colors duration-150",
           "bg-[var(--input)] text-[var(--foreground)]",
-          "border-[var(--border)]",
+          "border-[var(--input-border)]",
           "hover:border-[var(--border-hover)]",
-          "focus:border-[var(--primary)] focus:shadow-[0_0_0_3px_var(--ring)] focus:outline-none",
-          "disabled:cursor-not-allowed disabled:opacity-40",
+          "focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15",
+          "disabled:cursor-not-allowed disabled:bg-[var(--secondary)] disabled:text-[var(--muted-foreground)]",
           error &&
-            "border-[var(--danger)] focus:border-[var(--danger)] focus:shadow-[0_0_0_3px_var(--ring)]"
+            "border-[var(--danger)] focus:border-[var(--danger)] focus:ring-[var(--danger)]/15"
         )}
       >
         <span className={cn(!selected && "text-[var(--muted-foreground)]")}>
@@ -94,7 +94,7 @@ const Select = ({
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
             ref={measureWidth}
-            className="absolute z-50 mt-1.5 max-h-60 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-lg shadow-black/[0.04]"
+            className="absolute z-50 mt-1.5 max-h-60 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-lg)]"
             style={{ width: dropdownWidth || "100%" }}
           >
             {searchable && (
@@ -107,7 +107,7 @@ const Select = ({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search..."
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 pl-8 pr-3 text-sm outline-none transition-all duration-150 placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:shadow-[0_0_0_2px_var(--ring)]"
+                  className="w-full rounded-lg border border-[var(--input-border)] bg-[var(--card)] py-2 pl-8 pr-3 text-sm text-[var(--foreground)] outline-none transition-colors duration-150 placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/15"
                   autoFocus
                 />
               </div>
@@ -128,11 +128,11 @@ const Select = ({
                       setSearch("");
                     }}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-all duration-150",
-                      "hover:bg-[var(--surface-hover)]",
+                      "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors duration-150",
+                      "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] focus-visible:bg-[var(--surface-hover)] focus-visible:outline-none",
                       (value === option.value ||
                         value?.value === option.value) &&
-                        "bg-[var(--primary-light)] font-medium text-[var(--primary)]"
+                        "bg-[var(--primary-light)] font-semibold text-[var(--primary)]"
                     )}
                   >
                     <div className="flex items-center gap-2.5">

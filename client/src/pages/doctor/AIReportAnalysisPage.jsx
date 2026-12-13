@@ -288,7 +288,7 @@ const AIReportAnalysisPage = () => {
               streamingMessage={streamingMessage}
               quickActions={quickActions}
               placeholder="Ask about a diagnosis, symptoms, or treatment plan..."
-              accentColor="violet"
+              accentColor="blue"
               emptyTitle="AI Clinical Assistant"
               emptyDescription="Analyze reports, get diagnostic insights, and receive evidence-based treatment recommendations"
             />

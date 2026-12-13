@@ -1,7 +1,6 @@
 
 import { useMemo, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 
 import {
   LayoutDashboard,
@@ -13,11 +12,7 @@ import {
   Bell,
   ClipboardList,
   Settings,
-  ChevronLeft,
-  ChevronRight,
-  LogOut,
   HeartPulse,
-  Hospital,
   Stethoscope,
   Pill,
   Activity,
@@ -27,16 +22,15 @@ import {
   FileSearch,
 } from "lucide-react";
 
-import Avatar from "@/components/ui/Avatar";
-import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { useAuth } from "@/hooks/useAuth";
 import useAppStore from "@/store/appStore";
 import useFocusTrap from "@/hooks/useFocusTrap";
-import authService from "@/services/auth.service";
 
-const Sidebar = ({ collapsed, setCollapsed }) => {
-  const { user, logout } = useAuth();
+const Sidebar = () => {
+  // Sidebar is always fully expanded; there is no collapsed mode.
+  const collapsed = false;
+  const { user } = useAuth();
   const { mobileMenuOpen, setMobileMenuOpen } = useAppStore();
   const focusTrapRef = useFocusTrap(mobileMenuOpen);
   const location = useLocation();
@@ -126,31 +120,21 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   return (
     <>
       {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+        <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 bg-[var(--foreground)]/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
         />
       )}
 
-      <motion.aside
+      <aside
         ref={focusTrapRef}
-        animate={{
-          width: collapsed ? 78 : 280,
-        }}
-        transition={{
-          duration: 0.28,
-          ease: [0.16, 1, 0.3, 1],
-        }}
         className={`
           fixed left-0 top-0 z-50
-          flex h-screen flex-col
+          flex h-screen w-[220px] shrink-0 flex-col
           overflow-hidden
           border-r border-[var(--border)]
           bg-[var(--sidebar)]
-          shadow-[0_8px_40px_rgba(15,23,42,.08)]
+          shadow-[var(--shadow-sm)]
           -translate-x-full
           lg:translate-x-0
           ${mobileMenuOpen ? "translate-x-0" : ""}
@@ -160,101 +144,50 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
         <div className="flex h-16 items-center justify-between border-b border-[var(--border)] px-5">
           <div className="flex items-center gap-3">
-            <motion.div
-              whileHover={{ rotate: 8 }}
+            <div
               className="
                 flex h-10 w-10 items-center justify-center
-                rounded-2xl
+                rounded-xl
+                border border-[var(--primary)]
                 bg-[var(--primary)]
                 text-[var(--primary-foreground)]
-                shadow-[0_8px_24px_rgba(37,99,235,.18)]
               "
             >
               <HeartPulse size={18} />
-            </motion.div>
+            </div>
 
-            <AnimatePresence>
+            
               {!collapsed && (
-                <motion.div
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -8 }}
+                <div
                 >
-                  <h2 className="text-base font-semibold tracking-tight text-[var(--foreground)]">
+                  <h2 className="text-base font-bold tracking-tight text-[var(--foreground)]">
                     MediSync AI
                   </h2>
 
                   <p className="text-xs text-[var(--muted-foreground)]">
-                    Smart Healthcare
+                    Healthcare platform
                   </p>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            
           </div>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setCollapsed(!collapsed)}
-            className="hidden lg:flex h-8 w-8"
-          >
-            {collapsed ? (
-              <ChevronRight size={15} />
-            ) : (
-              <ChevronLeft size={15} />
-            )}
-          </Button>
         </div>
 
-        {/* User Card */}
-
-        <div className="px-4 py-4">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-            <div className="flex items-center gap-3">
-              <Avatar
-                src={user?.avatar?.url}
-                name={user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : user?.name || ""}
-                size="md"
-              />
-
-              <AnimatePresence>
-                {!collapsed && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="min-w-0 flex-1"
-                  >
-                    <p className="truncate font-semibold text-[var(--foreground)]">
-                      {user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : user?.name || "User"}
-                    </p>
-
-                    <p className="capitalize text-xs text-[var(--muted-foreground)]">
-                      {user?.role}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-                {/* Navigation */}
+        {/* Navigation */}
 
         <div className="flex-1 overflow-y-auto px-3 py-2">
           {menu.map((section) => (
             <div key={section.title} className="mb-6">
-              <AnimatePresence>
+              
                 {!collapsed && (
-                  <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                  <p
                     className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]"
                   >
                     {section.title}
-                  </motion.p>
+                  </p>
                 )}
-              </AnimatePresence>
+              
 
               <div className="space-y-1">
                 {section.items.map((item) => {
@@ -277,50 +210,45 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                         to={item.path}
                         className={`
                           group
+                          relative
                           flex items-center gap-3
-                          rounded-2xl
+                          rounded-xl
                           px-3 py-3
-                          transition-all duration-200
+                          transition-colors duration-150
+                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]
 
                           ${
                             active
                               ? `
-                                  border border-[var(--primary-light)]
                                   bg-[var(--primary-light)]
+                                  font-semibold
                                   text-[var(--primary)]
-                                  shadow-[0_6px_20px_rgba(37,99,235,.08)]
                                 `
                               : `
-                                  text-[var(--muted-foreground)]
-                                  hover:bg-[var(--secondary)]
+                                  text-[var(--text-secondary)]
+                                  hover:bg-[var(--surface-hover)]
                                   hover:text-[var(--foreground)]
                                 `
                           }
                         `}
                       >
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-[var(--primary)]"
+                          />
+                        )}
                         <Icon
                           size={19}
                           className="shrink-0"
                         />
 
-                        <AnimatePresence>
+                        
                           {!collapsed && (
-                            <motion.div
-                              initial={{
-                                opacity: 0,
-                                x: -6,
-                              }}
-                              animate={{
-                                opacity: 1,
-                                x: 0,
-                              }}
-                              exit={{
-                                opacity: 0,
-                                x: -6,
-                              }}
+                            <div
                               className="flex flex-1 items-center justify-between"
                             >
-                              <span className="truncate text-sm font-medium">
+                              <span className="truncate text-sm font-semibold">
                                 {item.title}
                               </span>
 
@@ -338,30 +266,18 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                                     {item.badge}
                                   </Badge>
                                 ))}
-                            </motion.div>
+                            </div>
                           )}
-                        </AnimatePresence>
+                        
                       </NavLink>
 
                       {collapsed &&
                         hovered === item.path && (
-                          <motion.div
-                            initial={{
-                              opacity: 0,
-                              x: -6,
-                            }}
-                            animate={{
-                              opacity: 1,
-                              x: 0,
-                            }}
-                            exit={{
-                              opacity: 0,
-                              x: -6,
-                            }}
-                            className="absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 rounded-xl bg-[var(--foreground)] px-3 py-2 text-xs font-medium whitespace-nowrap text-[var(--background)] shadow-xl"
+                          <div
+                            className="absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-lg border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-[var(--shadow-md)]"
                           >
                             {item.title}
-                          </motion.div>
+                          </div>
                         )}
                     </div>
                   );
@@ -370,74 +286,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
             </div>
           ))}
         </div>
-                {/* Bottom Section */}
-
-        <div className="border-t border-[var(--border)] p-4">
-          <div className="space-y-3">
-            <AnimatePresence>
-              {!collapsed && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_8px_20px_rgba(37,99,235,.18)]">
-                      <Hospital size={18} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-[var(--foreground)]">
-                        Premium AI
-                      </p>
-
-                      <p className="text-xs text-[var(--muted-foreground)]">
-                        Healthcare Suite
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <Button
-              variant="ghost"
-              onClick={async () => {
-                try {
-                  await authService.logout();
-                } catch {
-                  // proceed with client-side logout
-                }
-                logout();
-              }}
-              fullWidth={!collapsed}
-              className={`
-                justify-start
-                rounded-2xl
-                text-[var(--muted-foreground)]
-                hover:bg-[var(--danger)]/8
-                hover:text-[var(--danger)]
-                ${collapsed ? "px-0" : ""}
-              `}
-            >
-              <LogOut size={18} />
-
-              <AnimatePresence>
-                {!collapsed && (
-                  <motion.span
-                    initial={{ opacity: 0, x: -6 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -6 }}
-                  >
-                    Logout
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </Button>
-          </div>
-        </div>
-      </motion.aside>
+      </aside>
     </>
   );
 };

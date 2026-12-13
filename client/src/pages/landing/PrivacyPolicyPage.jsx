@@ -1,72 +1,90 @@
-import { motion } from "framer-motion";
-import { ShieldCheck, ChevronRight, Lock, Database, Cookie, FileCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  AlertTriangle,
+  ChevronRight,
+  Cookie,
+  Database,
+  FileCheck,
+  Lock,
+  ShieldCheck,
+  Trash2,
+  Users,
+} from "lucide-react";
+
+import Badge from "@/components/ui/Badge";
+import GitHubIcon from "@/components/common/GitHubIcon";
+import { SITE } from "@/config/site";
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const sections = [
   {
-    icon: Database,
-    title: "Data We Collect",
+    icon: AlertTriangle,
+    title: "This is a demo, not a health service",
     content:
-      "We collect information you provide directly, such as your name, email address, phone number, medical history, health records, and appointment details. We also automatically collect technical data including IP address, browser type, device information, and usage patterns to improve our service.",
+      "MediSync AI is a demonstration and portfolio project. It is not a covered entity, a healthcare provider, or a HIPAA-compliant system, and no business associate agreements are in place with its providers. Do not enter real medical records, prescriptions, or other protected health information. If you are in an emergency, contact local emergency services.",
+  },
+  {
+    icon: Database,
+    title: "Data we collect",
+    content:
+      "We collect the account details you provide (name, email, password hash, role), profile information you choose to add (date of birth, gender, blood group, height, weight, allergies, conditions, emergency contact), appointment and prescription records, files you upload, and the content of prompts sent to the AI tools. The server also records technical data such as IP address, request IDs, timestamps, browser information, and error logs for security and debugging.",
   },
   {
     icon: FileCheck,
-    title: "How We Use Your Data",
+    title: "How data is used",
     content:
-      "Your data is used to provide and improve our healthcare platform, process appointments, generate AI-powered health insights, send important notifications, and comply with legal obligations. We never sell your personal information to third parties.",
+      "Data is used to operate the demo: authenticate accounts, show the correct role workspace, manage appointments and records, generate AI responses you request, send in-app notifications, investigate errors, and protect the service from abuse. We do not sell personal information or use it for advertising.",
   },
   {
     icon: Cookie,
-    title: "Cookies & Tracking",
+    title: "Cookies and local storage",
     content:
-      "We use essential cookies for authentication and security, functional cookies for preferences, and analytics cookies to understand platform usage. You can control cookie preferences through your browser settings. Disabling certain cookies may affect platform functionality.",
+      "A httpOnly refresh-token cookie keeps you signed in; it cannot be read by client JavaScript. A small user-profile snapshot is cached in local storage so the interface can paint quickly, and the access token is held only in memory. The app does not include advertising or third-party analytics trackers. Optional error monitoring (Sentry) may be enabled by the deployment operator.",
+  },
+  {
+    icon: Users,
+    title: "Third-party processors",
+    content:
+      "Depending on configuration, data may be processed by MongoDB (database hosting), Cloudinary (file uploads), Google Gemini (AI prompts), Render or Vercel (hosting), an SMTP provider (transactional email), and Sentry (error monitoring). These providers process data under their own terms. AI prompts leave this application and may be processed outside your country.",
   },
   {
     icon: Lock,
-    title: "Data Security",
+    title: "Security measures",
     content:
-      "We implement industry-standard security measures including AES-256 encryption at rest, TLS 1.3 in transit, regular security audits, and strict access controls. Our infrastructure is hosted on SOC 2 compliant cloud providers with 24/7 monitoring.",
+      "Passwords are hashed with bcrypt. Access tokens are short-lived and kept in memory; refresh tokens are hashed in the database, delivered in httpOnly cookies, rotated, and revoked when reuse is detected. API routes use role checks, sensitive endpoints have rate limits, and security-relevant actions are audited. Traffic is served over HTTPS in production. This project has not undergone a third-party security audit, so these measures are not a guarantee.",
+  },
+  {
+    icon: Trash2,
+    title: "Retention and deletion",
+    content:
+      "Account and profile data remain until you delete your account or the demo operator removes it. Deleting your account revokes sessions and removes the account record; related records and backups may persist for a limited period before being purged. Uploaded files are removed from Cloudinary when their owning records are deleted, where the integration is configured.",
   },
   {
     icon: ShieldCheck,
-    title: "Your Rights",
+    title: "Your choices",
     content:
-      "You have the right to access, correct, or delete your personal data at any time. You can export your data, withdraw consent for processing, and request restriction of data processing. Contact our support team to exercise these rights.",
+      "You can update your profile, change your password, and delete your account from settings. You can ask questions or request deletion help through the public issue tracker. Because this is a demo without a legal entity or data protection officer, requests are handled on a best-effort basis.",
   },
   {
-    icon: Database,
-    title: "Data Retention",
+    icon: Users,
+    title: "Children",
     content:
-      "We retain your personal data only as long as necessary to provide services and comply with legal obligations. Medical records are retained as required by healthcare regulations. You can request early deletion of your data at any time.",
+      "The demo is not directed at children under 18, and we do not knowingly collect their personal information. Do not create accounts for minors.",
   },
   {
-    icon: ChevronRight,
-    title: "Third-Party Services",
+    icon: FileCheck,
+    title: "Changes and contact",
     content:
-      "We may share data with trusted third-party service providers who assist in operating our platform, including cloud hosting, AI processing, analytics, and communication services. All providers are contractually bound to maintain data confidentiality and security.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Contact Us",
-    content:
-      "For privacy-related inquiries, data requests, or concerns, contact our Data Protection Officer at privacy@medisync.ai or write to us at MediSync AI, 123 Healthcare Avenue, San Francisco, CA 94105, United States.",
+      "This policy may change as the project develops; the updated date at the top will change with it. For privacy questions, open a minimal issue in the public repository. Do not include personal or medical information in a public issue.",
   },
 ];
 
@@ -74,39 +92,37 @@ const PrivacyPolicyPage = () => {
   return (
     <main className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute left-[-10%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[var(--primary)]/10 blur-[160px]" />
-          <div className="absolute right-[-10%] bottom-[-10%] h-[400px] w-[400px] rounded-full bg-[var(--accent)]/8 blur-[140px]" />
-        </div>
-        <div className="mx-auto max-w-4xl px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+      <section className="border-b border-[var(--border)] bg-[var(--card)]">
+        <div className="mx-auto max-w-4xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
-            className="text-center"
+            variants={fadeUp}
+            className="max-w-3xl"
           >
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--primary-light)]">
-              <ShieldCheck size={32} className="text-[var(--primary)]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--primary-border)] bg-[var(--primary-light)] text-[var(--primary)]">
+              <ShieldCheck size={21} />
             </div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Privacy <span className="gradient-text">Policy</span>
+            <h1 className="mt-5 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+              Privacy Policy
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-              Your privacy matters. We are committed to protecting your personal
-              health information with the highest standards of security and
-              transparency.
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              What this demo stores, where it goes, and the limits you should
+              know before using it.
             </p>
-            <p className="mt-3 text-xs text-[var(--muted-foreground)]">
-              Last updated: July 1, 2026
-            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <Badge variant="secondary" size="sm">Updated December 13, 2026</Badge>
+              <Link to="/terms" className="font-medium text-[var(--primary)] underline-offset-4 hover:underline">
+                Terms of use
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Breadcrumb */}
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+      <div className="mx-auto max-w-4xl px-4 pt-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
           <Link to="/" className="transition-colors hover:text-[var(--primary)]">
             Home
           </Link>
@@ -116,29 +132,38 @@ const PrivacyPolicyPage = () => {
       </div>
 
       {/* Content */}
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex items-start gap-3 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-light)] p-4">
+            <AlertTriangle size={17} className="mt-0.5 shrink-0 text-[var(--warning)]" />
+            <p className="text-sm leading-relaxed text-[var(--warning)]">
+              <span className="font-semibold">Do not upload real medical data.</span>{" "}
+              This deployment exists to demonstrate the product and is not
+              built or contracted for protected health information.
+            </p>
+          </div>
+
           <motion.div
-            variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="space-y-8"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+            className="space-y-4"
           >
             {sections.map((section) => {
               const Icon = section.icon;
               return (
-                <motion.div
+                <motion.article
                   key={section.title}
-                  variants={fadeInUp}
-                  className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-md)] sm:p-8"
+                  variants={fadeUp}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-light)] transition-transform duration-300 group-hover:scale-110">
-                      <Icon size={18} className="text-[var(--primary)]" />
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--primary-light)] text-[var(--primary)]">
+                      <Icon size={17} />
                     </div>
                     <div>
-                      <h2 className="text-lg font-semibold text-[var(--foreground)]">
+                      <h2 className="text-base font-semibold text-[var(--foreground)]">
                         {section.title}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
@@ -146,36 +171,37 @@ const PrivacyPolicyPage = () => {
                       </p>
                     </div>
                   </div>
-                </motion.div>
+                </motion.article>
               );
             })}
           </motion.div>
 
-          {/* Contact Note */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-12 rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary-light)] p-6 text-center sm:p-8"
-          >
-            <h3 className="text-base font-semibold text-[var(--primary)]">
-              Questions About Your Privacy?
-            </h3>
-            <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-              Reach out to our Data Protection Officer at{" "}
-              <a
-                href="mailto:privacy@medisync.ai"
-                className="font-medium text-[var(--primary)] underline underline-offset-2 transition-colors hover:text-[var(--primary-hover)]"
-              >
-                privacy@medisync.ai
-              </a>
+          {/* Contact */}
+          <div className="mt-8 rounded-xl border border-[var(--primary-border)] bg-[var(--primary-light)] p-6">
+            <h2 className="text-base font-semibold text-[var(--foreground)]">
+              Privacy questions
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Open a minimal issue in the public repository. For anything
+              sensitive, ask for a private channel first and do not post the
+              details publicly.
             </p>
-          </motion.div>
+            <a
+              href={SITE.issuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)]"
+            >
+              <GitHubIcon size={15} />
+              Open GitHub issues
+            </a>
+          </div>
         </div>
       </section>
     </main>
   );
 };
+
+const fadeUp = fadeInUp;
 
 export default PrivacyPolicyPage;

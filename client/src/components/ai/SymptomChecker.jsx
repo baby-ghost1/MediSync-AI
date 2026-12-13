@@ -45,7 +45,7 @@ const SymptomChecker = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden border-0 bg-gradient-to-br from-[var(--card)] to-[var(--secondary)] p-6 shadow-xl shadow-black/10">
+      <Card className="overflow-hidden border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--foreground)]">
           <Stethoscope size={20} className="text-[var(--primary)]" />
           Describe Your Symptoms
@@ -71,7 +71,7 @@ const SymptomChecker = () => {
 
       {analyzing && (
         <div className="flex items-center justify-center py-12">
-          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg backdrop-blur-xl">
+          <div className="flex items-center gap-4 rounded-2xl bg-[var(--card)]/80 px-6 py-4 shadow-lg">
             <Spinner size="lg" />
             <span className="text-sm font-medium text-[var(--muted-foreground)]">Analyzing your symptoms...</span>
           </div>

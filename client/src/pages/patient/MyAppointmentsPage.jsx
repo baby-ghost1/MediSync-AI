@@ -57,7 +57,7 @@ const MyAppointmentsPage = () => {
         }
       />
 
-      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--primary),var(--accent))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+      <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Care coordination</p>
@@ -66,7 +66,7 @@ const MyAppointmentsPage = () => {
               Track your upcoming visits, review status at a glance and keep your healthcare plan moving smoothly.
             </p>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
             <p className="text-sm font-semibold">{appointments.length} active appointment{appointments.length === 1 ? "" : "s"}</p>
           </div>
         </div>
@@ -117,7 +117,7 @@ const MyAppointmentsPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
                 whileHover={{ scale: 1.01 }}
-                className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[linear-gradient(135deg,var(--surface),var(--surface-off))] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] md:flex-row md:items-center md:justify-between"
+                className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-[var(--border)]/80 bg-[var(--card)] p-6 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] md:flex-row md:items-center md:justify-between"
               >
                 <div className="flex items-center gap-5">
                   <Avatar name={apt.doctor?.firstName && apt.doctor?.lastName ? `${apt.doctor.firstName} ${apt.doctor.lastName}` : apt.doctor?.name || "Doctor"} src={apt.doctor?.avatar} size="lg" />

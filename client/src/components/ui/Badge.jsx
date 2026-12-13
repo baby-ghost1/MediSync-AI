@@ -1,35 +1,39 @@
 import { cn } from "@/utils/cn";
 
+/**
+ * Soft tinted badges with explicit border + high-contrast text pairs.
+ * `gradient` / `glass` are legacy aliases.
+ */
 const variants = {
   primary:
-    "border border-[var(--primary-light)] bg-[var(--primary-light)] text-[var(--primary)]",
+    "border border-[var(--primary-border)] bg-[var(--primary-light)] text-[var(--primary)]",
 
   success:
-    "border border-[var(--success-light)] bg-[var(--success-light)] text-[var(--success)]",
+    "border border-[var(--success-border)] bg-[var(--success-light)] text-[var(--success)]",
 
   warning:
-    "border border-[var(--warning-light)] bg-[var(--warning-light)] text-[var(--warning)]",
+    "border border-[var(--warning-border)] bg-[var(--warning-light)] text-[var(--warning)]",
 
   danger:
-    "border border-[var(--danger-light)] bg-[var(--danger-light)] text-[var(--danger)]",
+    "border border-[var(--danger-border)] bg-[var(--danger-light)] text-[var(--danger)]",
 
   info:
-    "border border-[var(--info-light)] bg-[var(--info-light)] text-[var(--info)]",
+    "border border-[var(--info-border)] bg-[var(--info-light)] text-[var(--info)]",
 
   secondary:
-    "border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]",
+    "border border-[var(--border)] bg-[var(--secondary)] text-[var(--text-secondary)]",
 
   outline:
-    "border border-[var(--border)] bg-transparent text-[var(--muted-foreground)]",
+    "border border-[var(--border-strong)] bg-[var(--card)] text-[var(--text-secondary)]",
 
   accent:
-    "border border-[var(--accent-light)] bg-[var(--accent-light)] text-[var(--accent)]",
+    "border border-[var(--accent-border)] bg-[var(--accent-light)] text-[var(--accent)]",
 
   glass:
-    "border border-[var(--border)] bg-[var(--card)] backdrop-blur-xl text-[var(--foreground)]",
+    "border border-[var(--border-strong)] bg-[var(--card)] text-[var(--foreground)]",
 
   gradient:
-    "border-0 bg-[var(--gradient-primary)] text-[var(--primary-foreground)] shadow-sm",
+    "border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]",
 };
 
 const sizes = {
@@ -45,16 +49,16 @@ const Badge = ({
   size = "sm",
   rounded = true,
   className,
-}) => {  return (
+}) => {
+  return (
     <span
       className={cn(
         "inline-flex items-center justify-center",
         "whitespace-nowrap",
-        "font-medium tracking-[-0.01em]",
-        "transition-all duration-200",
+        "font-semibold tracking-[-0.01em]",
+        "transition-colors duration-150",
         "select-none",
-        "shadow-[0_1px_2px_rgba(15,23,42,.04)]",
-        rounded ? "rounded-full" : "rounded-xl",
+        rounded ? "rounded-full" : "rounded-lg",
         variants[variant],
         sizes[size],
         className

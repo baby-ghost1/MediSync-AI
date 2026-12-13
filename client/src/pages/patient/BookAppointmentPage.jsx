@@ -87,14 +87,14 @@ const BookAppointmentPage = () => {
       {loadingDoctors ? <SectionLoader /> : (
         <div className="grid gap-8 xl:grid-cols-3">
           <div className="space-y-6 xl:col-span-3">
-            <Card paddingSize="lg" className="overflow-hidden border-0 bg-[linear-gradient(135deg,var(--primary),var(--accent))] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
+            <Card paddingSize="lg" className="overflow-hidden border-0 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-lg)]">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--primary-foreground)]/70">Appointment flow</p>
                   <h2 className="mt-2 text-xl font-semibold">Book care in a few guided steps</h2>
                   <p className="mt-2 max-w-2xl text-sm text-[var(--primary-foreground)]/75">Choose a specialist, confirm a time and share the reason for your visit with confidence.</p>
                 </div>
-                <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3 backdrop-blur-xl">
+                <div className="rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 px-4 py-3">
                   <p className="text-sm font-semibold">Step {step} of 2</p>
                 </div>
               </div>
@@ -117,7 +117,7 @@ const BookAppointmentPage = () => {
                           className={`cursor-pointer rounded-[var(--radius-xl)] border-2 p-5 shadow-[var(--shadow-sm)] transition-all duration-300 ${
                             selectedDoctor === doctor._id
                               ? "border-[var(--primary)] bg-[var(--primary-light)]"
-                              : "border-[var(--border)] bg-[linear-gradient(135deg,var(--surface),var(--surface-off))] hover:border-[var(--primary)]/50"
+                              : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50"
                           }`}
                         >
                           <div className="flex items-center gap-4">
@@ -172,7 +172,7 @@ const BookAppointmentPage = () => {
                       <label className="mb-2 block text-sm font-semibold">Time Slot</label>
                       <select
                         {...register("time")}
-                        className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-3 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/20"
+                        className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--card)] p-3 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                       >
                         <option value="">Select time</option>
                         {timeSlots.map((t) => (
@@ -193,7 +193,7 @@ const BookAppointmentPage = () => {
                         {...register("reason")}
                         rows={3}
                         placeholder="Describe your symptoms or reason for consultation..."
-                        className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/20"
+                        className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--card)] p-4 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                       />
                       {errors.reason && <p className="mt-2 text-sm text-[var(--danger)]">{errors.reason.message}</p>}
                     </div>
@@ -203,7 +203,7 @@ const BookAppointmentPage = () => {
                         {...register("notes")}
                         rows={2}
                         placeholder="Any additional information..."
-                        className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-4 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/20"
+                        className="w-full rounded-[var(--radius-md)] border border-[var(--input-border)] bg-[var(--card)] p-4 text-sm text-[var(--foreground)] transition-all duration-300 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
                       />
                     </div>
                   </div>

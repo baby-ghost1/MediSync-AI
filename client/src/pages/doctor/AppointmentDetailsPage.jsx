@@ -203,7 +203,7 @@ const AppointmentDetailsPage = () => {
 
       <Modal open={showNotes} onClose={() => setShowNotes(false)} title="Clinical Notes" size="lg">
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={6}
-          className="w-full rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20"
+          className="w-full rounded-[var(--radius-lg)] border border-[var(--input-border)] bg-[var(--surface)] p-4 text-sm text-[var(--text-primary)] outline-none transition-all duration-300 placeholder:text-[var(--text-muted)] focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
           placeholder="Add clinical notes, observations, or follow-up instructions..." />
         <div className="mt-4 flex justify-end gap-3">
           <Button variant="outline" onClick={() => setShowNotes(false)}>Cancel</Button>

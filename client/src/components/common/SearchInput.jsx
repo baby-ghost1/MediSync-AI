@@ -71,8 +71,8 @@ const SearchInput = ({
         onChange={handleChange}
         placeholder={placeholder}
         className={cn(
-          "h-11 w-full rounded-2xl",
-          "border border-[var(--border)]",
+          "h-11 w-full rounded-lg",
+          "border border-[var(--input-border)]",
           "bg-[var(--card)]",
           "pl-11 pr-11",
           "text-sm font-medium",
@@ -83,8 +83,8 @@ const SearchInput = ({
           "transition-all duration-200",
           "hover:border-[var(--border-hover)]",
           "focus:border-[var(--primary)]",
-          "focus:ring-4",
-          "focus:ring-[var(--primary)]/12",
+          "focus:ring-2",
+          "focus:ring-[var(--primary)]/15",
           "focus:outline-none"
         )}
       />

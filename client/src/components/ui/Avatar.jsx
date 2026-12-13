@@ -27,11 +27,9 @@ const Avatar = ({
     <div
       className={cn(
         "relative shrink-0 overflow-hidden rounded-full",
-        "border border-[var(--border)]",
-        "bg-gradient-to-br from-[var(--primary)] to-[var(--accent)]",
-        "shadow-[0_4px_14px_rgba(15,23,42,.08)]",
-        "transition-all duration-300",
-        "ring-1 ring-[var(--border)]/40",
+        "border border-[var(--border-strong)]",
+        "bg-[var(--primary)]",
+        "transition-colors duration-150",
         sizes[size],
         className
       )}

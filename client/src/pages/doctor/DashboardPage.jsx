@@ -185,7 +185,7 @@ const DashboardPage = () => {
                 <motion.div
                   animate={{ rotate: [0, 4, -4, 0] }}
                   transition={{ repeat: Infinity, duration: 5 }}
-                  className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15 backdrop-blur-xl"
+                  className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-[var(--primary-foreground)]/15"
                 >
                   <BrainCircuit size={56} />
                 </motion.div>
@@ -298,7 +298,7 @@ const DashboardPage = () => {
                   {stats.satisfactionRate ?? stats.successRate ?? "98%"}
                 </h2>
                 <p className="mt-1 text-sm text-[var(--primary-foreground)]/80">Patient Satisfaction</p>
-                <div className="mt-5 rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 p-4 backdrop-blur-xl">
+                <div className="mt-5 rounded-[var(--radius-lg)] bg-[var(--primary-foreground)]/15 p-4">
                   <p className="text-xs leading-relaxed text-[var(--primary-foreground)]/90">
                     {stats.satisfactionMessage || "Your patient satisfaction score has improved by 6% compared to last month."}
                   </p>
