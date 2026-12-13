@@ -68,6 +68,9 @@ const reportSchema = new mongoose.Schema(
   }
 );
 
+reportSchema.index({ patient: 1, createdAt: -1 });
+reportSchema.index({ doctor: 1, createdAt: -1 });
+
 export default mongoose.model(
   "Report",
   reportSchema

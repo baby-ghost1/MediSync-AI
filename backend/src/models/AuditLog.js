@@ -5,7 +5,7 @@ const auditLogSchema = new mongoose.Schema(
     actor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
     },
 
     action: {
@@ -20,6 +20,13 @@ const auditLogSchema = new mongoose.Schema(
         "LOGIN_FAIL", "LOGIN_SUCCESS", "LOGOUT",
         "PASSWORD_CHANGE", "PASSWORD_RESET",
         "ROLE_CHANGE",
+        "AUTH_LOGIN", "AUTH_LOGIN_FAILED",
+        "AUTH_REGISTER", "AUTH_REGISTER_FAILED",
+        "AUTH_LOGOUT", "AUTH_LOGOUT_FAILED",
+        "AUTH_FORGOT_PASSWORD", "AUTH_FORGOT_PASSWORD_FAILED",
+        "AUTH_RESET_PASSWORD", "AUTH_RESET_PASSWORD_FAILED",
+        "AUTH_CHANGE_PASSWORD", "AUTH_CHANGE_PASSWORD_FAILED",
+        "ACCOUNT_DELETE", "ACCOUNT_DELETE_FAILED",
       ],
     },
 

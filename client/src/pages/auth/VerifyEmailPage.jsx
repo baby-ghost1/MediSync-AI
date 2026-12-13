@@ -10,7 +10,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import authService from "@/services/auth.service";
 import ROUTES from "@/routes/routeConstants";
 
@@ -122,10 +121,6 @@ const VerifyEmailPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-10 shadow-[var(--shadow-xl)]"
         >
-          <div className="absolute right-6 top-6">
-            <ThemeToggle />
-          </div>
-
           <motion.div
             variants={containerVariants}
             initial="hidden"

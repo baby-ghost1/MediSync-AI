@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import jwt from "jsonwebtoken";
 
 export const generateAccessToken = (
@@ -22,6 +23,9 @@ export const generateRefreshToken = (
   return jwt.sign(
     {
       id: user._id,
+      // Unique id ensures every refresh token is distinct, so
+      // rotation always produces a new token hash.
+      jti: crypto.randomUUID(),
     },
     process.env
       .REFRESH_TOKEN_SECRET,

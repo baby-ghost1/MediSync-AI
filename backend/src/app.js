@@ -16,11 +16,21 @@ import {
   auth,
   notFound,
   errorHandler,
+  requestId,
+  auditLogger,
 } from "./middleware/index.js";
+
+import { ERROR_CODES } from "./utils/errorCodes.js";
 
 import logger, { stream } from "./services/logger.service.js";
 
 const app = express();
+
+/* ==========================================
+   Request Id (first, so everything can use it)
+========================================= */
+
+app.use(requestId);
 
 /* ==========================================
    Security Middleware
@@ -52,7 +62,8 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        // Swagger UI requires inline scripts; everything else stays locked down.
+        scriptSrc: ["'self'", "'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "blob:", "res.cloudinary.com", "https://via.placeholder.com"],
@@ -69,21 +80,38 @@ app.use(
 app.use(compression());
 app.use(cookieParser());
 
-// Rate limiting
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: { success: false, message: "Too many requests, try again later." },
-});
-app.use("/api", limiter);
+// Rate limiting (disabled in tests to keep integration tests deterministic)
+if (process.env.NODE_ENV !== "test") {
+  const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: { success: false, code: ERROR_CODES.RATE_LIMITED, message: "Too many requests, try again later." },
+  });
+  app.use("/api", limiter);
 
-// Auth rate limiter (stricter)
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  message: { success: false, message: "Too many auth attempts, try again later." },
-});
-app.use("/api/auth", authLimiter);
+  // Auth rate limiter (stricter)
+  const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    message: { success: false, code: ERROR_CODES.RATE_LIMITED, message: "Too many auth attempts, try again later." },
+  });
+  app.use("/api/auth", authLimiter);
+
+  // AI endpoints are expensive: limit per user/IP
+  const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 20,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: { success: false, code: ERROR_CODES.RATE_LIMITED, message: "AI rate limit exceeded, please slow down." },
+  });
+  app.use("/api/ai", aiLimiter);
+}
 
 // Custom sanitization middleware (Express v5 compatible)
 import sanitize from "./middleware/sanitize.js";
@@ -117,12 +145,17 @@ app.use(
   })
 );
 
-// HTTP request logging
+// HTTP request logging (includes request id for correlation)
+morgan.token("request-id", (req) => req.id);
+
 if (process.env.NODE_ENV !== "production") {
-  app.use(morgan("dev", { stream }));
+  app.use(morgan(":method :url :status :response-time ms - :request-id", { stream }));
 } else {
   app.use(morgan("combined", { stream }));
 }
+
+// Audit trail for sensitive actions
+app.use(auditLogger);
 
 /* ==========================================
    Swagger API Documentation
@@ -159,7 +192,24 @@ app.get("/health", (req, res) => {
     success: true,
     uptime: process.uptime(),
     timestamp: new Date(),
+    requestId: req.id,
   });
+});
+
+app.get("/ready", async (req, res) => {
+  try {
+    const mongoose = (await import("mongoose")).default;
+    const dbReady = mongoose.connection.readyState === 1;
+
+    if (!dbReady) {
+      return res.status(503).json({ success: false, status: "not-ready", database: "disconnected" });
+    }
+
+    res.status(200).json({ success: true, status: "ready", database: "connected" });
+  } catch (error) {
+    logger.error("Readiness check failed:", error?.message || error);
+    res.status(503).json({ success: false, status: "not-ready" });
+  }
 });
 
 /* ==========================================
@@ -167,6 +217,9 @@ app.get("/health", (req, res) => {
 ========================================= */
 
 app.use("/api", routes);
+
+// Versioned alias - new clients should target /api/v1
+app.use("/api/v1", routes);
 
 /* ==========================================
    Error Handling

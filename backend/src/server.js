@@ -11,7 +11,7 @@ const { connectDB } = await import("./config/index.js");
 const { default: setupSocket } = await import("./sockets/index.js");
 
 /* ==========================================
-   Sentry (optional — requires SENTRY_DSN)
+   Sentry (optional - requires SENTRY_DSN)
 ========================================= */
 
 if (process.env.SENTRY_DSN) {

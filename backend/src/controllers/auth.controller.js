@@ -47,7 +47,8 @@ class AuthController {
       const data =
         await AuthService.logout(
           req.user._id,
-          res
+          res,
+          req.cookies?.refreshToken || req.body?.refreshToken || null
         );
 
       res.json(data);
@@ -59,7 +60,9 @@ class AuthController {
       async (req, res) => {
         await AuthService.refreshToken(
           req.cookies.refreshToken || req.body.refreshToken,
-          res
+          res,
+          req.ip,
+          req.headers["user-agent"] || ""
         );
       }
     );

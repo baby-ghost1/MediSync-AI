@@ -1,9 +1,10 @@
+# Backend dependencies, logs, uploads and env files
 node_modules
-npm-debug.log
+logs
+uploads
+coverage
 .env
-.git
-.gitignore
-*.md
-.gitkeep
-uploads/*
-!uploads/.gitkeep
+.env.*
+!.env.example
+tests
+jest.config.js

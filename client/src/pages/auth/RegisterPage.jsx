@@ -8,7 +8,6 @@ import {
   Mail,
   Lock,
   Phone,
-  ArrowRight,
   HeartPulse,
   UserRound,
   Shield,
@@ -18,7 +17,6 @@ import {
 
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { registerSchema } from "@/schemas/auth.schema";
 import { useAuth } from "@/hooks/useAuth";
 import ROUTES from "@/routes/routeConstants";
@@ -81,7 +79,7 @@ const RegisterPage = () => {
 
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-[var(--background)]">
-      {/* Left — Branding */}
+      {/* Left - Branding */}
       <div className="hidden flex-1 items-center justify-center px-10 lg:flex">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -123,7 +121,7 @@ const RegisterPage = () => {
         </motion.div>
       </div>
 
-      {/* Right — Form */}
+      {/* Right - Form */}
       <div className="flex flex-1 items-center justify-center p-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -131,10 +129,6 @@ const RegisterPage = () => {
           transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           className="relative w-full max-w-lg"
         >
-          <div className="absolute -top-12 right-0 lg:right-auto lg:-top-14">
-            <ThemeToggle />
-          </div>
-
           <div className="rounded-[28px] border border-[var(--border)] bg-[var(--card)] p-8 shadow-[var(--shadow-xl)] sm:p-10">
             <motion.div
               variants={containerVariants}

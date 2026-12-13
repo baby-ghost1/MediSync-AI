@@ -5,7 +5,6 @@ import { Toaster } from "react-hot-toast";
 
 import App from "./App";
 import { queryClient } from "@/config/queryClient";
-import { ThemeProvider } from "@/theme/ThemeProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { SocketProvider } from "@/providers/SocketProvider";
 import ErrorBoundary from "@/components/common/ErrorBoundary";
@@ -15,37 +14,35 @@ function Root() {
     <ErrorBoundary showDetails>
       <BrowserRouter>
         <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-            <AuthProvider>
-              <SocketProvider>
-                <App />
-                <Toaster
-                  position="top-right"
-                  reverseOrder={false}
-                  toastOptions={{
-                    duration: 3000,
-                    style: {
-                      borderRadius: "12px",
-                      padding: "12px 16px",
-                      fontSize: "14px",
+          <AuthProvider>
+            <SocketProvider>
+              <App />
+              <Toaster
+                position="top-right"
+                reverseOrder={false}
+                toastOptions={{
+                  duration: 3000,
+                  style: {
+                    borderRadius: "12px",
+                    padding: "12px 16px",
+                    fontSize: "14px",
+                  },
+                  success: {
+                    iconTheme: {
+                      primary: "#15803d",
+                      secondary: "#ffffff",
                     },
-                    success: {
-                      iconTheme: {
-                        primary: "#16a34a",
-                        secondary: "#ffffff",
-                      },
+                  },
+                  error: {
+                    iconTheme: {
+                      primary: "#b91c1c",
+                      secondary: "#ffffff",
                     },
-                    error: {
-                      iconTheme: {
-                        primary: "#dc2626",
-                        secondary: "#ffffff",
-                      },
-                    },
-                  }}
-                />
-              </SocketProvider>
-            </AuthProvider>
-          </ThemeProvider>
+                  },
+                }}
+              />
+            </SocketProvider>
+          </AuthProvider>
         </QueryClientProvider>
       </BrowserRouter>
     </ErrorBoundary>

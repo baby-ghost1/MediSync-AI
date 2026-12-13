@@ -53,7 +53,7 @@ const FilterPanel = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-0 top-full z-50 mt-2 w-[360px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl dark:shadow-2xl"
+            className="absolute left-0 top-full z-50 mt-2 w-[360px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl"
           >
             <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <h3 className="text-sm font-semibold text-[var(--foreground)]">{title}</h3>

@@ -44,7 +44,7 @@ const startReminderJob = () => {
         if (patientUser.email) {
           await sendEmail({
             to: patientUser.email,
-            subject: "Appointment Reminder — MediSync AI",
+            subject: "Appointment Reminder - MediSync AI",
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto;">
                 <h2 style="color: #2563eb;">Appointment Reminder</h2>

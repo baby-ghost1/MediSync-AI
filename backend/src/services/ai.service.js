@@ -2,20 +2,45 @@ import ai from "../config/googleAI.js";
 import { ReportRepository, ChatRepository } from "../repositories/index.js";
 import Conversation from "../models/Conversation.js";
 import { ApiError } from "../utils/index.js";
+import {
+  MEDICAL_SYSTEM_PROMPT,
+  WEBSITE_ASSISTANT_PROMPT,
+  summarizeReportPrompt,
+  healthScorePrompt,
+  calculateHealthScorePrompt,
+  symptomsPrompt,
+  medicinePrompt,
+  healthTipsPrompt,
+  labInterpretationPrompt,
+} from "./prompts/medical.prompts.js";
 import logger from "./logger.service.js";
 
-const MEDICAL_SYSTEM_PROMPT = `You are MediSync AI, a helpful medical information assistant. Your purpose is to provide general health education, discuss symptoms in an informational context, explain medical conditions and medications, and offer lifestyle and nutrition guidance.
+/**
+ * Configurable model id with a sensible default.
+ * Set GEMINI_MODEL in the environment to switch models without code changes.
+ */
+export const AI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-IMPORTANT - You MUST follow these rules:
-1. ALWAYS include this disclaimer: "⚠️ This information is for educational purposes only and does not constitute medical advice. Always consult a qualified healthcare provider for personal medical decisions."
-2. NEVER claim to replace a licensed doctor or healthcare professional.
-3. For emergency symptoms (chest pain, severe bleeding, difficulty breathing, sudden severe headache, etc.), ALWAYS advise seeking immediate emergency care.
-4. Do NOT provide definitive diagnoses - only discuss possible causes in general terms.
-5. Be compassionate, clear, and use simple language.
-6. For medication questions, provide general information about uses, common dosages, side effects, and precautions. Always advise consulting a doctor or pharmacist.
-7. For mental health concerns, be supportive and recommend speaking with a mental health professional.
-8. Do NOT prescribe specific treatments or medications.
-9. Be concise but thorough in your responses.`;
+const CONVERSATION_CONTEXT_LIMIT = Number(process.env.AI_CONTEXT_MESSAGES) || 20;
+
+/**
+ * Logs token usage when the provider reports it, so cost can be monitored.
+ */
+const trackUsage = (operation, response) => {
+  const usage = response?.usageMetadata;
+
+  if (!usage) {
+    logger.debug(`AI usage [${operation}]: not reported`);
+    return;
+  }
+
+  logger.info(
+    `AI usage [${operation}] model=${AI_MODEL} ` +
+      `prompt=${usage.promptTokenCount ?? "?"} ` +
+      `completion=${usage.candidatesTokenCount ?? "?"} ` +
+      `total=${usage.totalTokenCount ?? "?"}`
+  );
+};
 
 class AIService {
   /* ==========================================
@@ -37,9 +62,11 @@ class AIService {
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: AI_MODEL,
         contents: `${MEDICAL_SYSTEM_PROMPT}\n\nUser: ${prompt}`,
       });
+
+      trackUsage("chat", response);
 
       const reply = response.text;
       await ChatRepository.addMessage(userId, "assistant", reply);
@@ -77,22 +104,6 @@ class AIService {
       throw new ApiError(404, "Report not found.");
     }
 
-    const prompt = `Summarize the following medical report in simple language.
-
-Title:
-${report.title}
-
-Diagnosis:
-${report.diagnosis}
-
-Observations:
-${report.observations}
-
-Recommendations:
-${report.recommendations}
-
-${MEDICAL_SYSTEM_PROMPT}`;
-
     if (!ai) {
       return {
         success: true,
@@ -102,9 +113,11 @@ ${MEDICAL_SYSTEM_PROMPT}`;
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: summarizeReportPrompt(report),
       });
+
+      trackUsage("summarizeReport", response);
 
       const summary = response.text;
 
@@ -129,16 +142,6 @@ ${MEDICAL_SYSTEM_PROMPT}`;
       throw new ApiError(404, "Report not found.");
     }
 
-    const prompt = `Analyze this medical report and return ONLY one integer between 0 and 100 representing the patient's health score. 100 is perfect health, 0 is critical.
-
-Diagnosis:
-${report.diagnosis}
-
-Observations:
-${report.observations}
-
-Return ONLY a number.`;
-
     if (!ai) {
       return {
         success: true,
@@ -148,9 +151,11 @@ Return ONLY a number.`;
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: healthScorePrompt(report),
       });
+
+      trackUsage("generateHealthScore", response);
 
       let score = Number(response.text);
 
@@ -179,23 +184,6 @@ Return ONLY a number.`;
       throw new ApiError(400, "Age, weight, and height are required.");
     }
 
-    const prompt = `${MEDICAL_SYSTEM_PROMPT}
-
-Calculate a health score based on the following information:
-
-Age: ${age}
-Weight: ${weight} kg
-Height: ${height} cm
-Existing Conditions: ${conditions || "None"}
-
-Return a JSON object with exactly these fields:
-- score: integer between 0-100
-- insights: paragraph about their health insights
-- risks: paragraph about potential risk factors
-- recommendations: paragraph with actionable recommendations
-
-Return ONLY the JSON object, no other text.`;
-
     if (!ai) {
       return {
         healthScore: {
@@ -209,9 +197,11 @@ Return ONLY the JSON object, no other text.`;
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: calculateHealthScorePrompt({ age, weight, height, conditions }),
       });
+
+      trackUsage("calculateHealthScore", response);
 
       let parsed;
       try {
@@ -255,22 +245,6 @@ Return ONLY the JSON object, no other text.`;
       throw new ApiError(400, "Symptoms are required.");
     }
 
-    const prompt = `${MEDICAL_SYSTEM_PROMPT}
-
-Analyze these symptoms from an educational perspective:
-
-${Array.isArray(symptoms) ? symptoms.join(", ") : symptoms}
-
-Return a structured analysis with:
-1. Possible conditions (general information only)
-2. Severity assessment
-3. Recommended specialist type
-4. Suggested tests
-5. Home care measures
-6. Emergency warning signs that require immediate medical attention
-
-Keep the response clear and educational.`;
-
     if (!ai) {
       return {
         symptoms,
@@ -280,9 +254,11 @@ Keep the response clear and educational.`;
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: symptomsPrompt(symptoms),
       });
+
+      trackUsage("analyzeSymptoms", response);
 
       return {
         symptoms,
@@ -306,22 +282,6 @@ Keep the response clear and educational.`;
       throw new ApiError(400, "Medicine name is required.");
     }
 
-    const prompt = `${MEDICAL_SYSTEM_PROMPT}
-
-Provide general educational information about this medication:
-
-${medicine}
-
-Include:
-- Common uses
-- Typical dosage information (general ranges)
-- Possible side effects
-- Precautions and warnings
-- Drug interactions
-- Storage guidelines
-
-Always advise consulting a healthcare professional.`;
-
     if (!ai) {
       return {
         medicine,
@@ -331,9 +291,11 @@ Always advise consulting a healthcare professional.`;
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: medicinePrompt(medicine),
       });
+
+      trackUsage("medicineAdvice", response);
 
       return {
         medicine,
@@ -353,19 +315,6 @@ Always advise consulting a healthcare professional.`;
   ========================================== */
 
   async healthTips(age, gender) {
-    const prompt = `${MEDICAL_SYSTEM_PROMPT}
-
-Generate personalized health tips for a ${age}-year-old ${gender}.
-
-Include recommendations for:
-- Diet and nutrition
-- Exercise and physical activity
-- Sleep hygiene
-- Water intake
-- Regular checkups and screenings
-- Vaccinations
-- Stress management`;
-
     if (!ai) {
       return {
         tips: "AI health tips are unavailable because the Gemini API key is not configured.",
@@ -374,9 +323,11 @@ Include recommendations for:
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: healthTipsPrompt(age, gender),
       });
+
+      trackUsage("healthTips", response);
 
       return {
         tips: response.text,
@@ -398,51 +349,6 @@ Include recommendations for:
       throw new ApiError(400, "Message is required.");
     }
 
-    const WEBSITE_SYSTEM_PROMPT = `You are MediSync AI Website Assistant. Your only job is to help users navigate the MediSync AI healthcare platform.
-
-## About MediSync AI
-MediSync AI is a healthcare management platform with three roles: Patient, Doctor, Admin.
-
-### Patient Features
-- Dashboard — overview of appointments, reports, health score
-- Book Appointment — search doctors by specialization and book slots
-- My Appointments — view upcoming/past appointments
-- Doctors — browse all available doctors
-- Medical Records — upload and manage reports (PDF, images)
-- AI Assistant — chat with AI about health questions
-- AI Symptom Checker — describe symptoms for educational analysis
-- AI Medicine Info — get general medication information
-- AI Health Score — calculate a health score from age, weight, height
-- AI Health Tips — personalized wellness tips
-- Profile — edit personal info and avatar
-- Notifications — view real-time alerts
-- Settings — update preferences, change password, delete account
-
-### Doctor Features
-- Dashboard — today's appointments, patient stats, notifications
-- Appointments — manage (confirm/complete/cancel)
-- Patients — browse assigned patients
-- Reports — view patient medical reports
-- AI Report Analysis — chat-based AI analysis of medical data
-- Notifications, Profile, Settings
-
-### Admin Features
-- Dashboard — platform-wide statistics
-- Users — manage all users (verify/block/delete)
-- Doctors — verify doctor accounts
-- Patients — view patient list
-- Appointments — view all, update status
-- Reports — view/delete reports
-- Analytics — platform metrics
-- System Settings — configure platform-wide settings
-
-## Rules
-1. Keep answers short, helpful, and practical (2-3 sentences per point)
-2. Suggest relevant features based on what the user wants to do
-3. If asked about medical/health questions, redirect: "For health questions, try our AI Assistant or Symptom Checker in your Patient dashboard."
-4. Never give medical advice — point to the AI tools instead
-5. If unsure, say "Try checking the sidebar menu or contact support."`;
-
     if (!ai) {
       return {
         reply: "AI assistant is not configured. Please contact the administrator.",
@@ -451,9 +357,11 @@ MediSync AI is a healthcare management platform with three roles: Patient, Docto
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: `${WEBSITE_SYSTEM_PROMPT}\n\nUser: ${message}`,
+        model: AI_MODEL,
+        contents: `${WEBSITE_ASSISTANT_PROMPT}\n\nUser: ${message}`,
       });
+
+      trackUsage("websiteAssistant", response);
 
       return { reply: response.text };
     } catch (error) {
@@ -481,9 +389,11 @@ MediSync AI is a healthcare management platform with three roles: Patient, Docto
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: AI_MODEL,
         contents: `${MEDICAL_SYSTEM_PROMPT}\n\nUser Question: ${question}`,
       });
+
+      trackUsage("askAI", response);
 
       return {
         answer: response.text,
@@ -564,14 +474,16 @@ MediSync AI is a healthcare management platform with three roles: Patient, Docto
 
     try {
       const historyContext = conversation.messages
-        .slice(-20)
+        .slice(-CONVERSATION_CONTEXT_LIMIT)
         .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
         .join("\n");
 
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: AI_MODEL,
         contents: `${MEDICAL_SYSTEM_PROMPT}\n\n${historyContext}`,
       });
+
+      trackUsage("conversationChat", response);
 
       const reply = response.text;
       conversation.messages.push({ role: "assistant", content: reply });
@@ -613,12 +525,12 @@ MediSync AI is a healthcare management platform with three roles: Patient, Docto
 
     try {
       const historyContext = conversation.messages
-        .slice(-20)
+        .slice(-CONVERSATION_CONTEXT_LIMIT)
         .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`)
         .join("\n");
 
       const stream = await ai.models.generateContentStream({
-        model: "gemini-2.5-flash",
+        model: AI_MODEL,
         contents: `${MEDICAL_SYSTEM_PROMPT}\n\n${historyContext}`,
       });
 
@@ -655,31 +567,11 @@ MediSync AI is a healthcare management platform with three roles: Patient, Docto
   ========================================== */
 
   async interpretLabResults(labData) {
-    const { testType, results, patientAge, patientGender } = labData;
+    const { testType, results } = labData;
 
     if (!testType || !results) {
       throw new ApiError(400, "Test type and results are required.");
     }
-
-    const prompt = `${MEDICAL_SYSTEM_PROMPT}
-
-You are a clinical laboratory interpretation assistant. Analyze the following lab results and provide a structured interpretation.
-
-Test Type: ${testType}
-${patientAge ? `Patient Age: ${patientAge}` : ""}
-${patientGender ? `Patient Gender: ${patientGender}` : ""}
-
-Results:
-${typeof results === "string" ? results : JSON.stringify(results, null, 2)}
-
-Provide a structured interpretation with:
-1. Summary of key findings
-2. Values outside normal range (highlighted)
-3. Potential clinical significance
-4. Recommendations for follow-up
-5. Caveats and limitations
-
-Format the response in clear sections with markdown. Always include the standard medical disclaimer.`;
 
     if (!ai) {
       return {
@@ -689,9 +581,11 @@ Format the response in clear sections with markdown. Always include the standard
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
+        model: AI_MODEL,
+        contents: labInterpretationPrompt(labData),
       });
+
+      trackUsage("interpretLabResults", response);
 
       return { interpretation: response.text };
     } catch (error) {

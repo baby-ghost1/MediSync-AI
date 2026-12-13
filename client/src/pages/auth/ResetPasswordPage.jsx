@@ -15,7 +15,6 @@ import toast from "react-hot-toast";
 
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { resetPasswordSchema } from "@/schemas/auth.schema";
 import authService from "@/services/auth.service";
 import ROUTES from "@/routes/routeConstants";
@@ -131,10 +130,6 @@ const ResetPasswordPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-10 shadow-[var(--shadow-xl)]"
         >
-          <div className="absolute right-6 top-6">
-            <ThemeToggle />
-          </div>
-
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -167,7 +162,7 @@ const ResetPasswordPage = () => {
                   </p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+                <form onSubmit={(e) => handleSubmit(onSubmit)(e)} className="mt-8 space-y-5" noValidate>
                   <Input
                     label="New Password"
                     type="password"

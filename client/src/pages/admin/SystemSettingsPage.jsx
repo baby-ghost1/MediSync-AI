@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import {
-  Shield, Moon, Sun, Monitor, Server, Globe, Mail,
+  Shield, Server, Globe, Mail,
   Database, Lock, RefreshCw,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -9,7 +9,6 @@ import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
 import Button from "@/components/ui/Button";
 import PageHeader from "@/components/common/PageHeader";
-import { useTheme } from "@/theme/useTheme";
 import adminService from "@/services/admin.service";
 import { useApiQuery, useApiMutation } from "@/hooks/useQuery";
 
@@ -27,8 +26,6 @@ const itemVariants = {
 };
 
 const SystemSettingsPage = () => {
-  const { theme, setTheme } = useTheme();
-
   const { data: settings } = useApiQuery({
     queryKey: ["admin-settings"],
     queryFn: () => adminService.getSettings(),
@@ -48,46 +45,10 @@ const SystemSettingsPage = () => {
 
   const toggleSetting = (key, value) => updateSettings({ [key]: !value });
 
-  const themeOptions = [
-    { value: "light", icon: Sun, label: "Light" },
-    { value: "dark", icon: Moon, label: "Dark" },
-    { value: "system", icon: Monitor, label: "System" },
-  ];
-
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="show" className="space-y-8">
       <motion.div variants={itemVariants}>
         <PageHeader title="System Settings" description="Manage platform configuration" />
-      </motion.div>
-
-      <motion.div variants={itemVariants}>
-        <Card>
-          <CardHeader title="Appearance" subtitle="Platform theme" />
-          <div className="flex gap-3">
-            {themeOptions.map((opt) => {
-              const Icon = opt.icon;
-              const isActive = theme === opt.value;
-              return (
-                <button key={opt.value} onClick={() => setTheme(opt.value)}
-                  className={`flex flex-1 flex-col items-center gap-3 rounded-[var(--radius-md)] border-2 p-6 transition-all duration-300 ${
-                    isActive
-                      ? "border-[var(--primary)] bg-[var(--primary-light)]"
-                      : "border-[var(--border)] hover:border-[var(--primary)]/50 bg-[var(--surface)]"
-                  }`}
-                >
-                  <div className={`rounded-[var(--radius-md)] p-3 transition-all duration-300 ${
-                    isActive
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-md)]"
-                      : "bg-[var(--surface-off)] text-[var(--text-secondary)]"
-                  }`}>
-                    <Icon size={24} />
-                  </div>
-                  <span className={`text-sm font-semibold transition-colors duration-300 ${isActive ? "text-[var(--primary)]" : "text-[var(--text-primary)]"}`}>{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Card>
       </motion.div>
 
       <motion.div variants={itemVariants} className="grid gap-8 xl:grid-cols-2">

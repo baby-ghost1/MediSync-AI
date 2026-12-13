@@ -16,8 +16,12 @@ import { sendEmail } from "../config/mailer.js";
 
 import { AuditService } from "./index.js";
 
+import RefreshToken from "../models/RefreshToken.js";
+
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCK_DURATION_MINUTES = 15;
+const REFRESH_TOKEN_EXPIRY_DAYS = 30;
+const ACCESS_TOKEN_EXPIRY_DAYS = 7;
 
 class AuthService {
   /* ==========================================
@@ -49,15 +53,11 @@ class AuthService {
     });
 
     if (role === "patient") {
-      await PatientRepository.create({
-        user: user._id,
-      });
+      await PatientRepository.create({ user: user._id });
     }
 
     if (role === "doctor") {
-      await DoctorRepository.create({
-        user: user._id,
-      });
+      await DoctorRepository.create({ user: user._id });
     }
 
     const verifyToken = crypto.randomBytes(32).toString("hex");
@@ -176,44 +176,108 @@ class AuthService {
   /* ==========================================
       Logout
   ========================================== */
-  async logout(userId, res) {
-    await UserRepository.clearRefreshToken(userId);
+  async logout(userId, res, refreshToken = null) {
+    if (refreshToken) {
+      const tokenHash = RefreshToken.hashToken(refreshToken);
+      await RefreshToken.findOneAndUpdate(
+        { tokenHash, user: userId, revoked: false },
+        { revoked: true, revokedAt: new Date() }
+      );
+    } else {
+      await RefreshToken.updateMany(
+        { user: userId, revoked: false },
+        { revoked: true, revokedAt: new Date() }
+      );
+    }
 
-    res.clearCookie("token");
-    res.clearCookie("refreshToken");
+    res.clearCookie("token", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict" });
+    res.clearCookie("refreshToken", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict" });
 
-    return {
-      success: true,
-      message: "Logged out successfully.",
-    };
+    return { success: true, message: "Logged out successfully." };
   }
 
   /* ==========================================
-      Refresh Token
+      Refresh Token (with rotation)
   ========================================== */
-  async refreshToken(refreshToken, res) {
+  async refreshToken(refreshToken, res, ip = "", userAgent = "") {
     if (!refreshToken) {
       throw new ApiError(401, "Refresh token is required.");
     }
 
-    let decoded;
+    const tokenHash = RefreshToken.hashToken(refreshToken);
 
-    try {
-      decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
-    } catch {
-      throw new ApiError(401, "Invalid refresh token.");
+    const storedToken = await RefreshToken.findOne({
+      tokenHash,
+      revoked: false,
+      expiresAt: { $gt: new Date() },
+    }).populate("user");
+
+    if (!storedToken) {
+      // Possible token reuse attack - revoke all user tokens
+      await RefreshToken.updateMany(
+        { user: storedToken?.user?._id, revoked: false },
+        { revoked: true, revokedAt: new Date() }
+      );
+      throw new ApiError(401, "Invalid or expired refresh token.");
     }
 
-    const user = await UserRepository.findOne({
-      _id: decoded.id,
-      refreshToken,
+    const user = storedToken.user;
+    if (!user || user.isBlocked) {
+      throw new ApiError(403, "Account blocked or not found.");
+    }
+
+    // Revoke current token
+    storedToken.revoked = true;
+    storedToken.revokedAt = new Date();
+    await storedToken.save();
+
+    // Generate new token pair (rotation)
+    const newAccessToken = user.generateAccessToken();
+    const newRefreshToken = user.generateRefreshToken();
+    const newTokenHash = RefreshToken.hashToken(newRefreshToken);
+
+    // Store new refresh token with reference to old one
+    await RefreshToken.create({
+      user: user._id,
+      tokenHash: newTokenHash,
+      expiresAt: new Date(Date.now() + REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000),
+      replacedByTokenHash: newTokenHash,
+      userAgent,
+      ip,
     });
 
-    if (!user) {
-      throw new ApiError(401, "Refresh token has been revoked.");
-    }
+    // Set cookies
+    res.cookie("token", newAccessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: ACCESS_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000,
+    });
 
-    return sendToken(res, user, 200, "Token refreshed successfully.");
+    res.cookie("refreshToken", newRefreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000,
+    });
+
+    // Return only access token in body (refresh token only in httpOnly cookie)
+    const safeUser = user.toObject ? user.toObject() : { ...user };
+    delete safeUser.password;
+    delete safeUser.refreshToken;
+    delete safeUser.verifyToken;
+    delete safeUser.verifyTokenExpire;
+    delete safeUser.resetPasswordToken;
+    delete safeUser.resetPasswordExpire;
+    delete safeUser.loginAttempts;
+    delete safeUser.lockUntil;
+
+    return res.status(200).json({
+      success: true,
+      message: "Token refreshed successfully.",
+      token: newAccessToken,
+      user: safeUser,
+    });
   }
 
   /* ==========================================
@@ -236,10 +300,7 @@ class AuthService {
 
     await user.save();
 
-    return {
-      success: true,
-      message: "Email verified successfully.",
-    };
+    return { success: true, message: "Email verified successfully." };
   }
 
   /* ==========================================
@@ -298,7 +359,11 @@ class AuthService {
 
     await user.save();
 
-    await UserRepository.clearRefreshToken(user._id);
+    // Revoke all refresh tokens
+    await RefreshToken.updateMany(
+      { user: user._id, revoked: false },
+      { revoked: true, revokedAt: new Date() }
+    );
 
     return {
       success: true,
@@ -325,7 +390,11 @@ class AuthService {
     user.password = newPassword;
     await user.save();
 
-    await UserRepository.clearRefreshToken(user._id);
+    // Revoke all refresh tokens
+    await RefreshToken.updateMany(
+      { user: user._id, revoked: false },
+      { revoked: true, revokedAt: new Date() }
+    );
 
     return {
       success: true,
@@ -369,10 +438,27 @@ class AuthService {
       throw new ApiError(404, "User not found.");
     }
 
+    // Revoke all refresh tokens
+    await RefreshToken.updateMany(
+      { user: userId, revoked: false },
+      { revoked: true, revokedAt: new Date() }
+    );
+
     return {
       success: true,
       message: "Account deleted successfully.",
     };
+  }
+
+  /* ==========================================
+      Revoke All User Tokens (Admin/Security)
+  ========================================== */
+  async revokeAllUserTokens(userId) {
+    await RefreshToken.updateMany(
+      { user: userId, revoked: false },
+      { revoked: true, revokedAt: new Date() }
+    );
+    return { success: true, message: "All sessions revoked." };
   }
 }
 

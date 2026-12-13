@@ -1,130 +1,73 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
 @import "tailwindcss";
 
+/* ==========================================
+   MediSync AI design tokens
+   Single (light) theme - healthcare palette:
+   medical teal for trust, clinical blue for clarity.
+========================================== */
+
 :root {
   color-scheme: light;
 
-  --background: #eef0f5;
-  --foreground: #0b121f;
+  --background: #f4f8f9;
+  --foreground: #0f1f26;
 
   --card: #ffffff;
-  --card-foreground: #0b121f;
+  --card-foreground: #0f1f26;
 
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-light: #eef2ff;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-light: #ccfbf1;
   --primary-foreground: #ffffff;
 
-  --secondary: #dce0e8;
-  --secondary-foreground: #1a2332;
+  --secondary: #e3ebee;
+  --secondary-foreground: #1c2f38;
 
-  --muted: #eef0f5;
-  --muted-foreground: #55657b;
+  --muted: #eef4f5;
+  --muted-foreground: #547082;
 
-  --accent: #0891b2;
-  --accent-light: #ecfeff;
+  --accent: #0369a1;
+  --accent-light: #e0f2fe;
   --accent-foreground: #ffffff;
 
-  --success: #059669;
-  --success-light: #ecfdf5;
+  --success: #15803d;
+  --success-light: #dcfce7;
   --success-foreground: #ffffff;
 
-  --warning: #d97706;
-  --warning-light: #fffbeb;
+  --warning: #b45309;
+  --warning-light: #fef3c7;
   --warning-foreground: #ffffff;
 
-  --danger: #dc2626;
-  --danger-light: #fef2f2;
+  --danger: #b91c1c;
+  --danger-light: #fee2e2;
   --danger-foreground: #ffffff;
 
-  --info: #0891b2;
-  --info-light: #ecfeff;
+  --info: #0369a1;
+  --info-light: #e0f2fe;
   --info-foreground: #ffffff;
 
-  --border: #c6ccd9;
-  --border-hover: #959ead;
+  --border: #cfdde2;
+  --border-hover: #93aeb8;
   --input: #ffffff;
-  --ring: #4f46e5;
+  --ring: #0f766e;
 
-  --surface-hover: #dce0e8;
-  --surface-active: #c6ccd9;
-  --surface-subtle: #f3f5f9;
+  --surface-hover: #e3ebee;
+  --surface-active: #cfdde2;
+  --surface-subtle: #f0f6f7;
 
   --radius: 0.5rem;
   --sidebar: #ffffff;
   --navbar: rgba(255, 255, 255, 0.85);
 
-  --gradient-primary: linear-gradient(135deg, #4f46e5, #6366f1, #0d9488);
-  --gradient-success: linear-gradient(135deg, #059669, #10b981, #34d399);
+  --gradient-primary: linear-gradient(135deg, #0f766e, #0891b2, #0369a1);
+  --gradient-success: linear-gradient(135deg, #15803d, #16a34a, #4ade80);
 
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
-  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.03);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.04);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
-}
-
-.dark {
-  color-scheme: dark;
-
-  --background: #1a1d23;
-  --foreground: #e4e6eb;
-
-  --card: #24272e;
-  --card-foreground: #e4e6eb;
-
-  --primary: #818cf8;
-  --primary-hover: #6366f1;
-  --primary-light: rgba(129, 140, 248, 0.12);
-  --primary-foreground: #ffffff;
-
-  --secondary: #2f3138;
-  --secondary-foreground: #d1d5db;
-
-  --muted: #24272e;
-  --muted-foreground: #9ca3af;
-
-  --accent: #22d3ee;
-  --accent-light: rgba(34, 211, 238, 0.12);
-  --accent-foreground: #111827;
-
-  --success: #34d399;
-  --success-light: rgba(52, 211, 153, 0.12);
-  --success-foreground: #111827;
-
-  --warning: #fbbf24;
-  --warning-light: rgba(251, 191, 36, 0.12);
-  --warning-foreground: #111827;
-
-  --danger: #f87171;
-  --danger-light: rgba(248, 113, 113, 0.12);
-  --danger-foreground: #ffffff;
-
-  --info: #22d3ee;
-  --info-light: rgba(34, 211, 238, 0.12);
-  --info-foreground: #111827;
-
-  --border: #2f3138;
-  --border-hover: #4b5563;
-  --input: #24272e;
-  --ring: #818cf8;
-
-  --surface-hover: #2f3138;
-  --surface-active: #4b5563;
-  --surface-subtle: #1f2229;
-
-  --radius: 0.5rem;
-  --sidebar: #24272e;
-  --navbar: rgba(26, 29, 35, 0.85);
-
-  --gradient-primary: linear-gradient(135deg, #6366f1, #818cf8, #22d3ee);
-  --gradient-success: linear-gradient(135deg, #059669, #10b981, #34d399);
-
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.15);
-  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.15);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.25), 0 2px 4px -2px rgb(0 0 0 / 0.2);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.35), 0 8px 10px -6px rgb(0 0 0 / 0.25);
+  --shadow-xs: 0 1px 2px 0 rgb(15 31 38 / 0.03);
+  --shadow-sm: 0 1px 3px 0 rgb(15 31 38 / 0.04), 0 1px 2px -1px rgb(15 31 38 / 0.03);
+  --shadow-md: 0 4px 6px -1px rgb(15 31 38 / 0.05), 0 2px 4px -2px rgb(15 31 38 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(15 31 38 / 0.06), 0 4px 6px -4px rgb(15 31 38 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(15 31 38 / 0.08), 0 8px 10px -6px rgb(15 31 38 / 0.04);
 }
 
 *, *::before, *::after {

@@ -26,7 +26,12 @@ const FloatingWebsiteAssistant = () => {
     catch { return false; }
   });
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      text: "Hi! I'm your MediSync AI Website Assistant. Ask me anything about using the platform, or pick a suggestion below!",
+    },
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -45,8 +50,10 @@ const FloatingWebsiteAssistant = () => {
 
   useEffect(() => {
     if (isHome) {
+      // Reset the dismissed/greeting state when navigating back home.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDismissed(false);
-      try { sessionStorage.removeItem(DISMISS_KEY); } catch {}
+      try { sessionStorage.removeItem(DISMISS_KEY); } catch { /* ignore */ }
     }
   }, [isHome]);
 
@@ -54,7 +61,7 @@ const FloatingWebsiteAssistant = () => {
     if (showGreeting) {
       const timer = setTimeout(() => {
         setShowGreeting(false);
-        try { sessionStorage.setItem(GREETING_KEY, "true"); } catch {}
+        try { sessionStorage.setItem(GREETING_KEY, "true"); } catch { /* ignore */ }
       }, 6000);
       return () => clearTimeout(timer);
     }
@@ -63,14 +70,6 @@ const FloatingWebsiteAssistant = () => {
   useEffect(() => {
     if (open) {
       setTimeout(() => inputRef.current?.focus(), 300);
-      if (messages.length === 0) {
-        setMessages([
-          {
-            role: "assistant",
-            text: "Hi! I'm your MediSync AI Website Assistant. Ask me anything about using the platform, or pick a suggestion below!",
-          },
-        ]);
-      }
     }
   }, [open]);
 
@@ -113,13 +112,13 @@ const FloatingWebsiteAssistant = () => {
     setOpen(false);
     setDismissed(true);
     setShowGreeting(false);
-    try { sessionStorage.setItem(DISMISS_KEY, "true"); } catch {}
-    try { sessionStorage.setItem(GREETING_KEY, "true"); } catch {}
+    try { sessionStorage.setItem(DISMISS_KEY, "true"); } catch { /* ignore */ }
+    try { sessionStorage.setItem(GREETING_KEY, "true"); } catch { /* ignore */ }
   };
 
   const dismissGreeting = () => {
     setShowGreeting(false);
-    try { sessionStorage.setItem(GREETING_KEY, "true"); } catch {}
+    try { sessionStorage.setItem(GREETING_KEY, "true"); } catch { /* ignore */ }
   };
 
   const sendMessage = async (text) => {
@@ -234,7 +233,7 @@ const FloatingWebsiteAssistant = () => {
                     }`}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="prose prose-sm max-w-none dark:prose-invert [&_p]:m-0 [&_ul]:m-0 [&_ol]:m-0 [&_li]:my-0.5">
+                      <div className="prose prose-sm max-w-none [&_p]:m-0 [&_ul]:m-0 [&_ol]:m-0 [&_li]:my-0.5">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.text}</ReactMarkdown>
                       </div>
                     ) : (

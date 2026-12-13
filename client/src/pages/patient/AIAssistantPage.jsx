@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Stethoscope, Pill, Activity, Brain, FileText, Sparkles, MessageSquare,
   Plus, Trash2, Edit3, Check, X, MessageCircle, FlaskConical,
@@ -40,7 +40,6 @@ const AIAssistantPage = () => {
   const [activeConv, setActiveConv] = useState(null);
   const [renamingId, setRenamingId] = useState(null);
   const [renameValue, setRenameValue] = useState("");
-  const [showConvSidebar, setShowConvSidebar] = useState(true);
   const initRef = useRef(false);
 
   const { data: convData, refetch: refetchConvs } = useApiQuery({

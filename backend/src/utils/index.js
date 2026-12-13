@@ -8,3 +8,5 @@ export {
 export { default as sendToken } from "./sendToken.js";
 
 export { default as escapeRegex } from "./escapeRegex.js";
+
+export { ERROR_CODES, codeForStatus } from "./errorCodes.js";

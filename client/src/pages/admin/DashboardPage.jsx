@@ -47,6 +47,7 @@ const DashboardPage = () => {
     database: true,
     sockets: true,
     ai: !!(import.meta.env.VITE_GEMINI_API_KEY || false),
+    // eslint-disable-next-line react-hooks/purity -- uptime is only a display value
     uptime: Math.floor((Date.now() - (d._fetchedAt || Date.now())) / 1000),
   };
 

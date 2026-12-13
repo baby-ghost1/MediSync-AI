@@ -7,7 +7,7 @@ const options = {
     info: {
       title: "MediSync AI API",
       version: "1.0.0",
-      description: "RESTful API for MediSync AI — a healthcare management platform with AI-powered features",
+      description: "RESTful API for MediSync AI - a healthcare management platform with AI-powered features",
       contact: {
         name: "MediSync AI Support",
         url: "https://medisync.ai",

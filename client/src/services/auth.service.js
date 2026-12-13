@@ -25,6 +25,13 @@ class AuthService {
     return data;
   }
 
+  async refreshToken() {
+    const { data } = await API.post(
+      ENDPOINTS.AUTH.REFRESH_TOKEN
+    );
+    return data;
+  }
+
   async logout() {
     try {
       await API.post(ENDPOINTS.AUTH.LOGOUT);

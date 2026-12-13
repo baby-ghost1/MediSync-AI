@@ -86,9 +86,6 @@ export const ROUTES = {
 
     REPORT_SUMMARY:
       "/patient/ai/report-summary",
-
-    MEDICAL_HISTORY:
-      "/patient/medical-history",
   },
 
   /* ==========================================

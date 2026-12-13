@@ -2,7 +2,8 @@ class ApiError extends Error {
   constructor(
     statusCode,
     message = "Something went wrong",
-    errors = []
+    errors = [],
+    code = null
   ) {
     super(message);
 
@@ -12,6 +13,8 @@ class ApiError extends Error {
       statusCode;
 
     this.errors = errors;
+
+    this.code = code;
 
     Error.captureStackTrace(
       this,

@@ -13,3 +13,7 @@ export { default as validate } from "./validate.js";
 export { default as upload } from "./upload.js";
 
 export { default as sanitize } from "./sanitize.js";
+
+export { default as requestId } from "./requestId.js";
+
+export { default as auditLogger } from "./auditLogger.js";

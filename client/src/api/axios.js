@@ -2,35 +2,27 @@ import axios from "axios";
 
 const STORAGE_KEY = "medisync-auth";
 
-const getPersistedState = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-};
+/* Tokens are no longer persisted in localStorage:
+   - access token lives in memory (zustand store)
+   - refresh token lives in an httpOnly cookie set by the server
+   Only the user profile is cached for a fast first paint. */
 
-const setPersistedToken = (token) => {
-  try {
-    const persisted = getPersistedState();
-    if (persisted?.state) {
-      persisted.state.token = token;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
-    }
-  } catch {
-    // ignore
-  }
-};
-
-const clearPersistedAuth = () => {
+export const clearPersistedAuth = () => {
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch {
     // ignore
   }
 };
+
+// In-memory access token, shared with the auth store
+let accessToken = null;
+
+export const setAccessToken = (token) => {
+  accessToken = token;
+};
+
+export const getAccessToken = () => accessToken;
 
 const API = axios.create({
   baseURL:
@@ -55,15 +47,12 @@ const REFRESH_URL =
 
 /* =====================================
       Request Interceptor
-==================================== */
+=================================== */
 
 API.interceptors.request.use(
   (config) => {
-    const persisted = getPersistedState();
-    const token = persisted?.state?.token || null;
-
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
     }
 
     return config;
@@ -75,7 +64,7 @@ API.interceptors.request.use(
 
 /* =====================================
       Response Interceptor
-==================================== */
+=================================== */
 
 let isRefreshing = false;
 let failedQueue = [];
@@ -103,7 +92,9 @@ API.interceptors.response.use(
     if (
       error.response?.status ===
         401 &&
-      !originalRequest._retry
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("/auth/refresh-token") &&
+      !originalRequest.url?.includes("/auth/login")
     ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
@@ -118,19 +109,11 @@ API.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const persisted = getPersistedState();
-        const refreshToken = persisted?.state?.refreshToken || null;
-
-        if (!refreshToken) {
-          throw new Error("No refresh token available");
-        }
-
+        // Refresh token is sent automatically via the httpOnly cookie
         const response =
           await axios.post(
             REFRESH_URL,
-            {
-              refreshToken,
-            },
+            {},
             { withCredentials: true }
           );
 
@@ -142,7 +125,16 @@ API.interceptors.response.use(
           throw new Error("No token in refresh response");
         }
 
-        setPersistedToken(token);
+        setAccessToken(token);
+
+        // Keep the zustand auth store in sync (dynamic import avoids a
+        // static circular dependency between axios and the store).
+        try {
+          const { default: useAuthStore } = await import("@/store/authStore");
+          useAuthStore.setState({ token });
+        } catch {
+          // ignore
+        }
 
         originalRequest.headers.Authorization =
           `Bearer ${token}`;
@@ -157,6 +149,7 @@ API.interceptors.response.use(
 
         processQueue(err, null);
 
+        setAccessToken(null);
         clearPersistedAuth();
 
         if (

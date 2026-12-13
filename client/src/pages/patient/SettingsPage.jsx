@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Bell, Shield, Moon, Sun, Monitor, Trash2, Download,
+  Bell, Shield, Trash2, Download,
   Eye, EyeOff,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -10,13 +10,11 @@ import CardHeader from "@/components/ui/CardHeader";
 import Button from "@/components/ui/Button";
 import PageHeader from "@/components/common/PageHeader";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
-import { useTheme } from "@/theme/useTheme";
 import notificationService from "@/services/notification.service";
 import { useApiMutation, useApiQuery } from "@/hooks/useQuery";
 import authService from "@/services/auth.service";
 
 const SettingsPage = () => {
-  const { theme, setTheme } = useTheme();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [twoFactor, setTwoFactor] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
@@ -49,12 +47,6 @@ const SettingsPage = () => {
     { key: "promotional", label: "Promotional", description: "Updates about new features and offers" },
   ];
 
-  const themeOptions = [
-    { value: "light", icon: Sun, label: "Light" },
-    { value: "dark", icon: Moon, label: "Dark" },
-    { value: "system", icon: Monitor, label: "System" },
-  ];
-
   return (
     <div className="space-y-8">
       <PageHeader title="Settings" description="Manage your account preferences" />
@@ -73,35 +65,6 @@ const SettingsPage = () => {
       </Card>
 
       <div className="grid gap-8 xl:grid-cols-2">
-        <Card>
-          <CardHeader
-            title="Appearance"
-            subtitle="Customize your viewing experience"
-          />
-          <div className="flex gap-3">
-            {themeOptions.map((opt) => {
-              const Icon = opt.icon;
-              const isActive = theme === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  onClick={() => setTheme(opt.value)}
-                  className={`flex flex-1 flex-col items-center gap-3 rounded-[var(--radius-lg)] border-2 p-6 transition-all duration-300 ${
-                    isActive
-                      ? "border-[var(--primary)] bg-[var(--primary-light)]"
-                      : "border-[var(--border)] hover:border-[var(--primary)]/50"
-                  }`}
-                >
-                  <div className={`rounded-xl p-3 ${isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--muted-foreground)]"}`}>
-                    <Icon size={24} />
-                  </div>
-                  <span className={`text-sm font-semibold ${isActive ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}>{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Card>
-
         <Card>
           <CardHeader
             title="Security"

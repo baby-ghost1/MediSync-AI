@@ -7,7 +7,6 @@ import { Mail, Lock, HeartPulse, Shield, BrainCircuit, CalendarCheck2 } from "lu
 
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 import { loginSchema } from "@/schemas/auth.schema";
 import { useAuth } from "@/hooks/useAuth";
 import ROUTES from "@/routes/routeConstants";
@@ -57,7 +56,7 @@ const LoginPage = () => {
 
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-[var(--background)]">
-      {/* Left — Branding */}
+      {/* Left - Branding */}
       <div className="hidden flex-1 items-center justify-center lg:flex">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -99,7 +98,7 @@ const LoginPage = () => {
         </motion.div>
       </div>
 
-      {/* Right — Form */}
+      {/* Right - Form */}
       <div className="flex flex-1 items-center justify-center p-6 mt-10 bg-[var(--background)]">
   <motion.div
     initial={{ opacity: 0, scale: 0.95 }}
@@ -111,10 +110,6 @@ const LoginPage = () => {
     <div className="absolute -inset-1 rounded-[32px] bg-gradient-to-tr from-[var(--primary)]/20 via-transparent to-[var(--primary)]/10 blur-xl opacity-75" />
 
     <div className="relative rounded-[32px] border border-[var(--border)]/50 bg-[var(--card)]/80 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
-      <div className="absolute top-6 right-6">
-        <ThemeToggle />
-      </div>
-
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-8">
         <div className="space-y-1.5">
           <motion.h2 variants={itemVariants} className="text-3xl font-extrabold tracking-tight text-[var(--foreground)]">

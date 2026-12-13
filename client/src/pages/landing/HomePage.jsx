@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -25,12 +25,7 @@ import {
   FileText,
   LoaderCircle,
   Stethoscope,
-  Bot,
-  Search,
-  Smartphone,
-  TrendingUp,
   Award,
-  ChevronUp,
 } from "lucide-react";
 
 import Button from "@/components/ui/Button";
@@ -80,18 +75,13 @@ const scaleIn = {
   },
 };
 
-const floatAnim = {
-  animate: {
-    y: [0, -12, 0],
-    transition: { repeat: Infinity, duration: 4, ease: "easeInOut" },
-  },
-};
-
 const Typewriter = ({ text, className }) => {
   const [displayed, setDisplayed] = useState("");
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // Reset the animation whenever the text changes
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDisplayed("");
     setDone(false);
     let i = 0;
@@ -293,7 +283,7 @@ const HomePage = () => {
   const autoRef = useRef(null);
 
   useEffect(() => {
-    document.title = "MediSync AI — Healthcare Reimagined with AI";
+    document.title = "MediSync AI - Healthcare Reimagined with AI";
   }, []);
 
   useEffect(() => {
@@ -390,14 +380,14 @@ const HomePage = () => {
       `}</style>
 
       {/* SEO Meta */}
-      <meta name="description" content="MediSync AI — Healthcare Reimagined with AI. Manage appointments, medical records, prescriptions and AI consultations from one intelligent platform." />
+      <meta name="description" content="MediSync AI - Healthcare Reimagined with AI. Manage appointments, medical records, prescriptions and AI consultations from one intelligent platform." />
       <meta name="keywords" content="healthcare, AI, medical, appointments, telemedicine, health records" />
 
       {/* HERO */}
       <section id="hero" className="relative min-h-[90vh] flex items-center">
         {/* Animated BG */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]" style={{
+          <div className="absolute inset-0 opacity-[0.03]" style={{
             backgroundImage: `linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px)`,
             backgroundSize: "60px 60px",
           }} />
@@ -1148,7 +1138,7 @@ const HomePage = () => {
                   <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[var(--primary)]/20 backdrop-blur-sm">
                     <PlayCircle size={40} className="text-[var(--primary)]" />
                   </div>
-                  <p className="mt-4 text-sm font-medium text-[var(--muted-foreground)]">Product Demo — Coming Soon</p>
+                  <p className="mt-4 text-sm font-medium text-[var(--muted-foreground)]">Product Demo - Coming Soon</p>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]/60">Experience MediSync AI in action</p>
                 </div>
               </div>

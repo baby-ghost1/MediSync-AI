@@ -1,12 +1,10 @@
 import { motion } from "framer-motion";
-import { ServerCrash, RefreshCw, Home, ArrowLeft } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { ServerCrash, RefreshCw, Home } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const MotionLink = motion(Link);
 
 const ServerErrorPage = () => {
-  const navigate = useNavigate();
-
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--background)] px-6">
       <div className="absolute -left-48 -top-48 h-130 w-130 rounded-full bg-[var(--warning)]/10 blur-[180px]" />

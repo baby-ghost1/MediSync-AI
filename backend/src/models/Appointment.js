@@ -63,6 +63,9 @@ appointmentSchema.virtual("time").get(function () {
 });
 
 appointmentSchema.index({ status: 1, appointmentDate: 1 });
+appointmentSchema.index({ doctor: 1, appointmentDate: 1, status: 1 });
+appointmentSchema.index({ patient: 1, appointmentDate: -1 });
+appointmentSchema.index({ doctor: 1, appointmentDate: 1, appointmentTime: 1 });
 
 export default mongoose.model(
   "Appointment",

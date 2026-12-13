@@ -18,7 +18,7 @@ class PdfService {
         doc.fontSize(22).font("Helvetica-Bold").text("PRESCRIPTION", { align: "center" });
         doc.moveDown(0.3);
         doc.fontSize(9).font("Helvetica").fillColor("#666")
-          .text("MediSync AI — Digital Healthcare Platform", { align: "center" })
+          .text("MediSync AI - Digital Healthcare Platform", { align: "center" })
           .fillColor("#000");
         doc.moveDown(0.5);
 
@@ -163,7 +163,7 @@ class PdfService {
         doc.fontSize(22).font("Helvetica-Bold").text("MEDICAL REPORT", { align: "center" });
         doc.moveDown(0.3);
         doc.fontSize(9).font("Helvetica").fillColor("#666")
-          .text("MediSync AI — Digital Healthcare Platform", { align: "center" })
+          .text("MediSync AI - Digital Healthcare Platform", { align: "center" })
           .fillColor("#000");
         doc.moveDown(0.5);
 

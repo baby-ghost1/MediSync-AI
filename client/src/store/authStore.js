@@ -2,11 +2,11 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 import authService from "@/services/auth.service";
+import { setAccessToken, clearPersistedAuth } from "@/api/axios";
 
 const initialState = {
   user: null,
   token: null,
-  refreshToken: null,
   isAuthenticated: false,
   loading: true,
 };
@@ -18,16 +18,32 @@ const useAuthStore = create(
 
       initializeAuth: async () => {
         try {
-          const savedToken = get().token;
-          if (!savedToken) {
+          const cachedUser = get().user;
+          if (!cachedUser) {
             set({ loading: false });
             return;
           }
+          // Access token is not persisted; the axios interceptor will
+          // transparently refresh it using the httpOnly cookie if needed.
           const response = await authService.me();
           const profile = response?.data || response;
+
+          let token = get().token;
+          if (!token) {
+            // Ensure the in-memory token exists for non-axios consumers
+            // (e.g. socket.io auth) even when the cookie session is valid.
+            try {
+              const refreshed = await authService.refreshToken();
+              token = refreshed?.token || null;
+              if (token) setAccessToken(token);
+            } catch {
+              // Socket will reconnect once a token becomes available.
+            }
+          }
+
           set({
             user: profile,
-            token: savedToken,
+            token,
             isAuthenticated: true,
             loading: false,
           });
@@ -44,9 +60,11 @@ const useAuthStore = create(
       login: async (credentials) => {
         try {
           const response = await authService.login(credentials);
-          const { token, refreshToken, user } = response;
+          const { token, user } = response;
 
-          set({ user, token, refreshToken, isAuthenticated: true });
+          // Access token kept in memory only; refresh token is an httpOnly cookie
+          setAccessToken(token);
+          set({ user, token, isAuthenticated: true });
           return { success: true };
         } catch (error) {
           return {
@@ -69,12 +87,14 @@ const useAuthStore = create(
       },
 
       logout: (redirect = true) => {
-        set({ user: null, token: null, refreshToken: null, isAuthenticated: false, loading: false });
         try {
-          localStorage.removeItem("medisync-auth");
+          authService.logout();
         } catch {
-          // ignore
+          // ignore network errors on logout
         }
+        setAccessToken(null);
+        clearPersistedAuth();
+        set({ user: null, token: null, isAuthenticated: false, loading: false });
         if (redirect && window.location.pathname !== "/login") {
           window.location.href = "/login";
         }
@@ -97,14 +117,15 @@ const useAuthStore = create(
         }));
       },
 
-      setAuth: (authState) =>
+      setAuth: (authState) => {
+        if (authState.token) setAccessToken(authState.token);
         set({
           user: authState.user,
           token: authState.token,
-          refreshToken: authState.refreshToken,
           isAuthenticated: authState.isAuthenticated,
           loading: false,
-        }),
+        });
+      },
 
       setLoading: (loading) => set({ loading }),
 
@@ -113,9 +134,8 @@ const useAuthStore = create(
     {
       name: "medisync-auth",
       storage: createJSONStorage(() => localStorage),
+      // Only cache the profile; never persist tokens to localStorage
       partialize: (state) => ({
-        token: state.token,
-        refreshToken: state.refreshToken,
         user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),

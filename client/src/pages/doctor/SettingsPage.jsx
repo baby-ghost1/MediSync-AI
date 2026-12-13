@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Bell, Shield, Moon, Sun, Monitor, Trash2, Download,
+  Bell, Shield, Trash2, Download,
   Eye, EyeOff,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -11,7 +11,6 @@ import CardHeader from "@/components/ui/CardHeader";
 import Button from "@/components/ui/Button";
 import PageHeader from "@/components/common/PageHeader";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
-import { useTheme } from "@/theme/useTheme";
 import notificationService from "@/services/notification.service";
 import { useApiMutation, useApiQuery } from "@/hooks/useQuery";
 import authService from "@/services/auth.service";
@@ -30,7 +29,6 @@ const itemVariants = {
 };
 
 const SettingsPage = () => {
-  const { theme, setTheme } = useTheme();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [twoFactor, setTwoFactor] = useState(false);
   const [showSensitive, setShowSensitive] = useState(false);
@@ -63,12 +61,6 @@ const SettingsPage = () => {
     { key: "hospitalUpdates", label: "Hospital Updates", description: "Administrative and hospital notifications" },
   ];
 
-  const themeOptions = [
-    { value: "light", icon: Sun, label: "Light" },
-    { value: "dark", icon: Moon, label: "Dark" },
-    { value: "system", icon: Monitor, label: "System" },
-  ];
-
   return (
     <motion.div
       variants={containerVariants}
@@ -81,28 +73,6 @@ const SettingsPage = () => {
       </motion.div>
 
       <div className="grid gap-8 xl:grid-cols-2">
-        <motion.div variants={itemVariants}>
-          <Card>
-            <CardHeader title="Appearance" subtitle="Customize your viewing experience" />
-            <div className="flex gap-3">
-              {themeOptions.map((opt) => {
-                const Icon = opt.icon;
-                const isActive = theme === opt.value;
-                return (
-                  <button key={opt.value} onClick={() => setTheme(opt.value)}
-                    className={`flex flex-1 flex-col items-center gap-3 rounded-[var(--radius-lg)] border-2 p-6 transition-all duration-300 ${isActive ? "border-[var(--primary)] bg-[var(--primary)]/10" : "border-[var(--border)] hover:border-[var(--primary)]/50"}`}
-                  >
-                    <div className={`rounded-[var(--radius-md)] p-3 transition-all duration-300 ${isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "bg-[var(--surface-off)] text-[var(--text-secondary)]"}`}>
-                      <Icon size={24} />
-                    </div>
-                    <span className={`text-sm font-semibold transition-all duration-300 ${isActive ? "text-[var(--primary)]" : "text-[var(--text-secondary)]"}`}>{opt.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </Card>
-        </motion.div>
-
         <motion.div variants={itemVariants}>
           <Card>
             <CardHeader title="Security" subtitle="Manage your account security" />

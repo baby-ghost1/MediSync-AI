@@ -94,7 +94,7 @@ const Select = ({
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
             ref={measureWidth}
-            className="absolute z-50 mt-1.5 max-h-60 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-lg shadow-black/[0.04] dark:shadow-black/[0.25]"
+            className="absolute z-50 mt-1.5 max-h-60 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-lg shadow-black/[0.04]"
             style={{ width: dropdownWidth || "100%" }}
           >
             {searchable && (

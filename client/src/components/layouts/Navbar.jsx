@@ -23,7 +23,6 @@ import Avatar from "@/components/ui/Avatar";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Dropdown from "@/components/ui/Dropdown";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 import { useAuth } from "@/hooks/useAuth";
 import SocketStatus from "@/components/common/SocketStatus";
@@ -292,8 +291,6 @@ const Navbar = () => {
 
                 <SocketStatus />
 
-                <ThemeToggle />
-
                 <Button
                   variant="ghost"
                   size="icon"
@@ -345,7 +342,6 @@ const Navbar = () => {
               </>
             ) : (
               <>
-                <ThemeToggle />
                 <Link to="/login">
                   <Button variant="ghost" size="sm">Login</Button>
                 </Link>

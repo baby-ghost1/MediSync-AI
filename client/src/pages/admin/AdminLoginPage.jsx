@@ -29,8 +29,8 @@ const AdminLoginPage = () => {
     setServerError("");
     try {
       const response = await adminService.login(data);
-      const { token, refreshToken, user } = response;
-      setAuth({ user, token, refreshToken, isAuthenticated: true });
+      const { token, user } = response;
+      setAuth({ user, token, isAuthenticated: true });
       navigate("/admin/dashboard", { replace: true });
     } catch (error) {
       const message =
